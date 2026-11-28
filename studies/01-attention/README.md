@@ -15,6 +15,16 @@ Open `web/index.html` through any static server (`python3 -m http.server -d web`
 
 The page shows the functions it runs, cut from the compiled source at build time (`web/source.json`).
 
+### Q-LM from the command line
+
+The same engine and model, as a command (qlm release `v0.1.0`):
+
+```sh
+cargo install --git https://github.com/chrishayuk/qlm --tag v0.1.0 qlm-cli
+qlm trace "a girl named lily saw a cat ." --read after   # finds named, reads lily
+qlm lift . named                                          # the counted lift: 9.294
+```
+
 ## Build and test
 
 ```sh
