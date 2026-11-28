@@ -38,6 +38,7 @@ vocab = [inv.get(i, "") for i in range(core.V + 1)]
 out = {"what": "Q-LM WG-001 (w, w) model for the attention playground; values identical to the golden trace's",
        "end": int(END), "vocab": vocab, "classes": cls_list, "p_uni": p_uni, "lift": entries,
        "data": {"training_sentences": N, "lift_stories": LIFT_STORIES,
+                # only the files this model is built from: core.setup reads train, dev and vocab
                 "files": {f: hashlib.sha256(open(os.path.join(DATA, f), "rb").read()).hexdigest()
-                          for f in sorted(os.listdir(DATA)) if os.path.isfile(os.path.join(DATA, f))}}}
+                          for f in ["train.txt", "train.txt.story", "dev.txt", "vocab.txt"]}}}
 json.dump(out, sys.stdout, separators=(",", ":"))
