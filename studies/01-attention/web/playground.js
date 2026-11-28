@@ -58,20 +58,21 @@ function choice(options, value, onpick) {
 // Arcs from one chip to others, in a row of chips; widths and opacities from weights.
 function arcs(row, from, weights, { label = null, min = 0.01 } = {}) {
   row.querySelector(":scope > svg.fr-arcs")?.remove();
-  const box = row.getBoundingClientRect();
+  // Layout coordinates (offset*), not screen ones, so the lines stay on their chips under any zoom or transform.
+  const width = row.clientWidth;
   const chips = [...row.querySelectorAll(":scope > .fr-chip")];
-  const s = svg("svg", { class: "fr-arcs", width: box.width, height: 70, viewBox: `0 0 ${box.width} 70` });
-  const cx = (c) => c.getBoundingClientRect().left - box.left + c.getBoundingClientRect().width / 2;
+  const s = svg("svg", { class: "fr-arcs", width, height: 70, viewBox: `0 0 ${width} 70` });
+  const cx = (c) => c.offsetLeft - (c.offsetParent === row ? 0 : row.offsetLeft) + c.offsetWidth / 2;
   const x0 = cx(chips[from]);
   weights.forEach((w, i) => {
     if (i === from || w < min || !chips[i]) return;
     const x1 = cx(chips[i]);
-    const h = 18 + Math.min(48, Math.abs(x0 - x1) / 6);
+    const h = 18 + Math.min(40, Math.abs(x0 - x1) / 6);
     const p = svg("path", { d: `M ${x0} 66 C ${x0} ${66 - h}, ${x1} ${66 - h}, ${x1} 66`, fill: "none", class: "fr-arc",
       "stroke-width": (1 + 9 * w).toFixed(2), opacity: (0.25 + 0.75 * w).toFixed(2) });
     s.append(p);
     if (label && w > 0.2) {
-      const t = svg("text", { x: (x0 + x1) / 2, y: 66 - h * 0.75 - 9, "text-anchor": "middle", class: "fr-arc-label" });
+      const t = svg("text", { x: (x0 + x1) / 2, y: Math.max(12, 66 - h * 0.75 - 9), "text-anchor": "middle", class: "fr-arc-label" });
       t.textContent = label(i, w);
       s.append(t);
     }
