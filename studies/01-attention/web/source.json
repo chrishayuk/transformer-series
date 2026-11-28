@@ -1,0 +1,32 @@
+{
+ "attention": {
+  "file": "rust/src/main.rs",
+  "from": 48,
+  "to": 54,
+  "code": "fn attention(q: &[f64], keys: &[Vec<f64>], values: &[Vec<f64>], scale: f64) -> (Vec<f64>, Vec<f64>, Vec<f64>) {\n    let scores: Vec<f64> = keys.iter().map(|k| scale * dot(k, q)).collect();\n    let weights = softmax(&scores);\n    let width = values.first().map_or(0, Vec::len);\n    let read = (0..width).map(|d| weights.iter().zip(values).map(|(w, v)| w * v[d]).sum()).collect();\n    (scores, weights, read)\n}"
+ },
+ "softmax": {
+  "file": "rust/src/main.rs",
+  "from": 36,
+  "to": 41,
+  "code": "fn softmax(x: &[f64]) -> Vec<f64> {\n    let m = x.iter().cloned().fold(f64::NEG_INFINITY, f64::max);\n    let e: Vec<f64> = x.iter().map(|v| (v - m).exp()).collect();\n    let s: f64 = e.iter().sum();\n    e.iter().map(|v| v / s).collect()\n}"
+ },
+ "qlm_score": {
+  "file": "qlm-graph/src/lib.rs @ e868b27",
+  "from": 516,
+  "to": 523,
+  "code": "let kw = self.nodes[n]\n    .get(k)\n    .and_then(|f| f.get(&kv))\n    .copied()\n    .unwrap_or(0.0);\nif kw != 0.0 {\n    *score.entry(n).or_insert(0.0) += qw * kw * (l - 1.0);\n}"
+ },
+ "qlm_read": {
+  "file": "qlm-graph/src/lib.rs @ e868b27",
+  "from": 586,
+  "to": 598,
+  "code": "let read: Features = match v {\n    ValueKind::Word => self.nodes[n].get(self.t_w).cloned().unwrap_or_default(),\n    ValueKind::Successor => {\n        let mut f = Features::new();\n        f.insert(\n            self.nodes[n]\n                .succ\n                .expect(\"an addressed node has a successor\"),\n            1.0,\n        );\n        f\n    }\n};"
+ },
+ "qlm_strength": {
+  "file": "qlm-graph/src/lib.rs @ e868b27",
+  "from": 580,
+  "to": 580,
+  "code": "let strength = tot / (tot + 1.0);"
+ }
+}

@@ -1,0 +1,131 @@
+{
+ "set": "discovery",
+ "kind": "repeated",
+ "n": 50,
+ "excluded_parity": [],
+ "parity_worst": {
+  "attn_max_abs": 3.17990779876709e-05,
+  "lp_max_abs": 0.0006862758148136194
+ },
+ "delta_lp_mean": 12.950123564736518,
+ "delta_lp_median": 12.946813891869681,
+ "delta_lp_min": 12.47257007278243,
+ "frac_delta_ge_5": 1.0,
+ "copy1_mean_lp": -13.166273419440204,
+ "copy2_mean_lp": -0.2161498547036849,
+ "induction_top10": [
+  [
+   5,
+   5,
+   0.9360670447349548
+  ],
+  [
+   6,
+   9,
+   0.9181467294692993
+  ],
+  [
+   5,
+   1,
+   0.9121831655502319
+  ],
+  [
+   7,
+   10,
+   0.9102494120597839
+  ],
+  [
+   7,
+   2,
+   0.832716703414917
+  ],
+  [
+   10,
+   1,
+   0.5228065848350525
+  ],
+  [
+   9,
+   6,
+   0.5215921998023987
+  ],
+  [
+   9,
+   9,
+   0.4986807107925415
+  ],
+  [
+   10,
+   7,
+   0.4634373188018799
+  ],
+  [
+   5,
+   0,
+   0.4547015130519867
+  ]
+ ],
+ "prev_token_top5": [
+  [
+   4,
+   11,
+   0.988308846950531
+  ],
+  [
+   3,
+   7,
+   0.5341311693191528
+  ],
+  [
+   6,
+   8,
+   0.5020506978034973
+  ],
+  [
+   2,
+   2,
+   0.4778459668159485
+  ],
+  [
+   5,
+   6,
+   0.409180611371994
+  ]
+ ],
+ "selection": {
+  "primary_induction_head": {
+   "layer": 5,
+   "head": 5,
+   "discovery_mean": 0.9360670447349548
+  },
+  "secondary_induction_heads": [
+   {
+    "layer": 6,
+    "head": 9,
+    "discovery_mean": 0.9181467294692993
+   },
+   {
+    "layer": 5,
+    "head": 1,
+    "discovery_mean": 0.9121831655502319
+   },
+   {
+    "layer": 7,
+    "head": 10,
+    "discovery_mean": 0.9102494120597839
+   },
+   {
+    "layer": 7,
+    "head": 2,
+    "discovery_mean": 0.832716703414917
+   }
+  ],
+  "primary_prev_token_head": {
+   "layer": 4,
+   "head": 11,
+   "discovery_mean": 0.988308846950531
+  },
+  "rule": "protocol-E2.md \u00a75: argmax discovery mean induction score; prev-token head = argmax discovery mean prev-token score in layers below the primary",
+  "discovery_sha256": "ca3b2039e17d20070cce26366e290b2df141af90fbbb2a06078e81f77dad2dd5"
+ }
+}

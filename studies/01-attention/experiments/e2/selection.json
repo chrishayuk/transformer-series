@@ -1,0 +1,36 @@
+{
+ "primary_induction_head": {
+  "layer": 5,
+  "head": 5,
+  "discovery_mean": 0.9360670447349548
+ },
+ "secondary_induction_heads": [
+  {
+   "layer": 6,
+   "head": 9,
+   "discovery_mean": 0.9181467294692993
+  },
+  {
+   "layer": 5,
+   "head": 1,
+   "discovery_mean": 0.9121831655502319
+  },
+  {
+   "layer": 7,
+   "head": 10,
+   "discovery_mean": 0.9102494120597839
+  },
+  {
+   "layer": 7,
+   "head": 2,
+   "discovery_mean": 0.832716703414917
+  }
+ ],
+ "primary_prev_token_head": {
+  "layer": 4,
+  "head": 11,
+  "discovery_mean": 0.988308846950531
+ },
+ "rule": "protocol-E2.md \u00a75: argmax discovery mean induction score; prev-token head = argmax discovery mean prev-token score in layers below the primary",
+ "discovery_sha256": "ca3b2039e17d20070cce26366e290b2df141af90fbbb2a06078e81f77dad2dd5"
+}

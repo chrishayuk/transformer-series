@@ -1,0 +1,24 @@
+# transformer-series
+
+Executable studies for a video series that asks one question:
+
+**Can we reproduce the computational capabilities of modern language models without neural networks or backpropagation?**
+
+Each study takes one mechanism inside a transformer, builds it from first principles, runs it, and investigates how a real trained model does it. Where an alternative exists, it is built too, in [Q-LM](https://github.com/chrishayuk/qlm), a graph-based language model that learns by counting and estimation rather than gradient descent. Trained models are investigated with [LARQL](https://github.com/chrishayuk/larql).
+
+The research is public. The conclusions are provisional. The claims follow the evidence.
+
+| Study | Mechanism | Status |
+|---|---|---|
+| [01 · attention](studies/01-attention/) | Finding is not reading: queries and keys, values | interactive study, experiments E1–E4 |
+
+## What lives where
+
+| Repository | Responsibility |
+|---|---|
+| `chrishayuk/qlm` | the alternative language-model engine |
+| `chrishayuk/larql` | transformer inference and investigation |
+| `chrishayuk/transformer-series` | educational implementations, experiments and interactive studies (this repository) |
+| chrishayuk.com | the published notebooks and playgrounds |
+
+Code: Apache-2.0. Data derived from TinyStories: CDLA-Sharing-1.0 (see each study's `data/NOTICE.md`).

@@ -1,0 +1,690 @@
+{
+ "words": [
+  "<|endoftext|>",
+  "honey",
+  "tiger",
+  "milk",
+  "silver",
+  "snake",
+  "glass",
+  "rice",
+  "mango",
+  "honey",
+  "tiger",
+  "milk",
+  "silver"
+ ],
+ "heads": [
+  "L5H5",
+  "L5H1",
+  "L6H9",
+  "L7H10",
+  "L7H2"
+ ],
+ "arms": [
+  {
+   "id": "base",
+   "title": "Original run",
+   "changed": "nothing",
+   "continuation": "snake glass rice",
+   "p_snake": 0.9667,
+   "p_red": 0.0001,
+   "attention": {
+    "L5H1": [
+     0.3093,
+     0.0001,
+     0.0,
+     0.0,
+     0.0093,
+     0.6745,
+     0.0003,
+     0.0031,
+     0.0007,
+     0.0006,
+     0.0,
+     0.0,
+     0.0021
+    ],
+    "L5H5": [
+     0.2697,
+     0.0278,
+     0.0,
+     0.0,
+     0.002,
+     0.6884,
+     0.0002,
+     0.0079,
+     0.0034,
+     0.0003,
+     0.0,
+     0.0,
+     0.0003
+    ],
+    "L6H9": [
+     0.0257,
+     0.0006,
+     0.0,
+     0.0,
+     0.0006,
+     0.9711,
+     0.0,
+     0.0018,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "L7H2": [
+     0.1857,
+     0.018,
+     0.0057,
+     0.001,
+     0.0155,
+     0.7569,
+     0.0014,
+     0.0142,
+     0.001,
+     0.0005,
+     0.0001,
+     0.0,
+     0.0001
+    ],
+    "L7H10": [
+     0.0319,
+     0.0092,
+     0.0016,
+     0.0001,
+     0.0021,
+     0.9433,
+     0.0003,
+     0.011,
+     0.0003,
+     0.0001,
+     0.0001,
+     0.0,
+     0.0001
+    ]
+   }
+  },
+  {
+   "id": "one",
+   "title": "One head reads red",
+   "changed": "value row of L5H5 at position 5, from a run with red there",
+   "continuation": "snake glass rice",
+   "p_snake": 0.9644,
+   "p_red": 0.0001,
+   "attention": {
+    "L5H1": [
+     0.3093,
+     0.0001,
+     0.0,
+     0.0,
+     0.0093,
+     0.6745,
+     0.0003,
+     0.0031,
+     0.0007,
+     0.0006,
+     0.0,
+     0.0,
+     0.0021
+    ],
+    "L5H5": [
+     0.2697,
+     0.0278,
+     0.0,
+     0.0,
+     0.002,
+     0.6884,
+     0.0002,
+     0.0079,
+     0.0034,
+     0.0003,
+     0.0,
+     0.0,
+     0.0003
+    ],
+    "L6H9": [
+     0.0331,
+     0.0007,
+     0.0,
+     0.0,
+     0.0007,
+     0.9637,
+     0.0,
+     0.0018,
+     0.0001,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "L7H2": [
+     0.1782,
+     0.0188,
+     0.0058,
+     0.001,
+     0.014,
+     0.7655,
+     0.0013,
+     0.0138,
+     0.0009,
+     0.0006,
+     0.0001,
+     0.0,
+     0.0001
+    ],
+    "L7H10": [
+     0.0377,
+     0.0127,
+     0.0018,
+     0.0001,
+     0.0023,
+     0.9329,
+     0.0003,
+     0.0115,
+     0.0004,
+     0.0002,
+     0.0001,
+     0.0,
+     0.0001
+    ]
+   }
+  },
+  {
+   "id": "five",
+   "title": "Five heads read red",
+   "changed": "value rows of all five induction heads at position 5, from the red run",
+   "continuation": "red wine white",
+   "p_snake": 0.0183,
+   "p_red": 0.2135,
+   "attention": {
+    "L5H1": [
+     0.3093,
+     0.0001,
+     0.0,
+     0.0,
+     0.0093,
+     0.6745,
+     0.0003,
+     0.0031,
+     0.0007,
+     0.0006,
+     0.0,
+     0.0,
+     0.0021
+    ],
+    "L5H5": [
+     0.2697,
+     0.0278,
+     0.0,
+     0.0,
+     0.002,
+     0.6884,
+     0.0002,
+     0.0079,
+     0.0034,
+     0.0003,
+     0.0,
+     0.0,
+     0.0003
+    ],
+    "L6H9": [
+     0.0412,
+     0.0008,
+     0.0,
+     0.0,
+     0.0007,
+     0.9554,
+     0.0,
+     0.0018,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "L7H2": [
+     0.3832,
+     0.0229,
+     0.0042,
+     0.001,
+     0.0109,
+     0.5614,
+     0.0013,
+     0.0133,
+     0.0009,
+     0.0006,
+     0.0001,
+     0.0,
+     0.0001
+    ],
+    "L7H10": [
+     0.1993,
+     0.0406,
+     0.0019,
+     0.0001,
+     0.0049,
+     0.7331,
+     0.0006,
+     0.0182,
+     0.001,
+     0.0003,
+     0.0001,
+     0.0,
+     0.0001
+    ]
+   }
+  },
+  {
+   "id": "zero",
+   "title": "Five heads read nothing",
+   "changed": "value rows of all five heads at position 5, zeroed",
+   "continuation": "snake glass rice",
+   "p_snake": 0.8557,
+   "p_red": 0.0002,
+   "attention": {
+    "L5H1": [
+     0.3093,
+     0.0001,
+     0.0,
+     0.0,
+     0.0093,
+     0.6745,
+     0.0003,
+     0.0031,
+     0.0007,
+     0.0006,
+     0.0,
+     0.0,
+     0.0021
+    ],
+    "L5H5": [
+     0.2697,
+     0.0278,
+     0.0,
+     0.0,
+     0.002,
+     0.6884,
+     0.0002,
+     0.0079,
+     0.0034,
+     0.0003,
+     0.0,
+     0.0,
+     0.0003
+    ],
+    "L6H9": [
+     0.0008,
+     0.0004,
+     0.0,
+     0.0,
+     0.0005,
+     0.9966,
+     0.0,
+     0.0017,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "L7H2": [
+     0.0167,
+     0.0138,
+     0.0059,
+     0.0011,
+     0.0103,
+     0.9279,
+     0.0016,
+     0.0213,
+     0.0008,
+     0.0005,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "L7H10": [
+     0.0015,
+     0.0038,
+     0.0009,
+     0.0001,
+     0.003,
+     0.9727,
+     0.0004,
+     0.0166,
+     0.0007,
+     0.0002,
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "id": "keys",
+   "title": "One head looks elsewhere",
+   "changed": "key rows of L5H5 at positions 5 and 7, so rice says 'silver came before me' and snake does not",
+   "continuation": "snake glass rice",
+   "p_snake": 0.9653,
+   "p_red": 0.0001,
+   "attention": {
+    "L5H1": [
+     0.3093,
+     0.0001,
+     0.0,
+     0.0,
+     0.0093,
+     0.6745,
+     0.0003,
+     0.0031,
+     0.0007,
+     0.0006,
+     0.0,
+     0.0,
+     0.0021
+    ],
+    "L5H5": [
+     0.1552,
+     0.016,
+     0.0,
+     0.0,
+     0.0011,
+     0.0021,
+     0.0001,
+     0.8231,
+     0.002,
+     0.0002,
+     0.0,
+     0.0,
+     0.0002
+    ],
+    "L6H9": [
+     0.0487,
+     0.0011,
+     0.0,
+     0.0,
+     0.001,
+     0.9467,
+     0.0,
+     0.0024,
+     0.0001,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "L7H2": [
+     0.1435,
+     0.0179,
+     0.0051,
+     0.0009,
+     0.0172,
+     0.7956,
+     0.0013,
+     0.0165,
+     0.0011,
+     0.0006,
+     0.0001,
+     0.0,
+     0.0001
+    ],
+    "L7H10": [
+     0.0278,
+     0.009,
+     0.0018,
+     0.0001,
+     0.0028,
+     0.9427,
+     0.0003,
+     0.0149,
+     0.0004,
+     0.0002,
+     0.0001,
+     0.0,
+     0.0001
+    ]
+   }
+  }
+ ],
+ "population": {
+  "value_transplant_random": {
+   "one_head": "0/50",
+   "two_heads": "0/50",
+   "five_heads": "32/50",
+   "five_random_heads": "0/50"
+  },
+  "value_transplant_words": {
+   "five_heads": "8/50"
+  },
+  "key_swap_random": {
+   "one_head_attention_moved": "50/50",
+   "one_head_answer_kept": "50/50",
+   "five_heads_to_decoy": "17/50"
+  }
+ },
+ "qlm": {
+  "release": "https://github.com/chrishayuk/qlm/releases/tag/trace-golden-v1",
+  "sha256": "70512a5a1e0fd40ebaf691f6d598d1b5683f3b38bd3c8d04b7817f8c9481e4bf",
+  "engine_revision": "628c17d8292cb202fe1006e3f9e46cd03a9a0321",
+  "tokens": [
+   "a",
+   "girl",
+   "named",
+   "lily",
+   "saw",
+   "a",
+   "cat",
+   ".",
+   "END"
+  ],
+  "query_node": 8,
+  "configs": [
+   {
+    "value": "w",
+    "meaning": "read the addressed word (WG-001)",
+    "match": {
+     "node": 2,
+     "token": "named",
+     "lift": 9.293859381207762,
+     "score": 8.293859381207762
+    },
+    "read": "named",
+    "strength": 0.8924020733494198,
+    "identity_top": [
+     {
+      "token": "named",
+      "p": 0.8926
+     },
+     {
+      "token": "END",
+      "p": 0.0076
+     },
+     {
+      "token": ".",
+      "p": 0.0073
+     }
+    ]
+   },
+   {
+    "value": "succ",
+    "meaning": "read the successor (WG-002 value projection)",
+    "match": {
+     "node": 2,
+     "token": "named",
+     "lift": 9.293859381207762,
+     "score": 8.293859381207762
+    },
+    "read": "lily",
+    "strength": 0.8924020733494198,
+    "identity_top": [
+     {
+      "token": "lily",
+      "p": 0.8926
+     },
+     {
+      "token": "END",
+      "p": 0.0076
+     },
+     {
+      "token": ".",
+      "p": 0.0073
+     }
+    ]
+   }
+  ]
+ },
+ "toy": {
+  "scale": 4.0,
+  "part1": [
+   {
+    "label": "baseline: query 'name'",
+    "scores": [
+     0.0,
+     4.0,
+     0.0
+    ],
+    "weights": [
+     0.0177,
+     0.9647,
+     0.0177
+    ],
+    "output": {
+     "dog": 0.0177,
+     "Lily": 0.9647,
+     "brown": 0.0177,
+     "Max": 0.0
+    },
+    "reads": "Lily"
+   },
+   {
+    "label": "property 1, change Q: query 'colour'",
+    "scores": [
+     0.0,
+     0.0,
+     4.0
+    ],
+    "weights": [
+     0.0177,
+     0.0177,
+     0.9647
+    ],
+    "output": {
+     "dog": 0.0177,
+     "Lily": 0.0177,
+     "brown": 0.9647,
+     "Max": 0.0
+    },
+    "reads": "brown"
+   },
+   {
+    "label": "property 2, change K: entry 3's key now also looks like 'name'",
+    "scores": [
+     0.0,
+     4.0,
+     4.0
+    ],
+    "weights": [
+     0.0091,
+     0.4955,
+     0.4955
+    ],
+    "output": {
+     "dog": 0.0091,
+     "Lily": 0.4955,
+     "brown": 0.4955,
+     "Max": 0.0
+    },
+    "reads": "Lily"
+   },
+   {
+    "label": "property 3, change V: entry 2 now holds 'Max'",
+    "scores": [
+     0.0,
+     4.0,
+     0.0
+    ],
+    "weights": [
+     0.0177,
+     0.9647,
+     0.0177
+    ],
+    "output": {
+     "dog": 0.0177,
+     "Lily": 0.0,
+     "brown": 0.0177,
+     "Max": 0.9647
+    },
+    "reads": "Max"
+   }
+  ],
+  "part2": [
+   {
+    "label": "key = the token itself (finds 'named', reads 'named')",
+    "tokens": [
+     "a",
+     "girl",
+     "named",
+     "Lily",
+     "saw",
+     "a",
+     "cat",
+     ".",
+     "the",
+     "girl"
+    ],
+    "weights": [
+     0.0157,
+     0.0157,
+     0.8585,
+     0.0157,
+     0.0157,
+     0.0157,
+     0.0157,
+     0.0157,
+     0.0157,
+     0.0157
+    ],
+    "finds_position": 2,
+    "finds_token": "named",
+    "reads": "named"
+   },
+   {
+    "label": "key = the previous token (finds the word after 'named', reads 'Lily')",
+    "tokens": [
+     "a",
+     "girl",
+     "named",
+     "Lily",
+     "saw",
+     "a",
+     "cat",
+     ".",
+     "the",
+     "girl"
+    ],
+    "weights": [
+     0.0157,
+     0.0157,
+     0.0157,
+     0.8585,
+     0.0157,
+     0.0157,
+     0.0157,
+     0.0157,
+     0.0157,
+     0.0157
+    ],
+    "finds_position": 3,
+    "finds_token": "Lily",
+    "reads": "Lily"
+   }
+  ],
+  "note": "Constructed vectors. Illustrates the principle; not a measurement of any trained model."
+ },
+ "provenance": {
+  "larql": "PR #906 build ae426c744 (vindex3/intervene-3-source-value), production backend",
+  "experiments": "EXPLAINER-ATTENTION-001 E2, E3, E4 (protocols frozen; E3 failed G6)"
+ }
+}

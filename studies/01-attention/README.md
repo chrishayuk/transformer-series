@@ -1,0 +1,45 @@
+# 01 · Attention: finding is not reading
+
+Attention does two separate jobs. Queries scored against keys decide **where** to look; values decide **what is read** from there. This study builds that from first principles, runs a non-neural alternative that needed the same split, and tests it inside GPT-2.
+
+## The interactive study (`web/`)
+
+Open `web/index.html` through any static server (`python3 -m http.server -d web`), or see it on chrishayuk.com at `/demos/attention`. Four panels:
+
+| Panel | What runs |
+|---|---|
+| 01 Find, then read | **Live.** `rust/src/main.rs`'s `attention` and `softmax`, compiled to WebAssembly (`findread.wasm`), on three hand-made facts |
+| 02 Find by one thing, read another | **Live.** The same function on a sentence, keyed by each word or by the word before it |
+| 03 Q-LM | **Live.** Q-LM's real working graph (`qlm-graph` at release `trace-golden-v1`) with WG-001's learned lift table (`data/qlm-model.json`). No neural network. Type your own sentence |
+| 04 GPT-2 | **Recorded.** LARQL runs of GPT-2 small, replayed (`web/gpt2-recorded.json`): value-row and key-row interventions on five induction heads. Nothing runs GPT-2 in the browser |
+
+The page shows the functions it runs, cut from the compiled source at build time (`web/source.json`).
+
+## Build and test
+
+```sh
+rustup target add wasm32-wasip1
+sh tests/run.sh       # builds native and WebAssembly, then checks:
+```
+
+- Q-LM in WebAssembly reproduces the published golden trace exactly;
+- the toy reproduces experiment E1's reference weights;
+- the WebAssembly and native builds answer byte for byte the same;
+- the replayed GPT-2 numbers agree with a separately recorded replay.
+
+## Experiments (`experiments/`)
+
+| | Question | Verdict |
+|---|---|---|
+| E1 | Constructed attention: change Q, K and V separately | reference outputs (`e1/reference.json`) |
+| E2 | Does GPT-2 small have induction heads? | **PASS** (`protocol-E2.md`) |
+| E3 | Change what induction heads read (value rows) | value-path gates pass; **formal FAIL** on the upstream addressing gate G6 (`protocol-E3.md`) |
+| E4 | Change where a head looks (key rows) | **PASS** (`protocol-E4.md`) |
+
+Protocols were frozen before each run, and held-out sets were sealed until head selection. All 1,850 intervention runs were cross-checked against an independent Hugging Face implementation, with 0 top-1 disagreements. The interventions use LARQL's V3-INTERVENE-3/4 (chrishayuk/larql PR #906). `prior-art.md` credits the established work: induction heads, QK and OV circuits, activation patching, head redundancy.
+
+Raw per-run records (gigabytes) are not committed. Every protocol names the commands and frozen inputs that regenerate them.
+
+## Data
+
+See `data/NOTICE.md`: TinyStories-derived data is CDLA-Sharing-1.0.

@@ -1,0 +1,16 @@
+[package]
+name = "findread"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "FIND is not READ: attention arithmetic and Q-LM's working graph, as one JSON-in, JSON-out program for the browser (wasm32-wasip1)"
+
+[dependencies]
+qlm-graph = { git = "https://github.com/chrishayuk/qlm", tag = "trace-golden-v1" }
+indexmap = "2.14"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+opt-level = "s"
+lto = true

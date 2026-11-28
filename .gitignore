@@ -1,0 +1,16 @@
+# Model weights, environments and build output
+models/
+**/.venv/
+**/target/
+__pycache__/
+.DS_Store
+# Private working notes
+notes/
+# Raw experiment output (large; the per-item results and summaries are kept)
+studies/*/experiments/**/*.jsonl
+studies/*/experiments/**/*.jsonl.gz
+studies/*/experiments/**/*.npz
+studies/*/experiments/**/work-*/
+studies/*/experiments/e3/smoke/
+studies/*/experiments/runs/
+studies/*/experiments/**/*_lp.json

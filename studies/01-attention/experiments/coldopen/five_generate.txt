@@ -1,0 +1,20 @@
+observe 607a30d783dfa663caf39e06633721c8d4cfcd7e (gpt2) component target backend Reference
+  prompt ids: 50256,12498,26241,7545,8465,17522,5405,11464,49364,12498,26241,7545,8465
+  generated ids: 2266,8237,2330 " red wine white"
+  record: /dev/null (0 bytes), 1205 events over 16 positions, 384 carrier writes (24 per position), complete true
+  stepping: 1.700931334s over 16 positions (106.308208ms per position)
+  provenance fingerprint: 01deaef8f1648c2d006b4eb118fb67678c282d6e3972b832547f865c81743fa8
+  log sha256: d5005a48066d0fdf7143a1e7135e5aeec9aad10626fbdaf90d112e58352d901f
+  head interventions: declaration 32bc22610938f0b455a4751db6e3b66a0729fbb1578e3bf75dce997453557061, 0 declared, 0 fired
+  cache-row interventions: 5 declared, 5 fired
+  final position, top 10:
+        8237  logp -0.6669 " wine"
+       11311  logp -3.2991 " chocolate"
+        8887  logp -4.2173 " tea"
+       30777  logp -4.2405 " grape"
+       11464  logp -4.5757 " rice"
+        3869  logp -4.6397 " gold"
+       26600  logp -4.8866 " vinegar"
+        7543  logp -4.9476 " sugar"
+       12498  logp -5.0508 " honey"
+        2330  logp -5.0909 " white"

@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FIND is not READ: an interactive study</title><link rel="stylesheet" href="playground.css">
+<style>body{margin:0;padding:24px;font:16px/1.5 -apple-system,Helvetica,sans-serif;background:#ece8df}</style></head>
+<body><div id="app"></div>
+<script type="module">
+import { mountPlayground } from "./playground.js";
+const p = new URLSearchParams(location.search).get("panel");
+mountPlayground(document.getElementById("app"), { panels: p ? p.split(",") : undefined, theme: "light" });
+</script></body></html>
