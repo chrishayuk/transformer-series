@@ -105,7 +105,9 @@ function toyPanel() {
       el("div", { class: "fr-bar" }, el("span", { style: `width:${100 * a.weights[i]}%` })),
       el("div", { class: "fr-num" }, `score ${a.scores[i].toFixed(1)} · weight ${a.weights[i].toFixed(3)}`))));
     const mix = WORDS.map((w, i) => [w, a.read[i]]).filter(([, x]) => x > 0.001);
-    read.replaceChildren(el("small", {}, "READ"), el("strong", {}, WORDS[a.read_index]),
+    // The headline names the blend when no single value dominates it.
+    const big = mix.filter(([, x]) => x > 0.25).sort((p, q) => q[1] - p[1]).map(([w]) => w);
+    read.replaceChildren(el("small", {}, "READ"), el("strong", {}, big.length > 1 ? `a blend of ${big.join(" and ")}` : WORDS[a.read_index]),
       el("div", { class: "fr-mix" }, mix.map(([w, x]) => el("span", { style: `flex:${x}`, title: `${w} ${x.toFixed(3)}` }, x > 0.12 ? `${w} ${pct(x)}` : ""))));
     sums.textContent = `scores = keys · query = [${a.scores.map((x) => x.toFixed(1)).join(", ")}]   weights = softmax(scores) = [${a.weights.map((x) => x.toFixed(3)).join(", ")}]`;
   }
