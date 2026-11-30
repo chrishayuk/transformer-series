@@ -1,0 +1,21 @@
+{
+ "what": "Panel 05 (findread.wasm, qlm-block in WebAssembly) against the qlm command (native, aarch64-apple-darwin), both at qlm aa0c986d732f9baebafcdbf97a91ea0d4d885824, on checkpoint ATTENTION-SCALE-001 BC-100k, unchanged (f64; not published yet)",
+ "checkpoint_id": "43e608f26fb8dba14f4854527d7e773914ae6860378212b7e4fcf02abe24157c",
+ "measured": "2026-11-30",
+ "dev_select": {
+  "file": "data/qlm-bc-dev-select.txt",
+  "note": "sentences_sha256 is of the 2,000 sentence lines, without the file's two notice lines (#)",
+  "source": "q-lm data-ts/dev.txt lines 1001-3000 (dev.txt sha256 f15607e5f1b912ae7fac6cef623a221bbb60b2159111fd2cabfc82d438a5cccf, the checkpoint's dev_sha256)",
+  "sentences_sha256": "a1a7e1ad495d13e3cea15c01278567d0548be4ed706e2ba6b85f706367b5664b",
+  "command": "qlm block score CKPT data/qlm-bc-dev-select.txt --tokens OUT",
+  "printed": "2000 sentences, 25865 tokens (END included): 4.647408 bits per token",
+  "tokens": 25865,
+  "bit_identical_tokens": 12056,
+  "max_abs_bits_difference": 1.554312234475219e-14,
+  "max_abs_probability_difference": 2.7755575615628914e-15,
+  "why_not_identical": "the readout's matrix product (matrixmultiply) and exp/ln differ in the last bits between the native aarch64 build and wasm32"
+ },
+ "explain": { "prefixes": 383, "from": "every prefix of the first 30 dev select sentences, --top 5", "printouts_differing": 0 },
+ "generate": { "runs": 100, "samples_each": 5, "from": "prompts \"\", \"once upon a time\", \"the girl named lily\", \"one day\" with seeds 0-24", "printouts_differing": 0 },
+ "rerun": "QLM_BIN=/path/to/qlm sh tests/run.sh repeats a subset (13 prefixes, 5 generations, the whole dev select score)"
+}

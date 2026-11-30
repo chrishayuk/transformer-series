@@ -1,21 +1,24 @@
 // FIND is not READ: an interactive study. No framework.
 //
-//   mountPlayground(host, { panels = ["toy", "lily", "qlm", "gpt2"], theme = "auto" })
+//   mountPlayground(host, { panels = ["toy", "lily", "qlm", "gpt2", "learned"], theme = "auto" })
 //
-// toy, lily and qlm run findread.wasm (Rust, compiled for WASI) in a worker: the numbers drawn
-// are the numbers it returned. gpt2 replays recorded LARQL runs of GPT-2 small (gpt2-recorded.json):
-// nothing here runs GPT-2, and it shows nothing for an arm that was never run.
+// toy, lily, qlm and learned run findread.wasm (Rust, compiled for WASI) in a worker: the numbers
+// drawn are the numbers it returned. learned also fetches Q-LM's BC-100k checkpoint (learned.json
+// lists its files), which the engine verifies and loads. gpt2 replays recorded LARQL runs of
+// GPT-2 small (gpt2-recorded.json): nothing here runs GPT-2, and it shows nothing for an arm that
+// was never run.
 
 let worker = null;
 let nextId = 0;
 const pending = new Map();
 
-function call(request) {
+function call(request, { checkpoint, onprogress } = {}) {
   if (!worker) {
     worker = new Worker(new URL("worker.js", import.meta.url), { type: "module" });
     worker.onmessage = (e) => {
-      const { id, answer, error } = e.data;
+      const { id, answer, error, progress } = e.data;
       const p = pending.get(id);
+      if (progress) { p?.onprogress?.(progress); return; }
       pending.delete(id);
       if (!p) return;
       if (error) p.reject(new Error(error));
@@ -25,8 +28,8 @@ function call(request) {
   }
   const id = ++nextId;
   return new Promise((resolve, reject) => {
-    pending.set(id, { resolve, reject });
-    worker.postMessage({ id, wasmUrl: new URL("findread.wasm", import.meta.url).href, request });
+    pending.set(id, { resolve, reject, onprogress });
+    worker.postMessage({ id, wasmUrl: new URL("findread.wasm", import.meta.url).href, request, checkpoint });
   });
 }
 
@@ -236,6 +239,167 @@ function gpt2Panel() {
   return panel;
 }
 
+// ---------- 05 / Q-LM's learned attention, the whole prediction ----------
+// Numbers as the qlm command prints them: Rust's {:.N} is the exact decimal value rounded half to
+// even, and keeps the sign of a negative zero; toFixed rounds an exact tie up. The tests check that
+// every number this panel shows equals the command's printout.
+export function fixed(x, d) {
+  const neg = x < 0 || Object.is(x, -0);
+  const a = Math.abs(x);
+  let s = a.toFixed(d);
+  const exact = a.toFixed(Math.min(100, d + 40));
+  if (/^50*$/.test(exact.slice(exact.length - 40))) { // an exact tie: round half to even
+    const digits = BigInt(exact.slice(0, exact.length - 40).replace(".", "") || "0");
+    const n = digits % 2n === 0n ? digits : digits + 1n;
+    const t = n.toString().padStart(d + 1, "0");
+    s = d ? `${t.slice(0, t.length - d)}.${t.slice(t.length - d)}` : t;
+  }
+  return (neg ? "-" : "") + s;
+}
+export const signed = (x, d) => (x < 0 || Object.is(x, -0) ? "" : "+") + fixed(x, d);
+export const percent = (p, d) => `${fixed(100 * p, d)}%`;
+
+function learnedPanel({ autoload = false } = {}) {
+  let info = null, loaded = false, explained = null;
+  const status = el("p", { class: "fr-hint", role: "status", "aria-live": "polite" });
+  const prompt = el("input", { class: "fr-text", value: "once upon a time", spellcheck: "false", "aria-label": "Prompt" });
+  const seed = el("input", { class: "fr-num-in", type: "number", min: "0", step: "1", value: "1", "aria-label": "Seed" });
+  const samples = el("input", { class: "fr-num-in", type: "number", min: "1", max: "10", step: "1", value: "3", "aria-label": "Samples" });
+  const lines = el("ol", { class: "fr-gen" });
+  const genCmd = el("code", { class: "fr-cmd" });
+  const genProblem = el("p", { class: "fr-problem" });
+  const prefix = el("input", { class: "fr-text", value: "the dog wanted to play with the cat , so the dog ran to the", spellcheck: "false", "aria-label": "Prefix" });
+  const row = el("div", { class: "fr-sentence" });
+  const stages = el("div", { class: "fr-stages" });
+  const expCmd = el("code", { class: "fr-cmd" });
+  const expProblem = el("p", { class: "fr-problem" });
+  const askGen = latest(call), askExp = latest(call);
+  onResize(row, () => explained && drawArcs());
+  const mb = (n) => `${(n / 1e6).toFixed(1)} MB`;
+  const options = () => ({ checkpoint: { url: new URL(info.checkpoint, import.meta.url).href, files: info.files },
+    onprogress: ({ loaded: n, total }) => { if (!loaded) status.textContent = `Downloading the checkpoint: ${mb(n)} of ${mb(total)}…`; } });
+  const quote = (t) => `"${t.replace(/["\\$`]/g, "\\$&")}"`;
+  const tokenLine = (ws) => ws.join(" ");
+
+  async function generate() {
+    genProblem.textContent = "";
+    const s = Number(seed.value), n = Number(samples.value);
+    if (!Number.isSafeInteger(s) || s < 0) { genProblem.textContent = "the seed is a whole number from 0"; return; }
+    if (!Number.isInteger(n) || n < 1 || n > 10) { genProblem.textContent = "between 1 and 10 samples"; return; }
+    genCmd.textContent = `qlm block generate CKPT --prompt ${quote(prompt.value)} --seed ${s} --samples ${n}`;
+    let a;
+    try { a = await askGen({ cmd: "generate", prompt: prompt.value, seed: s, samples: n }, options()); } catch (e) { if (e.message !== "superseded") genProblem.textContent = e.message; return; }
+    ready();
+    lines.replaceChildren(...a.lines.map((ws) => el("li", {}, ws.map((w, i) => el("button", { type: "button", class: "fr-wordbtn" + (i < a.prompt.length ? " given" : ""),
+      title: `inspect the word after “${tokenLine(ws.slice(0, i + 1))}”`, onclick: () => { prefix.value = tokenLine(ws.slice(0, i + 1)); explain(); prefix.scrollIntoView({ block: "nearest", behavior: "smooth" }); } }, w)))));
+  }
+
+  function stage(letter, title, sub, ...body) {
+    return el("section", { class: "fr-stage" }, el("p", { class: "fr-stage-head" }, el("span", { class: "fr-stage-letter" }, letter), el("strong", {}, title), el("span", { class: "fr-hint" }, sub)), ...body);
+  }
+  const table = (head, rows, cls = "") => el("div", { class: "fr-table-wrap" }, el("table", { class: "fr-table " + cls },
+    el("thead", {}, el("tr", {}, head.map((h) => el("th", {}, h)))), el("tbody", {}, rows)));
+
+  function drawArcs() {
+    const a = explained;
+    const weights = a.prefix.map((_, i) => a.candidates.find((c) => c.pos === i + 1)?.weight ?? 0);
+    arcs(row, a.prefix.length - 1, weights, { min: 0.005 });
+  }
+
+  async function explain() {
+    expProblem.textContent = "";
+    expCmd.textContent = `qlm block explain CKPT ${quote(prefix.value)} --top 5`;
+    let a;
+    try { a = await askExp({ cmd: "explain", text: prefix.value, top: 5 }, options()); } catch (e) { if (e.message !== "superseded") expProblem.textContent = e.message; return; }
+    ready();
+    explained = a;
+    const last = a.prefix.length - 1;
+    const w = (c) => a.candidates.find((x) => x.pos === c + 1);
+    row.replaceChildren(...a.prefix.map((t, i) => el("div", { class: "fr-chip" + (i === last ? " query" : "") + (w(i) && w(i).weight >= 0.1 ? " found" : "") },
+      el("span", { class: "fr-word" }, t), el("small", {}, i === last ? "query" : w(i) ? percent(w(i).weight, 1) : "·"))),
+      el("div", { class: "fr-chip next" }, el("span", { class: "fr-word" }, "?"), el("small", {}, `word ${a.t + 1}`)));
+    requestAnimationFrame(drawArcs);
+    const maxW = Math.max(...a.candidates.map((c) => c.weight), 1e-9);
+    const top = a.top[0];
+    stages.replaceChildren(
+      stage("a", "Where to look", "each earlier word's score = content + distance + by-query",
+        a.candidates.length ? table(["pos", "word", "dist", "band", "content", "distance", "by-query", "score"], a.candidates.map((c) =>
+          el("tr", {}, el("td", {}, c.pos), el("td", { class: "w" }, c.word), el("td", {}, c.dist), el("td", {}, c.band),
+            ...[c.content, c.distance, c.by_query].map((x) => el("td", { class: x < 0 ? "neg" : "pos" }, signed(x, 3))), el("td", { class: "sum" }, signed(c.score, 3)))))
+          : el("p", { class: "fr-mute" }, "no earlier word to look at yet"),
+        el("p", { class: "fr-note" }, "content: how this query word relates to that word (q M k). distance: the learned preference for the distance band, the same for every query. by-query: how this query word shifts that band's preference.")),
+      stage("b", "How much of each", `the engine's ${a.weighting} over the scores`,
+        a.candidates.length ? el("div", { class: "fr-weights" }, a.candidates.map((c) => el("div", { class: "fr-wrow" },
+          el("span", { class: "w" }, c.word), el("span", { class: "fr-bar" }, el("span", { style: `width:${(100 * c.weight / maxW).toFixed(2)}%` })), el("code", {}, percent(c.weight, 1)))))
+          : el("p", { class: "fr-mute" }, "—"),
+        a.candidates.length ? el("p", { class: "fr-note" }, `${a.candidates.length} candidates; effective reads ${fixed(a.effective_reads, 2)} (entropy ${fixed(a.entropy_bits, 2)} bits). Bars are relative to the largest weight.`) : null),
+      stage("c", "What it reads", "the weighted blend of those words' vectors",
+        a.nearest.length ? el("div", { class: "fr-detail" },
+          el("div", {}, el("small", {}, "LENGTH OF THE READ"), el("code", {}, fixed(a.read_length, 3))),
+          el("div", {}, el("small", {}, "NEAREST WORDS (COSINE)"), a.nearest.map((n) => el("span", { class: "fr-pill read" }, `${n.word} ${fixed(n.cos, 2)}`))))
+          : el("p", { class: "fr-mute" }, "nothing: there is no earlier word to read")),
+      stage("d", "How it is used", "each word's logit = current word + read + bias; p is the softmax over all words",
+        table(["word", "p", "current", "read", "bias"], a.top.map((r) => el("tr", {}, el("td", { class: "w" }, r.word), el("td", { class: "sum" }, percent(r.p, 2)),
+          ...[r.current, r.read, r.bias].map((x, k) => el("td", { class: (k === 1 ? "rd " : "") + (x < 0 ? "neg" : "pos") }, signed(x, 3))))))),
+      stage("e", "Without the read", "recomputed by the engine: the state rebuilt with the read set to zero, then decoded again",
+        el("div", { class: "fr-compare" },
+          el("p", {}, el("strong", {}, top.word), ` ${percent(top.p, 2)} with the read → `, el("strong", {}, percent(top.p_without_read, 2)), " without it"),
+          table(["word", "with the read", "without"], a.top.map((r) => el("tr", {}, el("td", { class: "w" }, r.word), el("td", {}, percent(r.p, 2)), el("td", {}, percent(r.p_without_read, 2))))),
+          el("div", { class: "fr-detail" }, el("div", {}, el("small", {}, "ITS OWN TOP WORDS"), a.without_read.map((r) => el("span", { class: "fr-pill" }, `${r.word} ${percent(r.p, 2)}`)))))));
+  }
+
+  function ready() {
+    if (loaded) return;
+    loaded = true;
+    status.textContent = `Checkpoint ${info.id.slice(0, 8)}… verified and loaded (${mb(info.bytes)}, f64, unchanged).`;
+  }
+  function start() {
+    load.remove();
+    status.textContent = `Downloading the checkpoint (${mb(info.bytes)})…`;
+    generate();
+    explain();
+  }
+  const load = el("button", { type: "button", class: "fr-go", onclick: start }, "Load the model");
+  const panel = el("section", { class: "fr-panel", "data-panel": "learned" },
+    el("p", { class: "fr-label" }, "05 / Q-LM'S LEARNED ATTENTION: ONE PREDICTION, STAGE BY STAGE"),
+    el("p", { class: "fr-badge" }, "Sentence-level model: it reads one sentence at a time, from its start."),
+    el("p", { class: "fr-lede" }, "A larger Q-LM model, trained on 100,000 TinyStories sentences. It is built from explicit operations, each learned on its own; where to look is a learned relevance, fitted with local gradients rather than end-to-end backpropagation. Generate a sentence, then inspect how it predicts the word after any prefix: where it looks, how much of each word it takes, what that reads, and how the read changes the prediction."),
+    el("div", { class: "fr-row" }, load, status),
+    el("p", { class: "fr-label" }, "GENERATE"),
+    el("div", { class: "fr-row" }, prompt,
+      el("label", { class: "fr-hint" }, "seed ", seed), el("label", { class: "fr-hint" }, "samples ", samples),
+      el("button", { type: "button", class: "fr-go", onclick: () => { load.isConnected ? start() : generate(); } }, "Generate")),
+    lines, genProblem, el("p", { class: "fr-note" }, "The same as ", genCmd, ": the command's splitmix64 generator, one draw per word. Click a word to inspect the prediction after it."),
+    el("p", { class: "fr-label" }, "INSPECT THE NEXT WORD"),
+    el("div", { class: "fr-row" }, prefix, el("button", { type: "button", class: "fr-go", onclick: () => { load.isConnected ? start() : explain(); } }, "Explain")),
+    row, stages, expProblem, el("p", { class: "fr-note" }, "The same as ", expCmd, "."),
+    el("p", { class: "fr-label" }, "THE ENGINE'S OWN CODE: THE READ, AND THE PREDICTION WITHOUT IT"),
+    code("block_read"),
+    el("p", { class: "fr-note" }, "Runs Q-LM's block engine (qlm-block, compiled to WebAssembly) on checkpoint ATTENTION-SCALE-001 BC-100k, fetched unchanged (f64) and verified by its sha256 hashes before use. Text is lower-cased and split as the training data was; words outside its 8,525-word vocabulary become <unk>. Trained on TinyStories (Eldan & Li, 2023; CDLA-Sharing-1.0)."));
+  // The checkpoint is not published yet: it is served only where a developer has put a copy.
+  genCmd.textContent = `qlm block generate CKPT --prompt ${quote(prompt.value)} --seed ${seed.value} --samples ${samples.value}`;
+  expCmd.textContent = `qlm block explain CKPT ${quote(prefix.value)} --top 5`;
+  const unpublished = (why) => {
+    load.remove();
+    row.hidden = true;
+    for (const c of panel.querySelectorAll("input, button")) c.disabled = true;
+    status.replaceChildren(el("span", { class: "fr-unpublished" }, el("strong", {}, "This model is not published yet. "), why,
+      " A developer with the checkpoint enables this panel with ", el("code", {}, "QLM_BC_CKPT=/path/to/fblock-F1-100k-att-learnBC node web/build.mjs"),
+      ", which checks every file against learned.json and copies it to web/ckpt/ (kept out of git)."));
+  };
+  fetch(new URL("learned.json", import.meta.url)).then((r) => r.json()).then(async (d) => {
+    info = d;
+    load.textContent = `Load the model (${mb(d.bytes)})`;
+    panel.querySelector(".fr-note:last-of-type").append(` Checkpoint ${d.id}.`);
+    let manifest = null;
+    try { const r = await fetch(new URL(`${d.checkpoint}manifest.json`, import.meta.url)); if (r.ok) manifest = await r.json(); } catch { /* not served here */ }
+    if (!manifest) return unpublished(`Its checkpoint (${d.id.slice(0, 8)}…) is not on this server.`);
+    if (manifest.checkpoint_id !== d.id) return unpublished(`The checkpoint on this server is ${String(manifest.checkpoint_id).slice(0, 8)}…, not ${d.id.slice(0, 8)}….`);
+    if (autoload) start();
+  });
+  return panel;
+}
+
 // The functions the page runs, cut from the compiled source at build time (source.json).
 let sourcePromise = null;
 const source = () => (sourcePromise ??= fetch(new URL("source.json", import.meta.url)).then((r) => r.json()));
@@ -258,10 +422,13 @@ function onResize(node, redraw) {
   new ResizeObserver((entries) => { const nw = entries[0].contentRect.width; if (Math.abs(nw - w) > 1) { w = nw; redraw(); } }).observe(node);
 }
 
-const PANELS = { toy: toyPanel, lily: lilyPanel, qlm: qlmPanel, gpt2: gpt2Panel };
+const PANELS = { toy: toyPanel, lily: lilyPanel, qlm: qlmPanel, gpt2: gpt2Panel, learned: learnedPanel };
 
-export function mountPlayground(host, { panels = Object.keys(PANELS), theme = "auto" } = {}) {
-  const root = el("div", { class: "fr" + (theme === "light" ? " fr-light" : "") }, panels.map((p) => PANELS[p]()));
+// learned downloads its checkpoint (about 14 MB) by itself only when it is asked for by name;
+// in the full page it waits for a click.
+export function mountPlayground(host, { panels, theme = "auto" } = {}) {
+  const chosen = panels ?? Object.keys(PANELS);
+  const root = el("div", { class: "fr" + (theme === "light" ? " fr-light" : "") }, chosen.map((p) => PANELS[p]({ autoload: panels != null })));
   host.replaceChildren(root);
   return { destroy: () => host.replaceChildren() };
 }

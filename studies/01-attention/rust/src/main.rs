@@ -8,6 +8,11 @@
 //! - `qlm`: Q-LM's working graph, the real engine (`qlm-graph` at release `trace-golden-v1`), with
 //!   WG-001's learned (w, w) lift table, under value type `w` or `succ`. Every pass at every
 //!   position runs as in scoring, and each pass's trace is returned.
+//! - `explain`, `generate`, `score`, `inspect`: Q-LM's learned-attention block (`qlm-block`),
+//!   from the checkpoint directory given as the program's first argument (`learned.rs`). Each
+//!   answers as `qlm block explain | generate | score` does, and carries the command's printout.
+mod learned;
+
 use indexmap::IndexMap;
 use qlm_graph::{Graph, LiftTable, Op, Predict, ValueKind};
 use serde::Deserialize;
@@ -26,6 +31,22 @@ enum Request {
     Toy { q: Vec<f64>, keys: Vec<Vec<f64>>, values: Vec<Vec<f64>>, #[serde(default = "one")] scale: f64 },
     Lily { text: String, key: String },
     Qlm { text: String, value: String },
+    Explain { text: String, #[serde(default = "five")] top: usize },
+    Generate { #[serde(default)] prompt: String, #[serde(default = "seed")] seed: u64, #[serde(default = "five")] samples: usize,
+               #[serde(default = "forty")] max: usize },
+    Score { sentences: Vec<String> },
+    Inspect {},
+}
+
+// The `qlm block` command's defaults.
+fn five() -> usize {
+    5
+}
+fn seed() -> u64 {
+    42
+}
+fn forty() -> usize {
+    40
 }
 
 fn one() -> f64 {
@@ -190,6 +211,16 @@ fn main() {
             Request::Toy { q, keys, values, scale } => toy(q, keys, values, scale),
             Request::Lily { text, key } => lily(&text, &key),
             Request::Qlm { text, value } => qlm(&text, &value),
+            block => {
+                let dir = std::env::args().nth(1).ok_or("this request needs the checkpoint directory as the first argument")?;
+                let l = learned::load(&dir)?;
+                match block {
+                    Request::Explain { text, top } => learned::explain(&l, &text, top),
+                    Request::Generate { prompt, seed, samples, max } => learned::generate(&l, &prompt, seed, samples, max),
+                    Request::Score { sentences } => learned::score(&l, &sentences),
+                    _ => learned::inspect(&l),
+                }
+            }
         });
     match answer {
         Ok(j) => println!("{j}"),
