@@ -1,6 +1,6 @@
 # Prior-art review: EXPLAINER-ATTENTION-001
 
-Reviewed 2026-11-28. All quotes below were read in the primary source (arXiv PDF text, transformer-circuits.pub HTML, ACL Anthology). "Paper says" means stated in the source. "Our reading" means my interpretation. Unverified points are marked **[unverified]**.
+Reviewed 2026-11-28. All quotes below were read in the primary source (arXiv PDF text, transformer-circuits.pub HTML, ACL Anthology). "Paper says" means stated in the source. "Our reading" means my interpretation. Unverified points are marked **[unverified]**. Items 8 and 9 were added 2026-11-30, read in the OpenAI PDF and on the arXiv abstract page.
 
 ## 1. Vaswani et al. 2017
 Vaswani, Shazeer, Parmar, Uszkoreit, Jones, Gomez, Kaiser, Polosukhin. "Attention Is All You Need." NeurIPS 2017. https://arxiv.org/abs/1706.03762
@@ -58,6 +58,19 @@ Relation: all six of our heads **match published indices**. L5H5 and L6H9 are th
 - Kissane et al. 2024 call GPT-2's induction heads "seemingly redundant".
 - Relation: our 5-heads-yes, 1-head-no result is **consistent** with the redundancy findings and **extends** them to a value-transplant on induction heads. Our reading: our single-head result is a sufficiency test, while the backup-head findings come from ablation. The likely explanation is that 4 clean heads outvote 1 patched head, not self-repair. Don't call it the Hydra effect on screen.
 
+## 8. Radford et al. 2019, GPT-2
+Radford, Wu, Child, Luan, Amodei, Sutskever. "Language Models are Unsupervised Multitask Learners." OpenAI technical report, 2019 (released with OpenAI's post of 14 February 2019). https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf
+
+- Paper says (Abstract): "Our largest model, GPT-2, is a 1.5B parameter Transformer that achieves state of the art results on 7 out of 8 tested language modeling datasets in a zero-shot setting but still underfits WebText."
+- Paper says (Table 2, "Architecture hyperparameters for the 4 model sizes"): the smallest is 117M parameters, 12 layers, d_model 768. Sec. 3: "The smallest model is equivalent to the original GPT."
+- Relation: this is the source of the model E2–E4 and panel 04 run (GPT-2 small, the 12-layer, 768-wide model). Our reading: the paper counts it as 117M parameters; the released checkpoint is usually quoted as 124M. Use "GPT-2 small", not a parameter count, on screen unless the count is sourced.
+
+## 9. Eldan & Li 2023, TinyStories
+Eldan, Li. "TinyStories: How Small Can Language Models Be and Still Speak Coherent English?" arXiv:2305.07759, 2023 (v1 12 May 2023, v2 24 May 2023). https://arxiv.org/abs/2305.07759. Dataset: https://huggingface.co/datasets/roneneldan/TinyStories (the card's licence: CDLA-Sharing-1.0).
+
+- Paper says (Abstract): "Language models (LMs) are powerful tools for natural language processing, but they often struggle to produce coherent and fluent text when they are small." It describes TinyStories as "a synthetic dataset of short stories".
+- Relation: the data every Q-LM model in this study was learned from (panel 03's lift table, panel 05's checkpoint) and the dev sentences in `data/qlm-bc-dev-select.txt`. Credit it, with its licence, wherever Q-LM's outputs are shown (`data/NOTICE.md`).
+
 ## What we must credit on screen
 1. Vaswani et al. 2017: Q/K/V and scaled dot-product attention.
 2. Elhage et al. 2021: the QK vs OV split, K-composition, previous-token + induction circuit.
@@ -65,4 +78,6 @@ Relation: all six of our heads **match published indices**. L5H5 and L6H9 are th
 4. Wang et al. 2022 (IOI): GPT-2 heads 5.5, 6.9 and 4.11 (and 2.2), path patching of keys and values, backup heads/redundancy.
 5. Kissane/Krzyzanowski et al. 2024: 5.1, 7.10 and 7.2 as induction heads.
 6. Heimersheim & Nanda 2024 (and Vig et al. 2020 causal mediation, cited there): activation patching as the method behind our transplant.
-7. Optionally Jain & Wallace / Wiegreffe & Pinter 2019 and the Hydra effect, only if the video says "attention is not explanation" or "self-repair".
+7. Radford et al. 2019: GPT-2, the model panel 04 and E2–E4 run.
+8. Eldan & Li 2023: TinyStories, the data Q-LM learned from (CDLA-Sharing-1.0).
+9. Optionally Jain & Wallace / Wiegreffe & Pinter 2019 and the Hydra effect, only if the video says "attention is not explanation" or "self-repair".
