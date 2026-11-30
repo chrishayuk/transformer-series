@@ -189,7 +189,7 @@ function qlmPanel() {
       last ? el("div", {}, el("small", {}, "PREDICTS THE NEXT WORD"), answer.identity.top.slice(0, 3).map((t) => el("span", { class: "fr-pill predict" }, `${t.token} ${pct(t.p)}`))) : null);
   }
   const panel = el("section", { class: "fr-panel", "data-panel": "qlm" },
-    el("p", { class: "fr-label" }, "03 / Q-LM: A GRAPH, NO NEURAL NETWORK"),
+    el("p", { class: "fr-label" }, "03 / Q-LM: A GRAPH, AND A LIFT TABLE LEARNED BY COUNTING"),
     el("p", { class: "fr-lede" }, "Q-LM reads a story into a graph, one node per word. One learned operation looks back from the current word using a table of counted lifts: how much likelier the word that followed an earlier node is to come next. Then it reads either that node's word, or the word that came after it."),
     el("div", { class: "fr-row" }, input, choice([["w", "read the word"], ["succ", "read what came after"]], value, (v) => { value = v; run(); }),
       el("button", { type: "button", class: "fr-go", onclick: run }, "Run")),
@@ -198,7 +198,7 @@ function qlmPanel() {
     graph, detail, problem,
     el("p", { class: "fr-label" }, "THE ENGINE'S OWN CODE: HOW IT FINDS, AND WHAT IT READS"),
     code("qlm_score", "qlm_strength", "qlm_read"),
-    el("p", { class: "fr-note" }, "Line widths are each match's score relative to the best match, not probabilities. Runs Q-LM's working graph (qlm-graph at release trace-golden-v1, compiled to WebAssembly) with WG-001's lift table: 40,182 pairs counted from 300 TinyStories stories. Lower-case words from its vocabulary only; a full stop ends a sentence."));
+    el("p", { class: "fr-note" }, "Line widths are each match's score relative to the best match, not probabilities. Runs Q-LM's working graph (qlm-graph at release trace-golden-v1, compiled to WebAssembly) with WG-001's lift table: 40,182 pairs counted from 300 TinyStories stories, learned by counting alone, with no gradients. Lower-case words from its vocabulary only; a full stop ends a sentence."));
   run();
   return panel;
 }

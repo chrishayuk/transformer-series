@@ -1,6 +1,6 @@
 # 01 · Attention: finding is not reading
 
-Attention does two separate jobs. Queries scored against keys decide **where** to look; values decide **what is read** from there. This study builds that from first principles, runs a non-neural alternative that needed the same split, and tests it inside GPT-2.
+Attention does two separate jobs. Queries scored against keys decide **where** to look; values decide **what is read** from there. This study builds that from first principles, runs Q-LM, whose explicit, separately learned operations needed the same split, and tests it inside GPT-2.
 
 ## The interactive study (`web/`)
 
@@ -10,7 +10,7 @@ Open `web/index.html` through any static server (`python3 -m http.server -d web`
 |---|---|
 | 01 Find, then read | **Live.** `rust/src/main.rs`'s `attention` and `softmax`, compiled to WebAssembly (`findread.wasm`), on three hand-made facts |
 | 02 Find by one thing, read another | **Live.** The same function on a sentence, keyed by each word or by the word before it |
-| 03 Q-LM | **Live.** Q-LM's real working graph (`qlm-graph` at release `trace-golden-v1`) with WG-001's learned lift table (`data/qlm-model.json`). No neural network. Type your own sentence |
+| 03 Q-LM | **Live.** Q-LM's real working graph (`qlm-graph` at release `trace-golden-v1`) with WG-001's lift table (`data/qlm-model.json`), learned by counting word pairs: no gradients. Type your own sentence |
 | 04 GPT-2 | **Recorded.** LARQL runs of GPT-2 small, replayed (`web/gpt2-recorded.json`): value-row and key-row interventions on five induction heads. Nothing runs GPT-2 in the browser |
 | 05 Learned attention (`?panel=learned`) | **Live.** Q-LM's block engine (`qlm-block` at qlm `aa0c986`) on checkpoint ATTENTION-SCALE-001 BC-100k (f64, 14.4 MB), checked against the hashes in `web/learned.json`. Its operations are explicit and fitted separately: the attention relevance with local gradients, in alternating rounds, not end-to-end backpropagation. Generation, and one prediction stage by stage: where to look, the softmax weights, what is read, how it is used, and the prediction recomputed without the read. A sentence-level model: one sentence at a time. **The checkpoint is not published yet**, so the panel runs only where a developer has a local copy (below) |
 
