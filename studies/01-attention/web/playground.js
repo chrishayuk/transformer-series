@@ -363,7 +363,7 @@ function learnedPanel({ autoload = false } = {}) {
   const panel = el("section", { class: "fr-panel", "data-panel": "learned" },
     el("p", { class: "fr-label" }, "05 / Q-LM'S LEARNED ATTENTION: ONE PREDICTION, STAGE BY STAGE"),
     el("p", { class: "fr-badge" }, "Sentence-level model: it reads one sentence at a time, from its start."),
-    el("p", { class: "fr-lede" }, "A larger Q-LM model, trained on 100,000 TinyStories sentences. It is built from explicit operations, each learned on its own; where to look is a learned relevance, fitted with local gradients rather than end-to-end backpropagation. Generate a sentence, then inspect how it predicts the word after any prefix: where it looks, how much of each word it takes, what that reads, and how the read changes the prediction."),
+    el("p", { class: "fr-lede" }, "A larger Q-LM model: its word vectors are built from 100,000 TinyStories sentences, and its attention and prediction table are fitted on 15,000 of them. It is built from explicit operations, each learned on its own; where to look is a learned relevance, fitted with local gradients rather than end-to-end backpropagation. Generate a sentence, then inspect how it predicts the word after any prefix: where it looks, how much of each word it takes, what that reads, and how the read changes the prediction."),
     el("div", { class: "fr-row" }, load, status),
     el("p", { class: "fr-label" }, "GENERATE"),
     el("div", { class: "fr-row" }, prompt,
