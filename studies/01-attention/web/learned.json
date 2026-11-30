@@ -1,0 +1,54 @@
+{
+ "checkpoint": "ckpt/fblock-F1-100k-att-learnBC/",
+ "id": "43e608f26fb8dba14f4854527d7e773914ae6860378212b7e4fcf02abe24157c",
+ "engine": "qlm-block @ aa0c986d732f9baebafcdbf97a91ea0d4d885824",
+ "note": "ATTENTION-SCALE-001 arm BC-100k, chosen round 3: learned relevance (softmax over every earlier word) and its matched readout",
+ "bytes": 14426494,
+ "files": [
+  {
+   "path": "manifest.json",
+   "bytes": 2735,
+   "sha256": "e15bf4a68c79c529cf3ccfeb05bb9757c43ecea0bab1aa9bc46b288dac2e8b5f"
+  },
+  {
+   "path": "vocab.txt",
+   "bytes": 62367,
+   "sha256": "04c64ac6abfa9e3e8cf3f7dfeddc2e9d31c13451d990cf6ea16a363ed9cafbf3"
+  },
+  {
+   "path": "arrays/a_map.npy",
+   "bytes": 33408,
+   "sha256": "dddafc6e4a58beb6a15af3a4e7babddf251ac26c7518fb5bd8bcf20e9de28f57"
+  },
+  {
+   "path": "arrays/bb.npy",
+   "bytes": 160,
+   "sha256": "f6de3c44d9a68b92f177301b329900aa282b977016e2b09ddb298e62d86c6f8c"
+  },
+  {
+   "path": "arrays/ein.npy",
+   "bytes": 4365952,
+   "sha256": "9afecfc3e79ab6e8a9b8e598fc3bb3be9ab5372a350f7d56e2e36a1b7126dc2e"
+  },
+  {
+   "path": "arrays/eq1.npy",
+   "bytes": 1159800,
+   "sha256": "34d91c4ef64a09747e3fefdef3537716977982634d8621d1a86612c3e7880b78"
+  },
+  {
+   "path": "arrays/m.npy",
+   "bytes": 2440,
+   "sha256": "2231fc91da668b5feedbd962d3ab79900c0271427f68f05e0e0998f934f0dc1a"
+  },
+  {
+   "path": "arrays/qb.npy",
+   "bytes": 672,
+   "sha256": "3b4913f8c04b1a1f0a5dd5fa553eaaa1d881487b4e7baa0bd43dc39aea04e39b"
+  },
+  {
+   "path": "arrays/w.npy",
+   "bytes": 8798960,
+   "sha256": "123f7c4823f03a13d69f62fc6da8093611c56ed903f916c8d4d8fd5f39ebce9f"
+  }
+ ]
+}

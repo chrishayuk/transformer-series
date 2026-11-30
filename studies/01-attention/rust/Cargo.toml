@@ -3,10 +3,13 @@ name = "findread"
 version = "0.1.0"
 edition = "2021"
 license = "Apache-2.0"
-description = "FIND is not READ: attention arithmetic and Q-LM's working graph, as one JSON-in, JSON-out program for the browser (wasm32-wasip1)"
+description = "FIND is not READ: attention arithmetic, Q-LM's working graph and its learned-attention block, as one JSON-in, JSON-out program for the browser (wasm32-wasip1)"
 
 [dependencies]
 qlm-graph = { git = "https://github.com/chrishayuk/qlm", tag = "trace-golden-v1" }
+# The learned-attention block (panel 05), at qlm main aa0c986 (after `qlm block score`, PR #3)
+qlm-block = { git = "https://github.com/chrishayuk/qlm", rev = "aa0c986d732f9baebafcdbf97a91ea0d4d885824" }
+qlm-format = { git = "https://github.com/chrishayuk/qlm", rev = "aa0c986d732f9baebafcdbf97a91ea0d4d885824" }
 indexmap = "2.14"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"

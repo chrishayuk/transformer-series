@@ -1,0 +1,2002 @@
+# Changed data, CDLA-Sharing-1.0 (https://cdla.dev/sharing-1-0/). Source: TinyStories, Ronen Eldan and Yuanzhi Li (2023), https://huggingface.co/datasets/roneneldan/TinyStories, arXiv:2305.07759.
+# Changes: prepared as Q-LM's training data was (q-lm tools/ts_prep.py: lower-cased, split into sentences and tokens, sentences of 2 to 40 tokens kept, words outside an 8,525-word vocabulary written <unk>); these are lines 1001-3000 of its dev split. See data/NOTICE.md.
+he thanked his friends for helping him .
+they all played together in the pond , happy and clean .
+the end .
+once upon a time , there was a strong man named jack .
+jack loved to play in the snow .
+one day , jack went outside to play and saw that the ground was covered in snow .
+he decided to fill his bucket with snow and make a snowman .
+jack made the snowman ' s body with the snow he filled in his bucket .
+he added a carrot for the nose , two stones for the eyes , and a hat on top .
+the snowman looked so happy and strong .
+jack was proud of his work .
+as the sun began to set , jack knew it was time to go inside .
+he said goodbye to his snowman and promised to come back and play again tomorrow .
+from that day on , jack filled his bucket with snow every time he went outside to play .
+he loved making snowmen and playing in the snow .
+once upon a time , there was an octopus named otto .
+otto loved to dance in the ocean .
+he would wiggle and jiggle his tentacles to the music of the waves .
+one day , otto met a little fish named finny .
+" hi , finny !
+do you want to dance with me ? " asked otto .
+" i can ' t dance , otto .
+i ' m too frustrated , " replied finny .
+" why are you frustrated , finny ? " asked otto .
+" i can ' t swim as fast as the other fish , and i can ' t dance like you , " said finny sadly .
+" don ' t worry , finny .
+you don ' t have to be like anyone else .
+just be yourself and dance in your own way , " said otto .
+so , finny tried to wiggle and jiggle his little fins , and soon he was dancing with otto .
+they danced and danced until the sun went down , and the ocean was filled with the sound of their joyful laughter .
+once upon a time , there was a jolly frog named freddy .
+freddy loved to jump and play with his friends in the pond .
+one day , freddy saw his friend lily painting a picture .
+" wow , lily !
+your painting is so pretty ! " said freddy .
+" thank you , freddy ! " replied lily .
+" do you want to help me paint some more ? " freddy jumped up and down with excitement .
+" yes , please !
+i love to paint ! " so , freddy and lily painted together all day long .
+they painted flowers , trees , and even a big rainbow .
+freddy had so much fun that he forgot to jump for a little while .
+but when they finished painting , freddy jumped even higher than before !
+the end .
+once upon a time , there was a little girl named lily .
+she had a big sister named emma who was very strong .
+one day , lily wanted to try to lift a heavy frame all by herself .
+but she was too weak and the frame fell on her foot .
+she started to scream .
+emma heard her sister ' s scream and asked , " lily , what happened ?
+are you okay ? " lily said , " no , my foot hurts .
+the frame fell on it . " emma helped lily lift the frame off her foot and said , " you should ask for help if something is too heavy .
+it ' s okay to be weak sometimes . " lily nodded and said , " thank you , emma .
+you ' re strong and helpful . " from that day on , lily always asked for help when something was too heavy for her to lift .
+once upon a time , there was a little boy named timmy .
+timmy had a goal to find his lost toy .
+he searched everywhere but couldn ' t find it .
+he felt sad because he really needed it to sleep .
+one day , timmy saw a black cat in his backyard .
+the cat looked at him and meowed .
+timmy thought the cat might know where his toy was .
+so he followed the cat .
+the cat led timmy to a bush where his toy was hiding !
+timmy felt happy and hugged his toy .
+he thanked the black cat for helping him find his toy .
+from that day on , timmy knew that if he ever needed help , he could always ask the black cat .
+once upon a time , there was a small mouse named timmy .
+timmy was always scared of everything and everyone .
+he would hide in his little hole all day , every day .
+one day , timmy saw a big cat walking towards him .
+he was so scared that he didn ' t know what to do .
+he thought about running away , but he knew the cat was faster .
+just then , timmy remembered something his mommy had told him .
+she said that if he ever felt scared , he should answer with courage .
+so , timmy took a deep breath and stood up to the cat .
+to his surprise , the cat just walked away .
+from that day on , timmy was no longer scared of anything .
+he learned that sometimes , even the smallest of creatures can have the biggest courage .
+once upon a time , there was a little girl named lily .
+she loved to skip and play outside in the sunshine .
+one day , she found a yummy - looking case on the ground .
+she picked it up and shook it , but it didn ' t make any noise .
+lily decided to take the case home with her .
+she put it on her shelf and forgot about it for a while .
+but one day , she remembered the case and decided to open it .
+inside , she found something very special - a shiny necklace !
+lily was so happy to have found the necklace in the case .
+she put it on and skipped around her house , feeling very fancy .
+from then on , she always remembered to keep an eye out for special <unk> that might have something yummy inside .
+once upon a time , there was a woman named lily .
+she loved to go for walks in the park .
+one day , she met a rude man who said mean things to her .
+she continued to go for walks in the park every day .
+one day , the man saw the woman again and apologized for being rude .
+he said , " i was wrong to say mean things to you .
+can we be friends ? " the woman smiled and said , " of course !
+i ' m happy to go for a walk with you . " and from that day on , they went for walks in the park together and became good friends .
+once upon a time , there was a little girl named lily .
+she loved to eat cereal for breakfast every day .
+one day , her friend timmy came over to play .
+lily had a big bowl of cereal , but timmy didn ' t have any breakfast .
+lily shared her cereal with timmy because she trusted him .
+after they finished playing , timmy went home .
+lily ' s mom asked her if she shared her cereal with timmy .
+lily said yes , and her mom was proud of her for being kind and sharing .
+the next day , lily went to timmy ' s house to play .
+she saw that timmy had a big toy that she really wanted .
+she felt envious of timmy ' s toy and asked if she could play with it .
+timmy said no and lily got upset .
+she didn ' t trust timmy anymore .
+lily went home feeling sad because she lost her friend ' s trust .
+she learned that it ' s important to be kind and share , but also to trust others and be trustworthy .
+once upon a time , there was a little girl named lily .
+she loved to play outside in her yard .
+one day , she saw a tall hedge in her yard .
+it was so tall that she couldn ' t see over it .
+lily went to her mommy and said , " mommy , i want to pack a picnic and eat it by the tall hedge . " her mommy said , " that ' s a great idea , lily .
+let ' s pack some sandwiches and juice . " so , lily and her mommy packed a picnic and went outside to eat by the tall hedge .
+as they were eating , they heard a voice say , " hello there ! " it was a little bird sitting on a branch of the tall hedge .
+lily said , " hi little bird !
+do you want to join us for our picnic ? " the little bird said , " yes , please ! " they all had a great time eating and talking by the tall hedge .
+and from that day on , lily and the little bird became best friends .
+once upon a time , there was a little girl named lily .
+she loved to eat sugar because it was so yummy .
+one day , her mommy told her that she could only have a little bit of sugar because too much sugar is not good for her .
+lily was sad , but she understood .
+later that day , lily and her mommy went to the park to play .
+they went on the swings and the slide .
+lily had so much fun that she didn ' t want to leave .
+but her mommy said it was time to go home because it was getting late .
+lily didn ' t want to go home , she wanted to stay and play more .
+she felt crazy with excitement .
+finally , her mommy said , " lily , it ' s time to close the park .
+we have to go home now . " lily didn ' t want to leave , but she knew it was time to go .
+she said goodbye to the park and went home with her mommy .
+once upon a time , there was a friendly bear .
+the bear loved to watch the birds in the trees .
+one day , the bear decided to have a picnic with his friends .
+they brought sandwiches and fruit to eat .
+they sat on a big blanket and enjoyed the sunshine .
+the bear was happy to have such good friends to share his picnic with .
+they watched the clouds in the sky and listened to the sounds of nature .
+it was a wonderful day !
+once upon a time , there was a big ocean .
+it was so big that nobody knew how to swim across it .
+one day , two fishes started to fight .
+they were arguing over who gets to swim in the deep end of the ocean .
+the other fishes thought it was boring to watch them fight .
+suddenly , a big wave came and swept the two fishes away .
+they were scared and didn ' t know how to get back to their home .
+but then , a kind dolphin came to their rescue .
+the dolphin showed them the way back and they became friends .
+from that day on , the two fishes never fought again .
+they realized that it was more fun to swim and explore the ocean together , instead of fighting .
+and all the other fishes were happy to see them getting along .
+the end .
+once upon a time , there was a little dog named spot .
+spot loved to play fetch with his owner , timmy .
+one day , timmy gave spot a bone to chew on .
+spot was so happy and started to chew on it .
+but the bone was too tough for spot ' s little teeth .
+he couldn ' t break it .
+spot went back to timmy and said , " timmy , bone too tough .
+can ' t chew . " timmy replied , " oh no , spot .
+you need to drink some water to help <unk> the bone . " spot drank some water and went back to his bone .
+he chewed and chewed until finally , he broke off a piece .
+but then , another dog named max came over and wanted the bone .
+spot didn ' t want to share , but timmy said , " spot , it ' s not nice to be selfish .
+you can share the bone with max . " so , spot shared the bone with max and they both had a great time chewing on it together .
+the end .
+once upon a time , there was a little girl named lily .
+she loved to play dress - up and pretend to be a princess .
+one day , she found a shiny belt in her mom ' s closet .
+it was pink and had sparkles on it .
+" mommy , can i wear this belt ? " lily asked .
+her mom said , " sure , but be careful .
+that belt is fake , so it might not hold up well . " lily didn ' t understand what " fake " meant , but she put the belt on anyway .
+as she twirled around in her princess dress , she noticed her dog , max , following her .
+" max , do you want to play with me ? " she asked .
+max barked and wagged his tail , so lily knew he wanted to play too .
+they played together all afternoon , with max following lily around and chasing after her .
+when it was time for dinner , lily took off the belt and put it back in her mom ' s closet .
+" did you have fun playing dress - up , lily ? " her mom asked .
+" yes , and max played with me too !
+he followed me everywhere ! " lily said with a smile .
+once upon a time , there was a little girl named lily .
+she loved to help her mom in the kitchen .
+one day , her mom asked her to step on a stool to reach the rice on the top shelf .
+lily was very helpful and did as her mom asked .
+while they were cooking , lily ' s mom accidentally spilled some rice on the floor .
+lily said , " don ' t worry , mommy .
+i ' ll help you clean it up . " she grabbed a broom and swept the rice into a pile .
+then , she used a dustpan to scoop it up .
+lily ' s mom was so proud of her helpful daughter .
+she said , " thank you for being such a good helper , lily . " lily smiled and said , " i love helping you , mommy . " and they continued cooking together , happy and content .
+once upon a time , there was a little girl named lily .
+she loved to play outside in the sunshine .
+one day , she saw a bright butterfly fluttering around in her garden .
+it was so pretty !
+lily tried to catch it , but it was too fast for her .
+later , she went inside and grabbed her crayons .
+she drew a picture of the butterfly with lots of bright colors .
+she even made a mark on the paper where the butterfly ' s wings had touched the flower .
+lily was very happy with her picture and showed it to her mom .
+her mom said it was beautiful and hung it up on the fridge .
+from that day on , lily loved to draw pictures of all the pretty things she saw outside .
+once upon a time , there was a little boy named timmy .
+timmy loved to eat peaches .
+one day , he saw a peach on the ground and picked it up .
+but the peach was hard and not ripe yet .
+timmy was sad because he couldn ' t eat it .
+timmy ' s mom saw him and said , " don ' t worry , timmy .
+the peach will be ripe soon .
+just wait a little longer . " timmy waited and waited , and finally , the peach became soft and juicy .
+he was so happy that he could finally eat it .
+from that day on , timmy learned that good things come to those who wait .
+he also learned that sometimes things might seem hard or sharp , but with a little patience , they can become sweet and delicious , just like his peach .
+once upon a time , there was a little girl named lily .
+she loved to bake with her mom .
+one day , lily wanted to make cookies all by herself .
+her mom said she could try .
+lily put all the ingredients in a bowl and stirred them together .
+she was so happy when she tasted the sweet dough .
+she put the cookies in the oven and waited for them to bake .
+but when the cookies were finished , they were burnt and hard .
+lily was sad .
+she didn ' t have success with her cookies .
+her mom hugged her and said it was okay .
+they would try again another day .
+once upon a time , there was a happy little girl named lily who loved to play outside .
+one day , she was walking in the park when she saw a sad boy sitting on a bench .
+" hi there , what ' s wrong ? " asked lily .
+" i lost my favorite pole , " replied the boy .
+" i can ' t fish without it . " lily cared about the boy ' s feelings and wanted to help him .
+she looked around and found a cheerful yellow stick .
+" here , you can use this one ! " she said , handing it to him .
+the boy smiled and thanked her .
+" this is perfect !
+thank you so much ! " he exclaimed .
+lily was happy to have made a new friend and the boy was grateful for her kindness .
+from that day on , they would often play together in the park and go fishing with the cheerful yellow pole .
+once upon a time , there was a jolly rabbit named benny .
+benny loved to hop and play in the meadow with his friends .
+one day , benny saw some sparkly things on the ground .
+he went to investigate and found shiny rocks that sparkled in the sun .
+benny wanted to gather them all up and show his friends .
+benny hopped around the meadow and gathered up all the shiny rocks he could find .
+his friends were so happy to see the sparkly rocks and they all played with them together .
+they had so much fun that they decided to gather more things from the meadow .
+they gathered flowers , leaves , and even some berries .
+benny and his friends made a beautiful bouquet and gave it to their mommies .
+everyone was so happy and jolly that they danced and sang together .
+from that day on , benny and his friends always gathered things from the meadow and made beautiful gifts for their loved ones .
+the end .
+once upon a time , there was a little girl named lily .
+she loved to go on adventures with her mom and dad .
+one day , they decided to go on a road trip .
+as they were driving , they saw a police officer .
+the police officer asked her dad for his license .
+her dad couldn ' t find it and was worried .
+lily said , " i know the answer !
+it ' s in your wallet ! " her dad found his license and gave it to the police officer .
+after that , they continued their adventure and had lots of fun .
+but then , they got lost and didn ' t know which way to go .
+lily said , " let ' s ask for help ! " they saw a man and asked him for directions .
+he told them which way to go and they found their way back home .
+it was an adventurous day for lily and her family .
+once upon a time , there was a little girl named lily .
+she liked to play outside and look at the flowers .
+one day , she was playing with her friends when she fell down and hurt her knee .
+she cried and her friends came to see what happened .
+" are you okay , lily ? " asked her friend sarah .
+" it hurts , " replied lily , pointing to her knee .
+sarah looked at lily ' s knee and said , " don ' t worry , it ' s just a little scrape .
+you ' ll be charming again in no time . " lily smiled and felt better .
+she got up and continued to play with her friends .
+they all had fun together and lily forgot about her knee .
+from that day on , lily knew that even when she fell down , her friends would be there to help her and make her feel better .
+once upon a time , there was a farmer who had a field full of corn .
+the corn was very tall and yellow .
+the farmer was bald and he liked to walk in his field every day .
+one day , he saw a little bird on a branch .
+the bird was trying to balance on the branch but it was too small .
+the farmer felt sorry for the bird , so he picked it up and put it on his head .
+the bird felt happy and started to sing .
+the farmer was happy too , because he had a new friend .
+they walked together in the cornfield and enjoyed the sunshine .
+once upon a time , there was a little boy named timmy .
+he had a big , brown dog named max .
+max loved to play outside and run around , but timmy was bored .
+he didn ' t want to play with max because he thought it was boring .
+one day , timmy ' s mom said they were going on a trip to the park .
+timmy was excited because he loved going down the slide and swinging on the swings .
+but when they got there , he saw a sign that said " no dogs allowed . " timmy was sad because he wanted max to come with them .
+but then , timmy ' s mom said they could go to a different part of the park where dogs were allowed .
+timmy was happy again because he could play with max and have fun .
+they ran around and played fetch , and timmy realized that playing with max wasn ' t boring at all .
+it was actually really fun !
+once upon a time , there was a little girl named lily .
+she loved to eat spicy food and she would always ask her mom to make her food extra spicy .
+one day , lily ' s mom made her a big plate of spicy noodles for lunch .
+as lily was eating her noodles , she suddenly felt a sharp pain in her mouth .
+she realized that she had accidentally swallowed a spicy chili pepper whole !
+lily started to panic and cry .
+her mom knew it was an emergency and quickly called the doctor .
+when the doctor arrived , he knew just what to do .
+he gave lily a special medicine that would make the spicy feeling go away .
+before leaving , the doctor gave lily a big kiss on the forehead and told her to be more careful when eating spicy food .
+from that day on , lily always made sure to chew her food carefully before <unk> .
+once upon a time , there was a boy named timmy .
+timmy had a desk in his room where he liked to draw pictures with his crayons .
+one day , timmy ' s mom brought him a mild glass of milk to drink while he drew .
+as timmy was drawing , he accidentally knocked over his milk .
+the milk spilled all over his desk and his drawings .
+timmy was sad because he thought his drawings were ruined .
+but then he had an idea !
+he could stand his drawings up to dry so they wouldn ' t be ruined .
+timmy stood all of his drawings up on his desk and waited for them to dry .
+when they were dry , timmy was happy because they looked even better than before .
+from that day on , timmy always stood his drawings up to dry when he spilled something on them .
+once upon a time , there was a little boy named timmy .
+timmy loved to play with his toys , but he didn ' t like to share them with his friends .
+one day , timmy ' s friend came over to play .
+timmy didn ' t want to share his toys , so his friend went home feeling sad .
+that night , timmy couldn ' t sleep .
+he felt guilty for not sharing his toys .
+the next day , timmy went to his friend ' s house and said sorry .
+his friend forgave him and they played together happily .
+timmy learned that not sharing his toys could result in losing his friends .
+he promised to always share and never make his friends scream or feel sad again .
+the end .
+once upon a time , there was a little girl named lily .
+she loved to play outside in the sunshine .
+one day , while she was playing in the park , she found a shiny gold coin on the ground .
+she recognized it as something special and picked it up .
+as she was walking home , she saw a big dog that looked frightened .
+lily knew she had to help the dog .
+she went up to him and petted him gently .
+the dog stopped being frightened and started wagging his tail .
+lily continued walking home , happy that she found the gold coin and helped the dog .
+she knew that doing good things always made her feel happy inside .
+once upon a time , there was a little girl named lily who loved to play dress - up .
+she had a unique dress that her mom made just for her .
+it was so pretty and sparkly , and lily loved to wear it every day .
+one day , lily ' s mom told her that they were going to a play .
+lily didn ' t know what a play was , but she was excited to go .
+when they got there , the room was dark , but the stage was lit up with bright lights .
+lily watched as the actors on stage pretended to be different characters .
+they would act like they were happy , sad , or scared .
+lily thought it was so cool how they could pretend to be someone else .
+after the play was over , lily told her mom that she wanted to be an actor when she grew up .
+her mom smiled and said that lily could be anything she wanted to be .
+and with that , lily went home , still wearing her unique dress , dreaming of the day she could act on stage too .
+once upon a time , there was a little boy named timmy .
+timmy loved to play with his toy tools .
+he had a toy hammer , a toy screwdriver , and a toy saw .
+timmy ' s favorite tool was his toy wrench .
+he would pretend to fix everything with it .
+one day , timmy ' s friend billy came over to play .
+billy wanted to play with timmy ' s toy wrench , but timmy didn ' t want to share .
+billy got upset and they started to argue .
+timmy ' s mom heard the commotion and came in to see what was going on .
+she told timmy that it ' s important to share and raise your hand if you want to speak .
+she also said that it ' s not nice to make your friends dizzy with <unk> .
+timmy apologized to billy and they continued to play together , sharing all of their toy tools .
+from that day on , timmy learned the importance of sharing and being kind to his friends .
+once upon a time , there was a little girl named lily .
+she loved to ride her bike every day .
+one day , she saw a big sunflower in her neighbor ' s garden .
+it was so attractive and pretty that she wanted to touch it .
+lily asked her mom , " can i touch the sunflower ? " her mom replied , " no , lily .
+the sunflower is not for touching .
+it ' s for looking at . " lily was sad , but she understood .
+the next day , lily rode her bike past the sunflower again .
+but this time , she saw a butterfly on the sunflower .
+the butterfly was so attractive that lily wanted to touch it .
+she asked her mom , " can i touch the butterfly ? " her mom replied , " no , lily .
+the butterfly is not for touching .
+it ' s for flying . " lily learned that some things are meant for looking and some things are meant for riding and flying .
+she was happy to see the sunflower and the butterfly every day on her bike rides .
+once upon a time , there was a little beetle .
+he was very small and had a hard shell that protected him from danger .
+one day , he saw a piece of candy on the ground and wanted to eat it .
+but the candy was too heavy for him to lift .
+he tried and tried , but he couldn ' t lift it .
+then , a big beetle came along and saw the little beetle struggling .
+the big beetle offered to help and lifted the candy for him .
+the little beetle was very grateful and thanked the big beetle .
+the moral of the story is that sometimes we need help from others , and it ' s okay to ask for it .
+we should also be willing to help others when they need it .
+once upon a time , there was a poor neighbor who had a big cat .
+the cat was very fat and heavy , so the neighbor wanted to weigh it .
+she took the cat to the store where they had a big scale .
+she put the cat on the scale and saw that it weighed 20 pounds !
+the neighbor was very surprised because the cat was so heavy .
+she decided to put the cat on a diet so it could lose weight .
+she gave the cat less food and more exercise , like playing with toys .
+after a few weeks , the cat lost some weight and the neighbor was very happy .
+she weighed the cat again and saw that it now weighed 15 pounds .
+the cat was much healthier and happier , and the neighbor was proud of herself for helping her furry friend .
+once upon a time , there was a big house with a lot of rooms .
+the house was very tall and had a strong structure .
+one day , a clumsy mouse got inside the house and started running around .
+the people in the house saw the mouse and tried to catch it , but it was too fast .
+then , a little girl came and said she could show them how to catch the mouse .
+she took a piece of cheese and put it in a trap .
+the mouse smelled the cheese and went inside the trap .
+the little girl was very happy to have caught the mouse and showed it to everyone .
+from that day on , the people in the house made sure to keep the doors closed so no more clumsy mice could get inside .
+and the little girl was very proud of herself for showing everyone how to catch the mouse .
+once upon a time , there was a little gray mouse named timmy .
+he lived in a cozy hole in the wall of a big house .
+timmy loved to play games with his friends , but he wasn ' t very good at them .
+he always lost and felt sad .
+one day , timmy ' s friend , a wise old owl , told him a story .
+the story was about a tortoise who won a race against a <unk> .
+the tortoise won because he didn ' t give up and kept going until the end .
+timmy thought about the story and decided to try again .
+he practiced every day and soon he became better at the games .
+one day , he finally won a game and felt so happy !
+timmy learned that even if he didn ' t win every time , he should never give up and keep trying his best .
+once upon a time , there was a little rabbit named benny .
+benny loved to hop and play all day long .
+one day , benny saw a shiny piece of jewelry on the ground .
+he picked it up and put it on his neck .
+he felt so happy and proud of himself .
+but then , he saw his friends , the squirrels , looking weak and sad .
+benny realized that he had been selfish and didn ' t share his jewelry with his friends .
+so , he decided to bow his head and apologize to his friends .
+from that day on , benny learned that sharing is important and it ' s not nice to make others feel weak or left out .
+he made sure to always share his toys and treats with his friends , and they all lived happily ever after .
+once upon a time , there was a little boy named timmy .
+timmy loved to play with his toy cars and trucks .
+one day , timmy ' s dad took him to the park to ride his bike .
+timmy ' s bike had gears that made it go faster .
+timmy ' s dad asked him if he wanted to ride on the bike path .
+timmy said yes and they rode on the clear path .
+timmy loved the feeling of the wind in his hair as they rode faster and faster .
+after a while , timmy ' s legs got tired and they stopped to take a break .
+timmy ' s dad asked him if he wanted a snack and timmy said yes .
+they sat on a bench and ate some crackers together .
+timmy was happy to spend time with his dad and ride his bike with gears on the clear path .
+once upon a time , there was a deer named <unk> .
+<unk> wanted to play with his friends in the forest , but he couldn ' t find any comfortable clothes to wear .
+he tried on many clothes , but none of them fit him well .
+<unk> felt sad and worried that he wouldn ' t be able to play with his friends .
+suddenly , he saw a rabbit hopping towards him .
+the rabbit asked <unk> what was wrong , and <unk> told him about his problem .
+the rabbit had an idea and took <unk> to a nearby store .
+there , they found a perfect outfit for <unk> that fit him just right .
+<unk> was so happy and grateful to the rabbit .
+he put on his new clothes and ran to play with his friends .
+from that day on , <unk> learned that it ' s important to ask for help when you have a problem and that there ' s always a solution to every problem .
+once upon a time , there was a big , hairy rabbit named bongo .
+bongo loved to eat radishes from the garden .
+one day , bongo saw a little bird sitting on a branch .
+bongo wanted to play with the bird , but he accidentally slapped the bird with his big , hairy paw .
+the little bird was very sad and flew away .
+bongo felt bad and wanted to say sorry , but the bird was already gone .
+bongo went back to eating his radishes , but he didn ' t feel happy anymore .
+later that day , a big , scary fox came into the garden .
+bongo tried to run away , but the fox caught him and ate him for dinner .
+the end .
+once upon a time , there was a little girl named lily .
+she loved to play outside in the park with her friends .
+one day , they found a big green structure to climb on .
+once upon a time , there was a little boy named timmy .
+timmy loved to play with his toys all day long .
+one day , while playing with his favorite toy car , it suddenly vanished !
+timmy looked all around his room but couldn ' t find it anywhere .
+he felt sad and confused .
+just then , his mom came in and asked what was wrong .
+timmy told her about his missing toy car .
+his mom looked around and found it under the bed .
+timmy was so happy that his toy car wasn ' t gone forever !
+timmy ' s mom noticed that he was holding his arm and asked if it hurt .
+timmy nodded and said it felt sore .
+his mom gave him a hug and a kiss and said she would make it feel better .
+timmy ' s dad came home from work and they all sat down for dinner .
+timmy ' s grandpa joined them too .
+timmy ' s grandpa was deaf , which meant he couldn ' t hear very well .
+they all had a great time together and timmy forgot all about his missing toy car and sore arm .
+once upon a time , there was a little boy named timmy .
+timmy loved to play outside with his friends .
+one day , they decided to play a game of tag .
+timmy was so excited to play that he rushed to the park .
+when he got to the park , he saw a big barrel .
+it was so big that he could climb inside of it .
+the barrel was smooth and shiny .
+timmy thought it was so cool .
+as he was playing tag with his friends , he accidentally bumped into the barrel and it started rolling .
+timmy tried to stop it , but it was too heavy .
+the barrel rolled all the way down the hill and into the pond .
+timmy and his friends laughed and had so much fun watching the barrel float in the water .
+once upon a time , there was a big garage .
+it was where daddy parked his car .
+one day , mommy told daddy that they needed more space in the garage .
+daddy said he would increase the size of the garage .
+the next day , daddy got to work .
+he used his tools to make the garage bigger .
+he worked very hard all day .
+when he was done , mommy was very happy .
+she said , " wow , daddy !
+the garage is so much bigger now ! " that night , daddy went to bed feeling very alert .
+he was happy that he could make mommy happy by increasing the size of the garage .
+he knew that they would have more space for their things now .
+the end .
+once upon a time , there was a mommy and a daddy who had a daughter .
+the daughter was very happy and loved to play with her toys .
+one day , the mommy and daddy told the daughter that they were going to take her to the park .
+the daughter was very excited and couldn ' t wait to go .
+but then , the mommy and daddy had to delay the trip to the park because it started to rain .
+the daughter was sad because she wanted to go to the park so badly .
+the mommy and daddy promised that they would take her to the park as soon as the rain stopped .
+after a while , the rain stopped and the mommy and daddy took the daughter to the park .
+but when they got there , they saw something weird .
+all the swings were missing !
+the daughter was confused and didn ' t understand why the swings were gone .
+the mommy and daddy explained that sometimes things can be weird and unexpected , but they can still have fun and play in other ways .
+and so , the daughter played on the slide and had a great time at the park .
+once upon a time , there was a little girl named lily .
+she loved to go on adventures with her family .
+one day , they went on a trip in their car .
+lily sat in the back seat with her brother , max .
+as they drove down the road , lily noticed a noisy sound coming from the trunk .
+" what ' s that noise ? " she asked her mom .
+" it ' s probably just some things bouncing around in the trunk , " her mom replied .
+lily and max were curious , so they asked if they could see what was in the trunk .
+their dad pulled over and opened the trunk .
+they saw lots of bags and boxes , but one box was making the noisy sound .
+when they opened the box , they found a toy car that max had forgotten to put away properly .
+" i ' m sorry , " max said .
+" i didn ' t know it would be so noisy . " lily forgave him and they all continued on their adventure , happy to have solved the mystery of the noisy trunk .
+once upon a time , there was a boy named timmy .
+timmy loved summer because he could play outside all day long .
+one day , timmy went to the park and saw a little girl sitting alone on a bench .
+timmy went to talk to her and asked if she wanted to play with him .
+the little girl was shy at first , but timmy was patient and waited for her to feel comfortable .
+they played together all day and had so much fun .
+from that day on , they became best friends and played together every summer .
+once upon a time , there was an old lady .
+she was very old and her hair was white like snow .
+she lived in a big house with a garden full of flowers .
+one day , she went to the classroom to teach the children .
+the classroom was big and had lots of toys .
+the old lady taught the children how to read and write .
+they all loved her because she was kind and funny .
+suddenly , the phone rang and the old lady had to answer it .
+it was her daughter calling to check on her .
+the children waited patiently while the old lady talked on the phone .
+after the call , the old lady said goodbye to the children and went back to her house .
+she was happy because she had a good day with the children in the classroom .
+the end .
+once upon a time , there was a little girl named lily .
+she loved to eat avocados , they were her favorite food .
+one day , lily and her mom went to the grocery store to buy some avocados .
+they picked a bright green one and brought it home .
+when they got home , lily ' s little brother jack was playing with his toys .
+it was very yummy and they all smiled .
+lily said , " i love avocados ! " and jack yelled , " me too ! "
+once upon a time , there was a little girl named lily .
+she loved to watch the sunset every day with her mommy .
+one day , as they were watching the sunset , lily fell asleep .
+when she woke up , the sun had already set and it was dark outside .
+lily started to cry because she missed the sunset .
+her mommy hugged her and said , " it ' s okay , lily .
+the sunset will come again tomorrow . " lily ' s mommy was very compassionate and always knew how to make her feel better .
+from that day on , lily made sure to stay awake and watch the sunset every day .
+she learned that sometimes we miss things when we ' re not paying attention , but we can always try again tomorrow .
+once upon a time , there was a little girl named lily .
+she loved flowers and had a pretty vase in her room .
+one day , her mom asked her to wash the vase .
+lily didn ' t want to do it because she was feeling grumpy .
+but her mom said it was important to keep the vase clean so the flowers would stay healthy .
+lily took the vase to the sink and used soap and water to wash it .
+it was hard work , but she did it all by herself .
+when she was finished , she felt proud of herself for doing a good job .
+later that day , lily ' s mom brought home some beautiful flowers and put them in the vase .
+lily smiled and felt happy .
+she realized that washing the vase was worth it because it made her room look pretty and made her feel good inside .
+once upon a time , there was a happy little girl named lily .
+she loved playing outside and exploring the earth .
+one day , she found a big rock that she wanted to turn into a special present for her mommy .
+she thought and thought about how to design it just right .
+but then , a naughty squirrel came along and tried to steal the rock !
+lily was upset and scared .
+she didn ' t want to lose her special present for her mommy .
+but then , she remembered to be grateful for all the other rocks and pretty things she had found on earth .
+she decided to let the squirrel have the rock and be happy with what she had .
+and in the end , lily still made a beautiful present for her mommy with all the other treasures she found .
+once upon a time , there was a dog named max .
+max loved to play with his friends at the park .
+they would run and jump and laugh together .
+one day , max ' s friend spot invited him to a lab .
+max was curious and excited to see what a lab was .
+when he got there , he saw lots of <unk> and test tubes .
+spot ' s owner was a scientist and she was doing experiments .
+max and spot started to play a game of fetch in the lab .
+they were both very competitive and wanted to win .
+max threw the ball far and spot ran to get it .
+they both laughed when spot accidentally knocked over a <unk> .
+luckily , nothing broke and they continued to play .
+max had a great time at the lab with his friend spot .
+once upon a time , there was a little girl named lily .
+she loved to play outside in her yard .
+one day , she was playing with her ball , and it went over the fence .
+she said , " oh no , my ball is gone ! " her mommy asked her , " what ' s wrong , lily ? " " my ball is gone .
+it went over the fence , " lily said .
+" don ' t worry , we ' ll get it back , " her mommy said .
+they went to the fence and lily ' s mommy lifted her up so she could see over it .
+she saw her ball and said , " yay !
+thank you , mommy .
+i missed my ball . " when they got back inside , lily ' s mommy gave her a delicious snack .
+lily said , " yum !
+this is delicious .
+thank you , mommy . "
+once upon a time , there was a little girl named lily .
+she loved ice - cream , especially the famous kind that her mom bought for her .
+one day , lily went to the park with her mom and saw her friends playing hide - and - seek .
+she wanted to play too !
+she started to cry and called out for her mom .
+her mom heard her and came to find her .
+she said , " it ' s okay , lily .
+you don ' t have to hide if you don ' t want to .
+from that day on , lily played with her friends , ate her favorite famous ice - cream , and had lots of fun at the park .
+the end .
+once upon a time , there was a little girl named lily .
+she had a purple dress that she loved to wear .
+one day , she went to the park to play with her friends .
+while they were playing , lily saw a butterfly that was also purple .
+she said , " look , a purple butterfly !
+i want to watch it . " her friend emma said , " i want to watch it too ! " they both sat down and watched the butterfly together .
+after a while , lily said , " i ' m tired .
+i want to sleep now . " emma said , " okay , let ' s go home and take a nap . " when they got home , lily put on her purple pajamas and went to bed .
+she said goodnight to her mom and dad , and soon she was fast asleep .
+she dreamed about the purple butterfly and how much fun she had watching it with emma .
+the end .
+once upon a time , there was a little girl named lily .
+she loved to play in the park with her friends .
+one day , she saw a butterfly flying in the sky .
+it was so pretty and colorful .
+lily wanted to catch it and perform a dance with it .
+she ran after the butterfly , but it was too fast .
+suddenly , the butterfly landed on a clear flower .
+lily was so happy !
+she gently held the butterfly and performed her dance .
+the butterfly flapped its wings and flew away .
+lily was sad that the butterfly left , but she was happy that she got to perform with it .
+she knew that she would see more butterflies in the future .
+once upon a time , there was a big elephant named ellie .
+ellie was very tidy and always kept her room clean .
+one day , her friend monkey came to visit her .
+monkey said , " ellie , your room is so tidy !
+she said , " first , we need to pick up all the toys and put them in their proper place .
+then , we need to make the bed and fold the blankets .
+finally , we need to sweep the floor and make sure everything is in its right weight . " monkey was happy to learn and said , " thank you , ellie !
+you are such a great teacher . " ellie smiled and said , " it was my pleasure to serve as your teacher .
+now , let ' s have some fun and play with our toys ! " the two friends played and had a great time in ellie ' s tidy room .
+from that day on , monkey always kept his room tidy just like ellie ' s .
+once upon a time , there was a little girl named lily .
+she had a pretty dress and loved to play outside .
+one day , lily ' s mom asked her to go to the store to buy some sugar .
+lily was excited to go to the store , but when she got there , she saw a big line .
+the line was very long , and it made her feel sad because it would delay her from getting home to play .
+she waited patiently in line and finally got the sugar .
+on her way back home , she met her friend , timmy .
+once upon a time , there was a little puppy named spot .
+spot loved to play and chase his tail .
+one day , spot went for a walk with his owner , sarah .
+sarah let spot off his leash so he could run and play .
+spot was having so much fun that he didn ' t notice when sarah started to leave .
+" spot , come on !
+we have to go home now , " sarah called .
+spot didn ' t want to leave yet , but he knew he had to go with sarah .
+he wagged his tail happily and followed her home .
+when they got home , sarah gave spot a treat .
+spot was so grateful that he licked sarah ' s face .
+" thank you for the treat ! " spot barked happily .
+sarah smiled and scratched spot ' s tail .
+" you ' re welcome , spot .
+i ' m grateful to have you as my puppy . "
+once upon a time , there was a little girl named lily .
+she had a cup that she loved to drink juice from every day .
+the cup was dependable and never spilled .
+one day , lily went to the park with her mom and brought her cup with her .
+she played on the swings and the slide , but then she noticed her cup was missing .
+she asked her mom if she had seen it , but her mom questioned her and said she didn ' t know .
+lily looked everywhere for her cup , but she couldn ' t find it .
+she felt sad and didn ' t want to play anymore .
+when it was time to go home , lily still didn ' t have her cup .
+she cried all the way home .
+it was a bad ending to a fun day at the park .
+once upon a time , there was a little girl named lily .
+she loved to play with her toys and dolls .
+one day , lily ' s mom asked her if she wanted to have a fancy tea party with her dolls .
+lily was very excited and said yes .
+lily ' s mom provided all the things they needed for the tea party .
+she brought out the tea cups , <unk> , and a fancy teapot .
+they sat down and enjoyed their tea and cookies .
+suddenly , lily saw some smoke coming from the kitchen .
+she got scared and ran to her mom .
+her mom told her not to worry and that she would take care of it .
+she quickly put out the fire and everything was okay .
+after the tea party , lily ' s mom told her that it ' s important to always be careful with fire and to never play with matches or <unk> .
+lily learned that it ' s important to listen to her mom and always be safe .
+once upon a time , there was a little boy named timmy .
+timmy loved playing in the park and looking at the fountain .
+the fountain was big and had water that went up and down .
+timmy liked to watch the water go up and down slowly .
+one day , timmy saw a girl at the park .
+she looked sad and lonely .
+timmy wanted to be her friend , but she didn ' t want to play with him .
+she ignored him and walked away .
+timmy felt sad too .
+later that day , timmy was playing near the fountain when he saw the girl again .
+she was trying to throw a coin in the fountain , but she couldn ' t reach .
+timmy remembered how she ignored him earlier , but he still wanted to help her .
+he went over and helped her throw the coin in the fountain .
+the girl smiled and said thank you .
+timmy felt happy that he helped her and they became friends .
+once upon a time , there was a little boy named timmy .
+timmy loved to play outside in the park .
+one day , timmy ' s mom told him they were going on a camping trip .
+timmy was very excited !
+as they were packing , timmy ' s mom reminded him to bring his flashlight .
+timmy grabbed his flashlight and put it in his backpack .
+when they arrived at the campsite , timmy wanted to explore right away .
+he saw a beautiful lake and wanted to go swimming .
+but his mom told him they needed to set up the tent first .
+timmy was impatient and wanted to hurry up , but he knew he had to help his mom .
+that night , when it got dark , timmy was glad he brought his flashlight .
+they used it to find their way back to the tent .
+timmy realized that it was important to be patient and listen to his mom ' s advice .
+he learned that sometimes it ' s bitter to wait , but it ' s worth it in the end .
+once upon a time , there was a boy named timmy .
+timmy loved to play with his football .
+his football was the most special thing he had .
+one day , timmy went to play with his friends in the park .
+but when he got there , he realized he forgot to unlock his door .
+timmy was very sad because he couldn ' t play with his football .
+he tried to open the door , but it was locked .
+suddenly , he remembered that his dad had given him a special key to unlock the door .
+timmy found the key and unlocked the door .
+he was so happy that he could finally play with his ordinary football .
+timmy and his friends played for hours until it was time to go home .
+timmy went to bed that night feeling very proud of himself for unlocking the door and getting to play with his football .
+once upon a time , there was a little fish named nemo .
+nemo loved to swim in the ocean with his friends .
+one day , nemo met a friendly surfing crab named crabby .
+crabby said , " come surf with me , nemo !
+it ' s so much fun ! " nemo was scared at first , but he decided to try it .
+nemo and crabby surfed the waves together and had a delicious picnic on the beach .
+but then , a big wave came and swept nemo away .
+nemo cried out for help , but it was too late .
+nemo ' s friends were sad and learned a lesson : it ' s important to be careful and stay safe , even when having fun .
+once upon a time , there was a little girl named lily .
+she loved to play outside in her colorful dress .
+one day , her mom noticed that lily ' s dress was dirty and had a stain on it .
+mom said , " lily , we need to improve your dress .
+let ' s wash it with soap and water . " lily replied , " okay , mommy .
+can i help you wash it ? " mom said , " of course , you can help me .
+first , we need to take off the dress and put it in the water with soap . " lily took off her dress and put it in the water .
+they washed the dress together and hung it up to dry .
+when the dress was dry , it looked clean and colorful again .
+lily said , " thank you , mommy .
+my dress looks so pretty now . " mom replied , " you ' re welcome , lily .
+remember to take care of your clothes , so they stay colorful and clean . "
+once upon a time , there was a dog named max .
+max was an ordinary dog with a brown collar .
+one day , max went for a walk with his owner , lily .
+they were having a good time until a big thunderstorm came .
+max was scared of the loud thunder and ran away from lily .
+he ran and ran until he saw a cat .
+max wanted to play with the cat , but the cat didn ' t want to play .
+the cat hissed at max and max got angry .
+he tried to strike the cat with his paw , but he missed .
+suddenly , a car came and hit max .
+lily came running and saw that max was hurt .
+she took him to the vet , but it was too late .
+max had passed away .
+lily was very sad and wished max had stayed with her instead of running away .
+once upon a time , there was a big house with a door .
+the door was brown and it could move when people opened it .
+one day , a little boy came to the house and he saw the impressive door .
+he wanted to open it and see what was inside .
+so he moved the door and went inside .
+inside the house , he found a lot of toys to play with .
+he was very happy and he played with the toys all day .
+when it was time to go home , he moved the door again and went outside .
+he was very impressed by the big house and the amazing toys inside .
+once upon a time , there was a little girl named lily .
+lily loved to play in the rain .
+she would jump in all the puddles and get very wet .
+one day , lily saw a cute little frog hopping around in the rain .
+" hello little frog !
+what are you doing in the rain ? " asked lily .
+" i like the rain because it helps create more puddles for me to swim in , " replied the frog .
+lily smiled and said , " that ' s so cool !
+i love playing in the rain too .
+they had so much fun and became the best of friends .
+from that day on , whenever it rained , lily and the cute little frog would play together and create new adventures .
+once upon a time , there was a little kitten named mittens .
+mittens was very popular with all the other animals in the forest because she was so cute and cuddly .
+one day , mittens met a wise old owl who asked her , " mittens , do you know what it means to weigh something ? " mittens shook her head , " no , mr .
+owl .
+what does it mean ? " " to weigh something means to see how heavy it is , " replied the owl .
+" you see , mittens , it ' s not just about being popular or cute .
+it ' s also important to be strong and healthy .
+you should eat good food and exercise so you can weigh the right amount for your size . " mittens listened carefully and realized that being healthy was just as important as being popular .
+from that day on , she made sure to eat well and play outside every day .
+and all the animals in the forest still loved her , not just because she was cute , but because she was strong and healthy too .
+once upon a time , there was a little girl named lily .
+lily had a teddy bear that she loved very much .
+one day , lily lost her teddy bear and she was very sad .
+she looked everywhere for her teddy bear , but she couldn ' t find it .
+lily started to feel anxious and worried that she would never find her teddy bear .
+lily ' s mommy saw that lily was suffering because she lost her teddy bear .
+she tried to help lily find her teddy bear , but they still couldn ' t find it .
+then , lily ' s daddy had an idea .
+he remembered that they went to the park yesterday and maybe the teddy bear was left there .
+they went to the park and found the teddy bear !
+lily was so happy and she hugged her teddy bear tightly .
+she was no longer anxious and her smile came back .
+from that day on , lily never let go of her teddy bear again .
+once upon a time , there was a big bear named benny .
+benny loved to eat honey from the beehive .
+one day , benny found out that he had a cavity in his tooth .
+his friend , a wise owl named ollie , told him that eating too much honey was not good for his teeth .
+ollie suggested that benny should eat more minerals to prevent <unk> .
+he also ate less honey and his cavity went away .
+benny was happy and thanked ollie for his help .
+once upon a time , there was a little girl named lily .
+she loved waking up early to see the sunrise .
+one day , she woke up and saw that the sky was yellow .
+she was very happy because she knew that meant the sunrise would be extra pretty .
+lily went outside to watch the sunrise with her mom .
+" look , mommy !
+the sunrise is so pretty today ! " lily said .
+" yes , it is , " her mom replied .
+" the yellow sky provides a beautiful background for the sunrise . " lily and her mom sat and watched the sunrise together .
+they talked about how the sun makes everything warm and bright .
+lily was so happy to spend the morning with her mom and see the beautiful yellow sunrise .
+once upon a time , there was a boy named tim .
+tim liked to play with his wagon .
+his wagon was red and it was light , so tim could pull it easily .
+one day , tim went to the park with his wagon .
+he played with his friends and they had fun .
+but when it was time to go home , tim realized that he had lost his favorite toy .
+he looked everywhere , but he couldn ' t find it .
+tim ' s mom saw that he was sad and asked him what was wrong .
+tim told her about his lost wagon .
+his mom said they would go back to the park and look for it .
+when they got to the park , tim saw a man with a sack .
+the man had found tim ' s wagon and put it in the sack to keep it safe .
+tim was happy to have his wagon back and thanked the man .
+he put his wagon in the back of the car and they went home .
+once upon a time , there was a little girl named lily .
+she loved to play outside in the snow .
+one day , lily decided to have a picnic for lunch .
+she packed a sandwich , some fruit , and a juice box .
+as she was eating her lunch , lily saw a squirrel running by .
+she wanted to share her lunch with the squirrel , so she threw a piece of bread to him .
+suddenly , the squirrel stopped and froze .
+lily was confused and didn ' t know why the squirrel wasn ' t moving .
+then , lily realized that the squirrel was trying to hide the bread in his cheeks because he was rich and wanted to save it for later .
+lily laughed and continued to enjoy her lunch in the snow .
+once upon a time , there was a man who had no hair on his head .
+he was bald .
+one day , he wanted to go to the store to buy some candy .
+but he had to delay his trip because he had a <unk> .
+he was sad because he really wanted some candy .
+he decided to go to the dentist to fix his tooth .
+the dentist was very nice and fixed his tooth .
+the man was happy because he could finally go to the store to buy some candy .
+he put on his hat to cover his bald head and went to the store .
+he bought lots of candy and shared it with his friends .
+they all had a great time eating candy together .
+the end .
+once upon a time , there was a little boy named timmy who loved to read .
+he had a big book with lots of pictures and words .
+one day , he went outside to play and saw a pile of leaves .
+he wanted to jump in them , but they were too messy .
+timmy ' s mom came outside and saw the leaves .
+" we need to rake these leaves , " she said .
+" can you help me , timmy ? " timmy was brave and said yes .
+they worked together and raked all the leaves into a big pile .
+then , timmy ' s little sister came outside and wanted to jump in the pile .
+but timmy said no because they worked hard to make it neat .
+his sister got upset and started to cry .
+timmy felt bad , so he read her a story from his book .
+she stopped crying and they all played together in the leaves .
+the end .
+once upon a time , there was a fat squirrel .
+he loved to eat nuts and seeds .
+one day , he wanted to prepare for winter .
+he gathered lots of nuts and put them in his tree house .
+the squirrel was happy because he knew he would have enough food to eat during the cold winter months .
+once upon a time , there was a little boy named timmy .
+he loved music and wanted to play a trumpet .
+timmy ' s mom bought him a trumpet , but he didn ' t know how to play it .
+he blew into the trumpet , but it just made a loud noise .
+timmy was confused and sad .
+one day , timmy went to the park and met a man playing the trumpet .
+the man played so well that everyone in the park stopped to listen .
+you have to resist giving up . " that night , timmy practiced playing the trumpet .
+he tried and tried , but it still sounded bad .
+he was about to give up , but he remembered what the man had said .
+he resisted giving up and kept practicing .
+after a few weeks , timmy ' s trumpet playing got better and he was able to play a song .
+he felt so proud and happy that he could play the trumpet like the man in the park .
+once upon a time , there was a little girl named lily .
+one day , she went to the park to play with her friends .
+while she was playing , she found a shiny rock on the ground .
+she picked it up and showed it to her friends .
+" look at this pretty rock i found ! " she said .
+one of her friends said , " that ' s not just any rock , it ' s a mineral !
+my dad told me about them .
+they come from deep underground and are very rare . " lily was fascinated by the mineral and decided to keep it in her pocket .
+later that day , lily was walking home when she heard a loud noise .
+she looked around and saw a big dog running towards her .
+she was frightened and didn ' t know what to do .
+suddenly , the mineral in her pocket started to glow and the dog stopped in its tracks .
+lily realized that the mineral had magical powers and it saved her from the scary dog .
+when she got home , she told her mom about the mineral and how it helped her .
+her mom was amazed and proud of her brave daughter .
+from that day on , lily kept the mineral with her wherever she went , knowing that it would always come to her rescue if she was ever frightened again .
+once upon a time , there was a little girl named lily .
+lily was very enthusiastic about playing with her toys every day .
+she loved to play with her dolls , her blocks , and her teddy bear .
+one day , lily ' s mom took her to the park to play with other kids .
+lily was very happy and excited to play with the other kids .
+while playing , lily saw a little boy who was sad and crying .
+she asked the other kids to help her find the toy car .
+after a while , they found the toy car stuck in a tree .
+lily climbed the tree and released the toy car from the branches .
+the little boy was very patient and waited for lily to find his toy car .
+he was very happy when he got it back .
+lily learned that it ' s important to help others and be patient when waiting for something .
+she felt happy that she could make the little boy smile again .
+from that day on , lily always tried to help others and be patient when waiting for things .
+the end .
+once upon a time , there was a little boy named timmy .
+timmy loved to play with his blocks .
+he would build towers and castles all day long .
+timmy was very creative with his blocks .
+one day , timmy ' s mom called him for lunch .
+timmy was so excited to eat his favorite sandwich .
+but when he went back to his room to play with his blocks , they were gone !
+timmy looked everywhere , but they had disappeared .
+timmy was sad , but he didn ' t give up .
+he used his creative mind to think of a way to find his blocks .
+suddenly , he remembered that he had let his friend borrow them .
+timmy went to his friend ' s house and there they were - his blocks !
+timmy was so happy to have his blocks back and he knew he would never let them disappear again .
+once upon a time , there was a little girl named lily .
+she was very excited to go to her grandma ' s house .
+she packed her bag and went to the car with her mom and dad .
+they drove for a long time and finally arrived at grandma ' s house .
+when they got inside , lily saw a big cupboard in the kitchen .
+she said , " thank you , grandma !
+this cup is so pretty . " they all sat down and had some cookies and milk .
+lily was very happy to be with her family and couldn ' t wait to come back again .
+once upon a time , there was a fireman named jack .
+jack was always very hungry because he worked hard to put out fires .
+the little boy said , " i want to be a fireman like you when i grow up . " jack smiled and said , " that ' s great !
+we need more firemen to help keep people safe . " later that day , jack got a call that there was a big fire at a nearby building .
+he rushed over to help , but unfortunately , he didn ' t make it out .
+the little boy was sad when he heard the news , but he knew that jack was a hero who had helped many people .
+once upon a time , there was a little girl named lily .
+she loved to play with her pink ball .
+one day , lily went for a walk in the park .
+she saw a charming butterfly and tried to catch it , but it flew away .
+suddenly , she heard a loud noise .
+it was a car that zoomed past her .
+lily was scared and ran to hide behind a tree .
+she peeked through the branches and saw a dog running after the car .
+lily felt sad for the dog , so she called him over .
+the dog was friendly and licked her face .
+lily petted him and they became friends .
+from that day on , lily and the dog played together in the park every day .
+they would chase after the pink ball and sometimes even try to catch the charming butterfly .
+once upon a time , there was a little boy named timmy .
+he loved to travel to different places and see new things .
+one day , he went on a trip with his mommy and daddy .
+they packed everything they needed in a big , brown barrel .
+during the trip , timmy felt uncomfortable because he was sitting for a long time in the car .
+" mommy , my bottom hurts .
+can we stop and take a break ? " timmy asked .
+" sure thing , timmy .
+let ' s find a nice spot to rest , " his mommy replied .
+they found a cozy picnic area where they could stretch their legs and have some snacks .
+timmy felt much better and happy to continue their journey .
+" i like traveling with you guys .
+it ' s fun ! " timmy said with a big smile .
+his mommy and daddy smiled back , happy to hear their little boy ' s excitement .
+once upon a time , there was a little girl named lily .
+she liked to play outside in the sunshine with her dog .
+one day , while they were playing , lily discovered a pretty rock .
+she picked it up and showed it to her dog .
+later that day , lily ' s mom showed her an image of a butterfly in a book .
+lily thought it was very beautiful and wanted to see a real butterfly .
+so , she went outside to look for one .
+after a while , she saw a butterfly flying around in the garden .
+she was very happy to have discovered it .
+lily was a very compassionate girl .
+when she saw her friend crying , she gave her a hug and told her everything would be okay .
+her friend felt much better after that .
+lily learned that being kind and caring can make others feel better .
+once upon a time , there was a little boy named timmy .
+timmy loved to play in the water .
+he would jump and splash in the big puddles after it rained .
+one day , timmy went to the beach with his mommy and daddy .
+they brought a big flag to put in the sand .
+timmy loved the flag because it was red and had white stripes .
+he thought it was so pretty .
+but then , a big wave came and splashed timmy and the flag .
+the water was bad and salty , and timmy didn ' t like it .
+but he still loved playing in the sand and watching the flag wave in the wind .
+the end .
+once upon a time , there was a farmer who loved to grow corn .
+he had a big field where he planted lots of corn .
+one day , a big wind came and made all the corn move back and forth .
+the farmer was happy to see it because he knew it meant the corn was growing well .
+one day , the farmer saw a bird with a bald head .
+the bird was looking for food in the cornfield .
+the farmer felt sorry for the bird because it looked hungry .
+so , he decided to share some of his corn with the bird .
+the bird was very happy and ate all the corn .
+from that day on , the bird would come to the cornfield every day to eat .
+the farmer was happy to see the bird and the bird was happy to eat the corn .
+and every time the wind blew , the corn would move and the bird would dance with joy .
+once upon a time , there was a little girl named lily .
+she was very excited to go on an adventure with her mommy .
+they went to a big building with lots of floors .
+they went inside an elevator to go up to the top floor .
+but then , the elevator stopped moving and they were stuck .
+lily started to feel scared and silly .
+she didn ' t know what to do .
+her mommy tried to call for help , but her phone didn ' t work in the elevator .
+lily remembered a game she played where she had to sit still and be quiet .
+she told her mommy and they both sat quietly together .
+soon , they heard a noise and the elevator started moving again .
+they made it to the top floor and had a great adventure , but they never forgot the silly elevator ride .
+once upon a time , there was a rabbit named bob .
+bob was very lazy and never wanted to do anything .
+one day , bob ' s friend , a squirrel named sally , came to visit him .
+sally brought some vegetables to share with bob .
+bob looked at the vegetables and said , " no , thank you .
+i don ' t want to eat vegetables .
+they ' re yucky . " sally replied , " but vegetables are good for you .
+they make you strong and healthy . " bob thought about it for a moment and decided to try some vegetables .
+he realized they were actually quite tasty !
+from that day on , bob started eating vegetables and became stronger and healthier .
+the moral of the story is that it ' s important to share and try new things , even if we don ' t think we ' ll like them at first .
+once upon a time , there was a little girl named lily .
+one day , she went to her friend ' s house for a meal .
+her friend ' s mom was very polite and asked lily what she wanted to eat .
+lily said she wanted spaghetti and meatballs .
+while they were eating , lily heard a strange noise .
+lily told her friend ' s mom about the cat and they went outside to find it .
+they found the cat and gave it some food .
+the cat was very happy and started purring .
+lily felt happy too because she helped the cat .
+after that , they went back inside and finished their meal .
+it was a fun day for lily !
+once upon a time , there was a boy named timmy .
+he loved to drive his toy car around the house .
+one day , he went to the park with his mom and dad .
+they played on the swings and slides .
+timmy loved the rhythm of the swings .
+after playing , they went to get ice cream .
+timmy wanted a smelly flavor , like stinky cheese .
+but his mom and dad said no , so he chose chocolate instead .
+they drove home in their car , singing songs and laughing .
+suddenly , a big truck crashed into their car .
+timmy was scared and hurt .
+his mom and dad were hurt too .
+they went to the hospital , but the doctors couldn ' t save them .
+timmy was now alone and sad .
+he missed his mom and dad very much .
+once upon a time , there was a little boy named timmy .
+timmy had a red bike with a big wheel in the front .
+he loved to ride his bike all around the park , but today he was feeling restless .
+as timmy rode his bike , he saw a big dog who started to bark loudly .
+the dog scared timmy , so he yelled for help .
+his mom heard him and came running over to see what was wrong .
+timmy ' s mom saw the big dog and told him to stay still .
+she went over to the dog and petted him gently .
+the dog stopped barking and timmy felt much better .
+he got back on his bike and rode around the park , feeling happy and safe .
+once upon a time , there was a little girl named lily .
+she had a best friend named timmy .
+they loved to play together all the time .
+one day , timmy wanted to play with his toy trucks , but lily wanted to play with her dolls .
+timmy said , " i don ' t want to play with dolls .
+let ' s play with my trucks . " lily felt sad because she really wanted to play with her dolls .
+but then she had an idea .
+" let ' s complete our own game .
+we can play with your trucks and my dolls .
+it will be fun ! " timmy thought it was a good idea and they played together happily .
+lily was happy that she didn ' t have to give up playing with her dolls and timmy was happy that he could play with his trucks too .
+they were both friends and didn ' t want to be bossy to each other .
+they knew that playing together and being happy was more important than being bossy .
+once upon a time , there was a little boy named timmy who loved to play with his toys .
+he had a favorite old teddy bear that he always carried with him .
+one day , timmy ' s friend jimmy came over to play .
+jimmy saw the old teddy bear and said , " that toy is not cool .
+i don ' t like it . " timmy felt sad and said , " i disagree .
+my teddy bear is very special to me .
+it has a lot of value because it was a gift from my grandma . " jimmy thought about it and said , " you ' re right .
+i ' m sorry for saying that .
+maybe i can play with your teddy bear too . " timmy smiled and said , " that ' s okay .
+we can share it . " they played together happily with the old teddy bear and had a lot of fun .
+from then on , jimmy understood the value of old toys and never disagreed with timmy again .
+once upon a time , there was a little girl named lily .
+she loved to play with glue and make pretty pictures .
+one day , lily ' s friend came over to play .
+they started to make a big picture together , but it was difficult to stick all the pieces together .
+lily ' s friend said , " i don ' t want to play anymore .
+this is too difficult . " but lily did not want to give up .
+she said , " let ' s keep trying .
+we can do it ! " after a while , they finally finished the picture .
+lily ' s friend was so happy and said , " you were right , lily .
+we did it !
+i ' m sorry i lied and said it was too difficult . " lily forgave her friend and they had lots of fun playing with glue and making more pictures together .
+once upon a time , there was a furry puppy named max .
+max loved to run and play in the park .
+one day , max saw a big plane flying in the sky .
+max barked excitedly , " look , look !
+plane up high ! " his owner , lily , smiled and said , " yes , max .
+that ' s a plane .
+it ' s flying very far away . " max wagged his tail and ran around in circles .
+he was so happy to see the big , shiny plane up in the sky .
+from that day on , max would always look up at the sky , hoping to see another plane fly by .
+once upon a time , there was a little girl named lily .
+she loved to play in the park with her friends .
+one day , lily and her friends went to the park to play hide and seek .
+lily found a long towel on the ground and decided to hide behind it .
+suddenly , she heard a voice saying , " i found you ! " it was her friend , tim .
+lily giggled and said , " you ' re good at finding me , tim . " after playing for a while , it was time to go home .
+lily ' s mom came to pick her up and said , " let ' s go home , lily .
+don ' t forget to lock the door . " lily nodded and said , " okay , mommy .
+i will lock the door . " and so , lily and her mom went home , happy and tired from a fun day at the park .
+once upon a time , there was a boy named timmy who loved to play with balls .
+one day , he found a big , red ball in the park .
+he threw it up high and caught it with a big smile on his face .
+they played together for a while until the ball accidentally hit a ball of yarn that was lying nearby .
+the yarn started to <unk> and timmy and sally didn ' t know what to do .
+they tried to put the yarn back together , but it was too tangled and unknown how to fix it .
+they decided to go ask timmy ' s mom for help .
+she was able to untangle the yarn and they all laughed and played together happily .
+once upon a time , there was a nice man who had a red shirt .
+he liked to wear his shirt when he went outside to play .
+one day , he saw a little girl who was sad because she lost her ball .
+the man wanted to help her , so he gently asked her where she last saw it .
+she said she thought she saw it pass by the tree .
+the man looked and found the ball !
+the little girl was happy and gave the man a big hug .
+he smiled and went back to his house , feeling good that he could help .
+once upon a time , there was a little girl named lily .
+she loved to draw and paint all day long .
+one day , her mom said , " lily , it ' s time to shut off the tv and do something creative . " lily got out her paints and started to draw a picture of a flower .
+she loved to use lots of colors and make her pictures very pretty .
+suddenly , her mom said , " lily , can you hear that bird singing outside ? " lily listened and heard the bird too .
+she said , " yes , mommy .
+it ' s singing a pretty song . " her mom replied , " that ' s right , lily .
+it ' s nice to use our ears and listen to the sounds around us . " lily finished her painting and showed it to her mom .
+her mom said , " wow , lily !
+you ' re so creative .
+i love your painting . " lily smiled and said , " thanks , mommy .
+i love to draw and paint . "
+once upon a time , there was a boy named timmy .
+timmy loved motorcycles and he always dreamed of having one .
+then , he met a girl named lily .
+they became good friends and timmy told her about his dream of riding a motorcycle .
+lily said , " i know someone who can help you .
+he ' s my uncle and he has a motorcycle .
+maybe he can teach you how to ride it . " timmy was so happy and grateful to lily .
+he went to meet her uncle and he taught him how to ride the motorcycle safely .
+once upon a time , a big volcano lived on a mountain .
+it was very hot and had red , orange , and yellow colors .
+one day , a little boy named timmy come to see the volcano .
+he was very excited and happy .
+timmy loved the colors and the sound of the volcano .
+suddenly , the volcano started to shake and make loud noises .
+timmy got scared and started to run .
+but the volcano was fit and didn ' t want to hurt timmy .
+so , it stopped shaking and became quiet .
+timmy was very happy and came back to see the volcano again .
+from that day on , timmy and the volcano became good friends .
+once upon a time , a bird wanted to fly high in the sky .
+it had pretty feathers and was very graceful .
+the bird wanted to show off its beauty to all the other animals .
+so , it took off and flew higher and higher .
+but suddenly , a big wind came and the bird couldn ' t fly anymore .
+it started to fall down , down , down .
+a cat saw the bird falling and quickly ran to take it in its paws .
+the bird was hurt and couldn ' t fly anymore .
+it was very sad and missed flying high in the sky .
+from that day on , the bird stayed on the ground and never flew again .
+tom was a troubled boy .
+he did not like to eat his food .
+he only liked to eat candy and cake .
+his mom and dad were sad .
+they wanted tom to be healthy and strong .
+one day , mom made a soup for dinner .
+she put celery in the soup .
+she said , " tom , this soup is good for you .
+it has celery .
+celery is green and crunchy .
+it makes you grow and learn .
+please try some . " tom looked at the soup .
+he saw the celery .
+he did not want to eat it .
+he said , " no , mom .
+i do not like celery .
+it is yucky and bitter .
+i want candy and cake . " mom sighed .
+she said , " tom , you cannot have candy and cake every day .
+they are bad for you .
+they make you sick and tired .
+you need to eat your soup .
+it is warm and tasty .
+it has carrots and potatoes and chicken too .
+they are all good for you . " tom shook his head .
+he said , " no , mom .
+i do not like soup .
+i do not like carrots and potatoes and chicken .
+i only like candy and cake . " mom was sad .
+she said , " tom , you are being stubborn and rude .
+you are hurting my feelings .
+you are not listening to me .
+you are not thanking god for your food .
+you need to pray and ask god to help you eat your soup . " tom did not know what to do .
+he did not want to hurt mom ' s feelings .
+he did not want to be stubborn and rude .
+he did not want to make god angry .
+he wanted to be a good boy .
+he looked at the soup .
+he looked at mom .
+he looked at dad .
+he closed his eyes .
+he said , " god , please help me .
+i do not like soup .
+i do not like celery .
+but i love mom and dad .
+and i love you .
+please make me eat my soup .
+please make me like celery .
+please make me healthy and strong .
+amen . " tom opened his eyes .
+he saw mom smiling .
+he saw dad nodding .
+he saw the soup steaming .
+he picked up his spoon .
+he took a sip .
+he was surprised .
+the soup was not yucky and bitter .
+it was warm and tasty .
+he took another sip .
+he liked it .
+he saw the celery .
+he bit it .
+it was green and crunchy .
+he liked it too .
+he ate his soup .
+he ate his celery .
+he was happy .
+he said , " mom , dad , thank you for the soup .
+thank you for the celery .
+they are good for me .
+i like them .
+and thank you , god , for helping me .
+i love you .
+amen . "
+anna and ben are twins .
+they like to play with their toys and books .
+they also like to make jokes and tricks .
+one day , they find a big box in the living room .
+it has a bow and a tag .
+the tag says : " to anna and ben , from santa " .
+anna and ben are very happy .
+they think santa came early this year .
+they want to open the box and see what is inside .
+but they also want to wait for christmas .
+they are confused .
+what should they do ?
+they decide to make a plan .
+they will open the box very carefully and see what is inside .
+then they will wrap it again and put it back .
+they will act surprised on christmas .
+they think this is a good joke .
+they open the box and see a big teddy bear .
+it is soft and brown .
+it has a red scarf and a hat .
+anna and ben love it .
+they hug it and play with it .
+they forget about their plan .
+they forget about the time .
+mom and dad come home .
+they see anna and ben with the teddy bear .
+they see the box and the paper .
+they are not happy .
+they are angry .
+they ask anna and ben what they did .
+anna and ben are scared .
+they try to lie .
+they say they found the teddy bear outside .
+they say they did not open the box .
+mom and dad know the truth .
+they are not stupid .
+they tell anna and ben that they are naughty .
+they tell them that they broke the rule .
+they tell them that they have to say sorry .
+they tell them that they have to give back the teddy bear .
+they tell them that they have to wait for christmas .
+anna and ben are sad .
+they cry .
+they say sorry .
+they give back the teddy bear .
+they wrap it again and put it back .
+they learn their lesson .
+they do not make jokes and tricks with presents .
+they do not lie to mom and dad .
+they wait for christmas .
+they hope santa will forgive them .
+anna liked to examine things .
+she liked to look at them and touch them and ask questions .
+she wanted to know how they worked and why they were different .
+she examined her toys , her books , her clothes , and her pets .
+one day , she decided to examine the bathtub .
+she climbed on a stool and looked inside .
+she saw water , soap , bubbles , and a rubber duck .
+she touched the water and felt it was warm .
+she touched the soap and felt it was slippery .
+she touched the bubbles and felt them pop .
+she touched the rubber duck and felt it squeak .
+she thought the bathtub was attractive .
+it was shiny and white and had pretty patterns on the tiles .
+she liked the colors and the shapes .
+she liked how the water sparkled and the bubbles floated .
+she liked how the rubber duck smiled and the soap smelled .
+she wanted to play in the bathtub .
+she took off her clothes and jumped in .
+she splashed and laughed and made more bubbles .
+she hugged the rubber duck and washed it with the soap .
+she had fun in the bathtub .
+she did not hear her mom calling her .
+she did not see her mom coming in .
+she did not notice her mom ' s face .
+she only noticed her mom ' s voice when she said , " anna , what are you doing ?
+you are making a mess !
+you are supposed to examine things with your eyes , not with your whole body ! "
+anna and ben were friends who liked to play in the garden .
+they had a small plant that they watered every day .
+the plant had green leaves and purple flowers .
+one day , anna was feeling bossy .
+she wanted to water the plant by herself .
+she said to ben , " go away , this is my plant .
+you can ' t touch it . " ben was sad and angry .
+he said , " no , it is our plant .
+we share it .
+you are not nice . " anna and ben started to fight .
+they pulled the plant from each other .
+the plant was hurt .
+some of the leaves and flowers fell off .
+anna and ben stopped fighting .
+they saw the plant and felt sorry .
+they said to the plant , " we are sorry , plant .
+we did not mean to hurt you .
+please forgive us . " the plant did not say anything .
+but it still looked alive .
+anna and ben decided to be nice to each other and to the plant .
+they hugged and said , " we are friends .
+we share the plant .
+we are not bossy . " they watered the plant together and put it in a sunny spot .
+the plant was happy .
+it grew new leaves and flowers .
+anna and ben were happy too .
+they played in the garden and took care of the plant .
+they learned to forgive and share .
+tom and mia were playing on the beach .
+they liked to find shells and make piles of them .
+tom found a big shell that was shiny and had many colors .
+he was very happy and showed it to mia .
+" look , mia , i found a nice shell ! " he said .
+mia looked at the shell and frowned .
+she recognized it .
+it was the same shell that she had found yesterday and left on her towel .
+she thought tom had taken it from her .
+" that is my shell , tom ! " she said .
+" you took it from me ! " tom was confused and sad .
+he did not take the shell from mia .
+he found it in the sand .
+he did not want to make mia angry .
+" no , mia , i did not take your shell .
+i found it here .
+see , there are more shells like it . " he said and pointed to the sand .
+mia did not believe him .
+she thought he was lying .
+she wanted her shell back .
+she tried to grab it from tom ' s hand .
+" give me my shell , tom !
+it is mine ! " she said .
+tom did not want to give up his shell .
+he liked it too much .
+he held it tight and pulled it away from mia .
+" no , mia , it is my shell !
+i found it first ! " he said .
+they both pulled and tugged on the shell .
+they were both angry and loud .
+they did not hear their mom calling them .
+" tom !
+mia !
+come here , please ! " their mom said .
+she saw them fighting over the shell .
+she was not happy .
+she walked over to them and took the shell from their hands .
+" stop it , both of you !
+what is going on ? " she said .
+tom and mia both tried to explain .
+they both said the shell was theirs .
+they both said the other one was wrong .
+their mom looked at the shell .
+she recognized it too .
+she had seen it before .
+she knew who it belonged to .
+" tom , mia , this shell is not yours .
+it is not mine .
+it is not anyone ' s .
+it is a shell that belongs to the sea .
+it is a gift that the sea gives us to enjoy , but not to keep .
+do you understand ? " she said .
+tom and mia looked at the shell .
+they looked at their mom .
+they looked at each other .
+they felt sorry for fighting .
+they nodded .
+" yes , mom , we understand . " they said .
+their mom smiled and hugged them .
+she gave them the shell to hold together .
+" good .
+now , why don ' t you share this nice shell and look for more shells to admire ?
+but remember , when we leave the beach , we have to leave the shells behind .
+they are not ours to take .
+they are the sea ' s to give . " she said .
+tom and mia agreed .
+they thanked their mom and said sorry to each other .
+they held the shell and looked at its colors .
+they felt happy and peaceful .
+they went back to playing on the beach .
+they found more shells and made piles of them .
+they shared them and admired them .
+they did not fight over them .
+they had fun .
+ben and mia were playing in the park with their bikes .
+they liked to ride fast and make noises .
+they saw a big hill and wanted to go down it .
+" let ' s race ! " ben said .
+" i bet i can go faster than you ! " " ok ! " mia said .
+" but be careful .
+there is a cable at the bottom of the hill .
+it is for the lights .
+we have to stop before we hit it . " they got ready and started to pedal .
+they went down the hill very fast .
+they felt the wind in their hair and the sun on their faces .
+they laughed and shouted .
+but ben did not listen to mia .
+he wanted to win .
+he did not look at the cable .
+he did not stop .
+he hit the cable with his bike .
+he fell off and hurt his leg .
+he started to scream .
+mia stopped and ran to him .
+she saw the blood on his leg .
+she felt sorry for him .
+she said , " ben , why did you not stop ?
+i told you about the cable .
+you were not wise .
+you were silly .
+now you are hurt . " ben cried and said , " i ' m sorry , mia .
+i wanted to win .
+i did not think .
+you were wise .
+you were careful .
+can you help me ? " mia nodded and said , " yes , i can help you .
+but first , we have to call mom .
+she will know what to do .
+she will take you to the doctor .
+he will make your leg better . " she took out her phone and called mom .
+she told her what happened .
+mom said she would come right away .
+she told them to stay where they were and not to move .
+mia hugged ben and said , " don ' t worry , ben .
+it will be ok .
+mom is coming .
+she will help you .
+and i will stay with you .
+you are my brother .
+i love you . " ben smiled and said , " thank you , mia .
+you are my sister .
+i love you too . "
+tom was a cat who liked to play outside .
+he ran , jumped and chased birds and mice .
+he did not like to take baths or brush his fur .
+he thought he looked fine with his dirty , tangled coat .
+one day , it was very cold and windy .
+tom wanted to find a warm place to sleep .
+he saw a big house with a nice garden .
+he sneaked in through a hole in the fence .
+he saw a dog house with a soft blanket inside .
+he thought it was perfect for him .
+he crawled into the dog house and curled up on the blanket .
+he felt cozy and happy .
+he did not know that the dog house belonged to rex , a big , friendly dog who lived in the house .
+soon , rex came back from his walk with his owner .
+he smelled a strange scent in his dog house .
+he barked and ran to see who was there .
+he saw tom , the dirty cat , sleeping on his blanket .
+he was angry and scared .
+" who are you ?
+get out of my house ! " rex growled .
+tom woke up and saw rex .
+he was terrified .
+he hissed and scratched rex ' s nose .
+he tried to run away , but rex blocked his way .
+" leave me alone !
+i just wanted to be warm ! " tom cried .
+rex and tom fought and made a lot of noise .
+their owner heard them and came to see what was wrong .
+he saw rex and tom , both hurt and scared .
+he picked up tom and took him inside .
+he cleaned his wounds and gave him some food and water .
+he also gave him a bath and brushed his fur .
+he made him look clean and shiny .
+he also checked on rex and gave him a treat and a hug .
+he told him he was a good boy for protecting his house .
+he also told him he was sorry for the cat who was lost and cold .
+he put tom in a cage and called the animal shelter .
+he hoped they would find a good home for him .
+he felt sorry for him , but he knew he could not keep him .
+he already had rex , who was his best friend .
+tom felt warm and full , but also sad and lonely .
+he wished he had a friend like rex .
+he wished he had taken better care of himself .
+he realized he had been selfish and rude .
+he shivered in his cage and licked his paw .
+he hoped someone would love him and teach him how to be a good cat .
+he learned a hard lesson that day .
+he learned that being dirty and mean was not fun or smart .
+he learned that being clean and kind was better for him and others .
+anna and ben were playing in the park .
+they liked to look at the sky and see the clouds .
+they saw many shapes in the clouds .
+they saw a bunny , a car , a flower and a star .
+" look , ben , that cloud looks like a bunny ! " anna said , pointing at the sky .
+" i see it , anna , it has long ears and a fluffy tail ! " ben said , smiling .
+they looked for more clouds that looked like things they knew .
+they recognized a car , a flower and a star .
+they were having fun .
+then they saw a big cloud that looked like nothing .
+it was just a big , white , fluffy cloud .
+it covered the sun and made the sky darker .
+" what is that cloud , anna ? " ben asked , feeling scared .
+" i don ' t know , ben , it is a strange cloud .
+maybe it is a monster cloud ! " anna said , feeling scared too .
+they hugged each other and wished the cloud would go away .
+they did not like the strange cloud .
+but then the wind blew and the cloud moved .
+the sun came out again and made the sky bright and blue .
+the strange cloud was gone .
+" look , ben , the sky is beautiful again ! " anna said , feeling happy .
+" yes , anna , it is .
+and look , there is a rainbow ! " ben said , feeling happy too .
+they saw the rainbow with many colors .
+they recognized red , orange , yellow , green , blue and purple .
+they liked the rainbow .
+it was a beautiful cloud .
+they smiled and clapped their hands .
+they were not scared anymore .
+they were happy .
+lily and ben were playing in the garden .
+they liked to observe the bugs and the flowers .
+they saw a big mushroom under a tree .
+it was brown and round and had spots on it .
+" look , a mushroom ! " lily said .
+" can we touch it ? " " i don ' t know , " ben said .
+" maybe it is not good to touch .
+mom said some mushrooms are bad . " lily wanted to touch it anyway .
+she reached out her hand and poked the mushroom .
+it felt soft and wet .
+but then the mushroom broke and fell apart .
+lily gasped .
+" oh no ! " ben said .
+" you broke the mushroom !
+what if it was someone ' s home ?
+what if a bug lived there ? " lily felt sorry .
+she did not mean to break the mushroom .
+she did not know it was so fragile .
+she looked at the pieces of the mushroom on the ground .
+she saw a small worm crawling out of one of them .
+she felt even more sorry .
+" i ' m sorry , worm , " she said .
+" i ' m sorry , mushroom .
+i did not want to hurt you .
+i was just curious . " ben saw that lily was sorry .
+he hugged her and said , " it ' s okay , lily .
+you did not know .
+maybe we can find another mushroom for the worm .
+maybe we can help it find a new home . " lily nodded .
+she wiped her tears and smiled .
+she and ben looked around the garden for another mushroom .
+they found one that was smaller and white and had no spots .
+they carefully picked it up and brought it to the worm .
+they placed it near the broken mushroom and hoped the worm would like it .
+" here you go , worm , " lily said .
+" this is a new mushroom for you .
+we hope you are happy .
+we are sorry for breaking your old mushroom . " the worm wiggled and seemed to say thank you .
+lily and ben felt happy .
+they learned to be more careful with the things they observe .
+they also learned to say sorry when they make a mistake .
+they went back to playing in the garden , but they did not touch any more mushrooms .
+they just looked at them and admired their colors and shapes .
+lily and ben liked to play pirates in the garden .
+they had a big box that was their ship , and a stick that was their sword .
+they also had a hook that they found in the shed .
+it was shiny and sharp , and they pretended it was a treasure .
+one day , they decided to go on an adventure to find more treasure .
+they put on their hats and scarves , and took their ship , sword and hook with them .
+they walked around the garden , looking for clues .
+they saw a bird , a flower , a rock , but no treasure .
+then , they saw something shiny under a bush .
+they ran towards it , hoping it was gold or jewels .
+but when they got closer , they saw it was a frozen pond .
+it was very cold and slippery , and they could see fish and plants under the ice .
+" wow , look at that ! " lily said .
+" maybe there is treasure under the ice ! " " let ' s find out ! " ben said .
+he took the hook and tried to break the ice with it .
+he hit the ice hard , but it did not crack .
+he hit it again , and again , but nothing happened .
+" be careful , ben ! " lily said .
+" you might fall in ! " ben did not listen .
+he wanted to find the treasure .
+he hit the ice harder and harder , until he made a small hole .
+he looked inside , and saw something shiny .
+he reached for it with his hook , but he lost his balance .
+he slipped and fell into the pond .
+lily screamed .
+she saw ben go under the water .
+she was very scared .
+she did not know what to do .
+she wanted to help ben , but she did not want to fall in too .
+she looked around , and saw a big stick .
+she grabbed it , and ran to the pond .
+she lay down on the ice , and reached for ben with the stick .
+" ben , ben , grab the stick ! " she shouted .
+" i ' ll pull you out ! " ben heard lily ' s voice .
+he was very cold and wet .
+he saw the stick , and grabbed it .
+lily pulled him out of the pond .
+he was shivering and coughing .
+he dropped the hook , and hugged lily .
+" thank you , lily ! " he said .
+" you saved me ! " " i ' m sorry , ben ! " lily said .
+" i should have been more polite .
+i should have let you have the hook .
+it was your treasure . " ben shook his head .
+he smiled at lily .
+he said , " no , lily , you are my treasure .
+the hook was just a hook .
+it was not worth it .
+you are my best friend . " they hugged each other , and walked back to their ship .
+they decided to play pirates another day , when it was warmer and safer .
+they learned their lesson .
+they learned to be careful , and to share , and to be polite .
+they were happy .
+lily and ben went to the park with mom .
+they saw a big pond with many ducks and swans .
+lily liked the swans .
+they were white and graceful .
+she wanted to feed them some bread .
+" mom , can i give some bread to the swans ? " lily asked .
+" sure , but be careful .
+don ' t go too close to the water .
+and don ' t throw the bread too hard .
+the swans might get scared , " mom said .
+lily nodded and took a piece of bread from mom .
+she walked slowly to the edge of the pond .
+she saw a swan swimming near her .
+she smiled and tossed the bread gently to the swan .
+the swan caught the bread and ate it .
+it looked happy .
+" thank you , swan ! " lily said .
+the swan nodded and swam away .
+lily looked for another swan to feed .
+she saw one that was hidden behind some <unk> .
+it was smaller than the other swans .
+it looked shy .
+" hello , swan !
+do you want some bread ? " lily called .
+the hidden swan peeked out from the <unk> .
+it saw lily and the bread .
+it wanted the bread , but it was afraid of lily .
+it stayed behind the <unk> .
+" come on , swan !
+don ' t be scared .
+i won ' t hurt you .
+i just want to be your friend , " lily said .
+she threw the bread closer to the hidden swan .
+the hidden swan saw the bread .
+it was hungry .
+it decided to try the bread .
+it swam out from the <unk> and took the bread .
+it tasted good .
+" thank you , lily ! " the hidden swan said .
+lily was surprised .
+she didn ' t know that swans could talk .
+" you ' re welcome , swan !
+what ' s your name ? " lily asked .
+" my name is end .
+i ' m the last of my family .
+the other swans left me because i ' m different .
+i can talk , but they can ' t , " end said .
+" that ' s sad , end .
+but you ' re not alone .
+you have me .
+i ' m your friend .
+and you ' re not different .
+you ' re special , " lily said .
+end smiled .
+he felt happy .
+he had a friend .
+" thank you , lily .
+you ' re special too .
+can i stay with you ? " end asked .
+" of course , end .
+you can stay with me .
+come on , let ' s go to mom .
+she ' ll like you too , " lily said .
+she took end ' s wing and led him to mom .
+ben saw them and was amazed .
+" wow , lily !
+you have a talking swan ! " ben said .
+" yes , ben .
+this is end .
+he ' s my friend .
+can he play with us ? " lily said .
+" sure , lily .
+he can play with us .
+hi , end .
+i ' m ben .
+nice to meet you , " ben said .
+" hi , ben .
+nice to meet you too .
+you ' re lily ' s brother , right ? " end said .
+" yes , i am .
+you ' re very smart , end , " ben said .
+" thank you , ben .
+you ' re very kind , ben , " end said .
+mom saw them and was shocked .
+" lily , ben , what ' s going on ?
+who ' s this swan ? " mom asked .
+" mom , this is end .
+he ' s a talking swan .
+he ' s my friend .
+can he stay with us ? " lily said .
+" a talking swan ?
+that ' s incredible .
+how did you find him ? " mom asked .
+" he was hidden behind some <unk> .
+he was lonely .
+i gave him some bread .
+he thanked me .
+he told me his name .
+he asked me to be his friend .
+i said yes .
+he ' s very nice , mom .
+please , can he stay with us ? " lily said .
+mom looked at end .
+he looked at mom .
+he nodded .
+" hello , mom .
+i ' m end .
+i ' m a talking swan .
+i ' m lily ' s friend .
+can i stay with you ? " end said .
+mom was speechless .
+she didn ' t know what to say .
+she looked at lily and ben .
+they looked at mom .
+they smiled .
+" please , mom .
+please , " they said .
+mom sighed .
+she smiled too .
+" okay , okay .
+you can stay with us , end .
+but only if you promise to be good and not make too much noise .
+and you have to share the bread with the other swans .
+deal ? " mom said .
+" deal , mom .
+thank you , mom .
+you ' re very nice , mom , " end said .
+lily , ben , and end hugged mom .
+they were happy .
+they had a new friend .
+a talking swan .
+his name was end .
+but his story was just beginning .
+ben and mia like to play in the big room with many books and papers .
+they see a big box with a lock on it .
+they want to know what is inside .
+they look for a key , but they cannot find one .
+they see a metal thing that looks like a stick .
+it is a file .
+they think it can open the lock .
+they take the file and try to put it in the lock .
+they push and pull , but nothing happens .
+they hear a loud noise .
+it is a beep .
+they look at the box .
+it has a red light and a number .
+the number is going down .
+10 , <unk> , <unk> . . .
+they do not know what it means .
+they are scared .
+they tremble .
+they want to run away , but they do not know how .
+the door is locked too .
+they scream for help , but no one hears them .
+the number is going down .
+3 , 2 , 1 . . .
+the box <unk> .
+it makes a big fire and a big boom .
+it hurts ben and mia .
+they fall down and do not get up .
+the box was dangerous .
+it was a bomb .
+someone put it there to hurt people .
+ben and mia did not know .
+they just wanted to play .
+they are gone .
+the end .
+lily and ben are playing in the living room .
+they see a letter on the table .
+it is for their mom .
+lily wants to open it .
+she is curious .
+" let me see , let me see ! " she says .
+she grabs the letter and tries to tear it .
+" no , no , no ! " ben says .
+he is careful .
+he knows mom will be angry if they open her letter .
+he tries to take the letter from lily .
+they pull and tug .
+the letter rips .
+they hear a loud noise .
+it is mom .
+she is coming .
+they hide the letter under the couch .
+they pretend to play with their toys .
+mom <unk> the room .
+she smiles .
+" hello , my sweeties .
+did you have fun ? " she asks .
+" yes , mom .
+we played nice , " lily says .
+" me too , " ben says .
+mom looks at the table .
+she sees the envelope .
+it is empty .
+she frowns .
+" where is my letter ? " she asks .
+lily and ben look at each other .
+they are scared .
+they do not know what to say .
+lily pokes ben .
+she whispers in his ear .
+" tell her , tell her ! " she says .
+ben pokes lily back .
+he whispers in her ear .
+" no , you tell her , you tell her ! " he says .
+mom hears them .
+she bends down .
+she looks under the couch .
+she sees the letter .
+it is torn .
+she sighs .
+" who did this ? " she asks .
+lily and ben look at the floor .
+they are sorry .
+they do not want to make mom sad .
+they hug mom .
+they say together .
+" we did , mom .
+we are sorry .
+we love you . " mom hugs them back .
+she is not angry .
+she loves them too .
+she says .
+" it ' s okay , my sweeties .
+i forgive you .
+but next time , please be careful with my letters .
+they are important .
+they are from grandma .
+she misses us a lot . " lily and ben nod .
+they promise to be careful .
+they ask mom to read the letter to them .
+mom smiles .
+she reads the letter .
+it is from grandma .
+she says she loves them a lot .
+she sends them kisses and hugs .
+lily and ben are happy .
+they send kisses and hugs back to grandma .
+they thank mom for the letter .
+they say they miss grandma too .
+they hope to see her soon .
+ben and tom are friends .
+they like to play football in the park .
+one day , they find a big box near the trees .
+they open the box and see many things inside .
+there are books , toys , clothes , and a shiny football .
+" wow , look at this football ! " ben says .
+" it is new and red .
+can we play with it ? " tom nods .
+he likes the football too .
+he takes it out of the box and kicks it to ben .
+ben kicks it back to tom .
+they have fun with the football .
+but then , a man comes to the park .
+he looks angry .
+he sees the box and the football .
+" hey , you kids ! " he shouts .
+" that is my box and my football !
+give them back to me ! " ben and tom are scared .
+they do not know the man .
+they do not want to give back the football .
+" but we found them here , " ben says .
+" they are not yours . " " they are mine ! " the man says .
+" i left them here for a while .
+they are very useful to me .
+the football is a gift for my son .
+the books are for my work .
+the toys and clothes are for charity .
+now , give them back or i will call the police ! " ben and tom do not want to make the man more angry .
+they do not want to go to the police .
+they decide to give back the football and the box .
+they are sad .
+they liked the football .
+" sorry , mister , " tom says .
+" we did not know .
+here is your football and your box . " the man takes the football and the box .
+he does not say thank you .
+he walks away .
+ben and tom look at each other .
+they are still friends .
+they do not need the football to play .
+they can play with other things .
+they go to the swings and have fun .
+lily likes to run in the park with her dog spot .
+spot is a big dog with black and white fur .
+he likes to chase balls and birds and lily .
+one day , lily and spot run to the big tree .
+lily sees a hole in the tree .
+she wants to look inside .
+lily puts her hand in the hole .
+she feels something hard and sharp .
+it hurts her hand .
+she pulls her hand out .
+she sees a nail in the hole .
+the nail is dry and rusty .
+lily cries .
+spot barks .
+he wants to help lily .
+lily ' s mom hears lily and spot .
+she runs to the big tree .
+she sees lily ' s hand .
+she sees the nail .
+she hugs lily and says , " don ' t worry , my sweet .
+i will make it better . " she takes lily and spot to the car .
+she drives to the doctor .
+the doctor cleans lily ' s hand and puts a band - aid on it .
+he gives lily a sticker and a lollipop .
+he says , " you are very brave , lily .
+the nail can ' t hurt you anymore . " lily smiles .
+she says , " thank you , doctor .
+thank you , mom .
+thank you , spot . " she hugs them all .
+she feels better .
+she still likes to run in the park with her dog spot .
+but she doesn ' t put her hand in the hole anymore .
+she knows the nail is there .
+she knows it is dry and sharp .
+she knows it is not a toy .
+lily and tom were playing with their toys in the living room .
+lily had a big tank that could shoot balls and make noises .
+tom had a small car that could go fast and beep .
+lily liked her tank very much and did not want to share it with tom .
