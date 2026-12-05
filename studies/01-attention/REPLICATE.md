@@ -144,7 +144,9 @@ Five heads reading red make GPT-2 say ` red wine white`, though red is nowhere i
 
 ## The experiments behind the charts
 
-The charts in Parts 4, 5, 7 and 8 come from experiments with frozen protocols, in [`experiments/`](experiments/). [`README.md`](README.md) lists them, with their verdicts, including the ones that didn't go the way I expected.
+The charts come from experiments with protocols frozen before they ran, including the ones that didn't go the way I expected:
+- **Parts 4, 5, 6 and 8 (Q-LM):** [github.com/chrishayuk/q-lm](https://github.com/chrishayuk/q-lm): protocols in `docs/`, results in `docs/results/`, tables in `docs/tables/`. For example ATTENTION-SCALE-001 (Part 4), GENERATION-001 (Part 5), NAME-RECALL-001 and 002 (Part 6), COOP-ATTN-001 and `docs/results/day-2026-12-03.md` (Part 8).
+- **Part 7 (GPT-2):** [`experiments/`](experiments/) here, E2 to E4. [`README.md`](README.md) lists them with their verdicts.
 
 ## Licences
 
