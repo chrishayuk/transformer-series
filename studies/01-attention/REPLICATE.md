@@ -4,7 +4,7 @@
 
 Every result in the video comes from a command you can run. There are three steps: install two programs, get the files and models, then run the commands in the order the video does. Each command's expected output is shown under it. If yours matches, you've reproduced the video.
 
-You need macOS on Apple Silicon, Linux on x86_64, or Windows, plus Python 3 (no extra packages) and git.
+You need macOS on Apple Silicon, Linux on x86_64, or Windows, plus Python 3 with numpy (`pip3 install numpy`) and git.
 
 > **Draft.** Steps marked **(not released yet)** depend on qlm v0.2.0 and its two models, which are being prepared. Everything else works today.
 
@@ -68,17 +68,29 @@ Nothing to install. Open the [study page](https://chrishayuk.com/demos/attention
 - panel 01, three facts: [`?panel=toy`](https://chrishayuk.com/demos/attention?panel=toy);
 - panel 02, a sentence: [`?panel=lily`](https://chrishayuk.com/demos/attention?panel=lily).
 
-### Part 3 · The code
+### Part 3 · Build attention in Python
 
-The source shown in the video is in [chrishayuk/qlm](https://github.com/chrishayuk/qlm) at tag `v0.2.0` **(not released yet)**:
+The video types one file, a block at a time. Type it yourself as you watch, or run the finished file:
 
-| What | File |
-| --- | --- |
-| Score every earlier word | `crates/qlm-block/src/address.rs` |
-| Turn scores into weights | `crates/qlm-block/src/attention.rs` |
-| Read | `crates/qlm-block/src/read.rs` |
-| Predict | `crates/qlm-block/src/readout/mod.rs` |
-| Learn where to look | `crates/qlm-block/src/fit/attention.rs` |
+```bash
+python3 attention_by_hand.py
+```
+
+```text
+scores  [0 4 0]
+weights [0.018 0.965 0.018]
+  dog   0.018
+  Lily  0.965
+  brown 0.018
+  Max   0.000
+round 0  weights [0.33 0.33 0.33]  p(park) 0.58
+...
+round 5  weights [0.06 0.71 0.23]  p(park) 0.82
+```
+
+To try the video's changes, edit `values = np.array([dog, lily, brown])` to hold `max_` instead of `lily` (you read Max), or `keys = np.array([animal, name, colour])` to end in `name` (the weight splits in half). `python3 test_by_hand.py` checks the numbers against [experiment E1](experiments/e1/) and the learning rule against a numerical gradient.
+
+The learning example is made up, three words and a two-word table, to show the rule. The real model's attention, in [chrishayuk/qlm](https://github.com/chrishayuk/qlm), uses the same rule over thousands of sentences: `crates/qlm-block/src/address.rs` (scores), `attention.rs` (softmax), `read.rs` (read), `readout/mod.rs` (prediction), `fit/attention.rs` (learning).
 
 ### Parts 4 and 6 · Where the first version looks, and the name it didn't copy (not released yet)
 
