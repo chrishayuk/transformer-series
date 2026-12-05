@@ -33,7 +33,7 @@ def attention(query, keys, values, distance=0):
 weights, read = attention(query, keys, values)
 print("attention reads", words[read.argmax()])
 
-# A sentence has an order. Three earlier words; the next word was "park".
+# A sentence has an order: "dog ran to the", and the next word was "park".
 sentence = ["dog", "ran", "to"]
 vectors  = np.eye(3)                  # each word's key and value: its own vector
 now      = np.zeros(3)                # the current word, "the", matches none of them
