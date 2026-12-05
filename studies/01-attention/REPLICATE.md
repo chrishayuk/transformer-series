@@ -119,56 +119,25 @@ The first: attention mostly on ran `33.4%`, to `31.0%` and dog `20.3%`; the read
 
 ### Part 7 · GPT-2
 
-```bash
-source env.sh          # token lists only; on Windows, set them from the .tokens files by hand
-```
-
-**Does GPT-2 notice the repeat?**
+Part 7 is one LQL session, the statements typed in the video, in [`video/gpt2.lql`](video/gpt2.lql). It needs larql 0.5.0 or later. From `video/`, run it in one go:
 
 ```bash
-larql lql 'USE "larql/gpt2"; INFER " honey tiger milk silver snake glass rice mango honey tiger milk silver" TOP 3;'
+larql lql "$(cat gpt2.lql)"
 ```
 
-The top line is `1.  snake  (91.38%)`.
+or start `larql repl` and type the statements one at a time, as in the video. Names made by `LET` and `CAPTURE` last for the session, so keep it open from start to end.
 
-**Find the heads that copy:**
+**Does GPT-2 notice the repeat?** `INFER words TOP 3;` puts `1.  snake  (96.68%)` on top. The `<|endoftext|>` at the front is how GPT-2 starts a text. Without it, snake gets 91.38%.
 
-```bash
-larql vindex3 observe larql/gpt2 --tokens "$REPEAT" --lens-tokens "$REPEAT" --lens-layers 11 --heads --heads-top-k 101 --record repeat.jsonl
-python3 surprise.py repeat.jsonl
-python3 induction.py repeat.jsonl
-```
+**Find the heads that copy.** `INDUCTION repeat TOP 5;` reads 50 random tokens, then the same 50 again, from [`video/repeat.tokens`](video/repeat.tokens). It prints `second time through   0.86` and the five heads: `L6H9   0.941`, `L5H5   0.936`, `L7H10  0.920`, `L5H1   0.911`, `L7H2   0.852`.
 
-`second time through: 0.86`. Five heads: `L6H9 0.941`, `L5H5 0.936`, `L7H10 0.920`, `L5H1 0.911`, `L7H2 0.852`.
+**Change what they read, and where one looks.**
+- `ATTENTION words HEAD L5H5;` shows the head looking from the last silver to snake, at position 5 (`0.688`).
+- `CAPTURE VALUES` takes what the five heads would read at position 5 if the word were red.
+- The two `INFER ... WITH VALUES` lines swap that into one head (`p(" snake") 0.964`), then into all five (`p(" snake") 0.018   p(" red") 0.214`, `generated: " red wine white"`). Layer 5 head 5 still looks exactly where it did.
+- `CAPTURE KEYS` takes two keys for one head: snake's from a list where stone came before it, and rice's from a list where silver came before rice. With both swapped in, the head looks at rice (`7 " rice" 0.823`, `5 " snake" 0.002`), and GPT-2 still says ` snake glass rice`.
 
-**Change what they read, and where one looks.** First, capture what the heads would read and key on in three slightly different lists:
-
-```bash
-larql vindex3 observe larql/gpt2 --tokens "$SNAKE_RED" --capture-values 5:5:5,5:1:5,6:9:5,7:10:5,7:2:5 --capture-values-out red.json --record /dev/null
-larql vindex3 observe larql/gpt2 --tokens "$SNAKE_STONE" --capture-keys 5:5:5 --capture-keys-out stone.json --record /dev/null
-larql vindex3 observe larql/gpt2 --tokens "$SNAKE_SILVER" --capture-keys 5:5:7 --capture-keys-out silver.json --record /dev/null
-```
-
-Then run the list four ways: unchanged, one head reading red, five heads reading red, and one head's keys swapped:
-
-```bash
-larql vindex3 observe larql/gpt2 --tokens "$SNAKE" --lens-tokens 17522,2266 --lens-layers 11 --heads --heads-top-k 13 --top-k 0 --generate 3 --record base.jsonl
-larql vindex3 observe larql/gpt2 --tokens "$SNAKE" --lens-tokens 17522,2266 --lens-layers 11 --heads --heads-top-k 13 --top-k 0 --generate 3 --intervene value-one.json --record one.jsonl
-larql vindex3 observe larql/gpt2 --tokens "$SNAKE" --lens-tokens 17522,2266 --lens-layers 11 --heads --heads-top-k 13 --top-k 0 --generate 3 --intervene value-five.json --record five.jsonl
-larql vindex3 observe larql/gpt2 --tokens "$SNAKE" --lens-tokens 17522,2266 --lens-layers 11 --heads --heads-top-k 13 --top-k 0 --generate 3 --intervene key-one.json --record keys.jsonl
-python3 look.py base.jsonl one.jsonl five.jsonl keys.jsonl
-```
-
-```text
-base.jsonl  p(snake) 0.967  p(red) 0.000   L5H5 looks at snake 0.688, rice 0.008
-one.jsonl   p(snake) 0.964  p(red) 0.000   L5H5 looks at snake 0.688, rice 0.008
-five.jsonl  p(snake) 0.018  p(red) 0.214   L5H5 looks at snake 0.688, rice 0.008
-keys.jsonl  p(snake) 0.965  p(red) 0.000   L5H5 looks at snake 0.002, rice 0.823
-```
-
-Five heads reading red make GPT-2 say ` red wine white`, though red is nowhere in the prompt, and layer 5 head 5 still looks exactly where it did. Swapping one head's keys moves its attention almost entirely to rice, and GPT-2 still says snake.
-
-`value-one.json`, `value-five.json` and `key-one.json` are the changes, written out in full: open them to see exactly what's swapped.
+`SHOW CAPTURES;` lists what was captured, and `EXPORT CAPTURE red_values TO "red.json";` writes one out, so you can see exactly what's swapped.
 
 ## The experiments behind the charts
 
