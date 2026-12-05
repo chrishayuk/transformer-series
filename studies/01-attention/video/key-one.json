@@ -1,0 +1,4 @@
+{"interventions": [
+  {"layer": 5, "kv_head": 5, "row": "key", "positions": [5], "kind": "replace", "vector": {"file": "stone.json", "layer": 5, "kv_head": 5, "position": 5, "row": "key"}},
+  {"layer": 5, "kv_head": 5, "row": "key", "positions": [7], "kind": "replace", "vector": {"file": "silver.json", "layer": 5, "kv_head": 5, "position": 7, "row": "key"}}
+]}
