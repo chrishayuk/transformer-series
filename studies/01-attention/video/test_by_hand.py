@@ -72,7 +72,8 @@ for _ in range(20):
 print("PASS learning: credit equals minus the loss gradient (20 random points, finite differences)")
 
 out = subprocess.run([sys.executable, str(HERE / "attention_by_hand.py")], capture_output=True, text=True, check=True).stdout
-for line in ["scores  [0 4 0]", "weights [0.018 0.965 0.018]", "  Lily  0.965",
+for line in ["scores  [0 4 0]", "weights [0.018 0.965 0.018]", "  Lily  0.965", "attention reads Lily",
+             "p(park) 0.58", "usefulness [-0.83  0.83  0.42]  credit [-0.32  0.23  0.09]",
              "round 0  weights [0.33 0.33 0.33]  p(park) 0.58", "round 5  weights [0.06 0.71 0.23]  p(park) 0.82"]:
     assert line in out.splitlines(), line
 print("PASS attention_by_hand.py prints what the video shows")

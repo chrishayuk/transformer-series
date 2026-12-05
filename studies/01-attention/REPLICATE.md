@@ -6,7 +6,7 @@ Every result in the video comes from a command you can run. There are three step
 
 You need macOS on Apple Silicon, Linux on x86_64, or Windows, plus Python 3 with numpy (`pip3 install numpy`) and git.
 
-> **Draft.** Steps marked **(not released yet)** depend on qlm v0.2.0 and its two models, which are being prepared. Everything else works today.
+> **Draft.** The video works with Q-LM in Python, through the `qlm` Python package, which is being released. Until then the same numbers come from the `qlm` command below. Everything on this page works today.
 
 ## 1 · Install
 
@@ -28,10 +28,21 @@ On Windows, download `larql-x86_64-pc-windows-msvc.zip` from the [v0.4.0 release
 larql --version        # larql 0.4.0
 ```
 
-**qlm**, the language model built in the video **(not released yet)**:
+**qlm**, the language model in the video (v0.2.0 or later):
 
 ```bash
-# TODO: the one-line install from the qlm v0.2.0 release
+# macOS (Apple Silicon)
+curl -LsSf https://github.com/chrishayuk/qlm/releases/download/v0.2.0/qlm-aarch64-apple-darwin.tar.gz | tar xz
+sudo mv qlm /usr/local/bin/
+
+# Linux (x86_64)
+curl -LsSf https://github.com/chrishayuk/qlm/releases/download/v0.2.0/qlm-x86_64-unknown-linux-gnu.tar.gz | tar xz
+sudo mv qlm /usr/local/bin/
+```
+
+On Windows, download `qlm-x86_64-pc-windows-msvc.zip` from the [v0.2.0 release](https://github.com/chrishayuk/qlm/releases/tag/v0.2.0). With Rust installed you can build it instead: `cargo install --git https://github.com/chrishayuk/qlm --tag v0.2.0 qlm-cli`.
+
+```bash
 qlm --version          # qlm 0.2.0
 ```
 
@@ -42,31 +53,32 @@ git clone https://github.com/chrishayuk/transformer-series
 cd transformer-series/studies/01-attention/video
 ```
 
-Every command below is run in this folder.
+Every command below is run in this folder. The two pulls print `bc: checkpoint 43e608f2… verified at bc` and `fr: checkpoint 5082d7da… verified at fr`, and put the models in `./bc` and `./fr`.
 
 ```bash
 larql pull larql/gpt2                  # GPT-2 small, about 500 MB, once
-qlm pull bc                            # the first version of the model (not released yet)
-qlm pull fr                            # the current version, shown at the start and end (not released yet)
+qlm pull bc                            # the first version of the model
+qlm pull fr                            # the model now, shown at the start and end
 ```
 
 ## 3 · Run it, in the video's order
 
-### Part 1 · The model as it is now (not released yet)
+### Part 1 · Change where it looks
 
 ```bash
-qlm block generate fr --prompt "once upon a time" --seed 1 --samples 3
-qlm block predict fr "the dog wanted to play with the cat , so the dog ran to the" --top 3
 qlm block explain fr "the dog wanted to play with the cat , so the dog ran to the" --top 3
+qlm block explain fr "the dog wanted to play with the cat , so the dog ran to the" --top 3 --attend 12
 ```
 
-You should see `reads    ran (0.413), to (0.383), dog (0.174)` and `11.01%  park`. In the `explain` output, park drops to `0.24%` in the `without read` column: that's the prediction recomputed with what attention read taken away.
+The first predicts `park` at `11.01%`. The second forces all of attention onto word 12, "dog" (words count from 1), and the top word becomes `cat` at `21.59%`. The `without read` column is the prediction recomputed with what attention read taken away: park drops to `0.24%`.
 
 ### Part 2 · Attention by hand
 
 Nothing to install. Open the [study page](https://chrishayuk.com/demos/attention?panel=toy):
 - panel 01, three facts: [`?panel=toy`](https://chrishayuk.com/demos/attention?panel=toy);
 - panel 02, a sentence: [`?panel=lily`](https://chrishayuk.com/demos/attention?panel=lily).
+
+(The video then builds attention in Python, Part 3. The parts below follow the video's order.)
 
 ### Part 3 · Build attention in Python
 
@@ -83,23 +95,27 @@ weights [0.018 0.965 0.018]
   Lily  0.965
   brown 0.018
   Max   0.000
+attention reads Lily
+weights [0.33 0.33 0.33]
+p(park) 0.58
+usefulness [-0.83  0.83  0.42]  credit [-0.32  0.23  0.09]
 round 0  weights [0.33 0.33 0.33]  p(park) 0.58
 ...
 round 5  weights [0.06 0.71 0.23]  p(park) 0.82
 ```
 
-To try the video's changes, edit `values = np.array([dog, lily, brown])` to hold `max_` instead of `lily` (you read Max), or `keys = np.array([animal, name, colour])` to end in `name` (the weight splits in half). `python3 test_by_hand.py` checks the numbers against [experiment E1](experiments/e1/) and the learning rule against a numerical gradient.
+To try the video's changes: change `np.eye(4)[[0, 1, 2]]` to `np.eye(4)[[0, 3, 2]]` (the second fact now holds Max, and you read Max), or the third key `[0, 0, 2]` to `[0, 2, 0]` (two keys match, and the weight splits in half). `python3 test_by_hand.py` checks the numbers against [experiment E1](experiments/e1/) and the learning rule against a numerical gradient.
 
 The learning example is made up, three words and a two-word table, to show the rule. The real model's attention, in [chrishayuk/qlm](https://github.com/chrishayuk/qlm), uses the same rule over thousands of sentences: `crates/qlm-block/src/address.rs` (scores), `attention.rs` (softmax), `read.rs` (read), `readout/mod.rs` (prediction), `fit/attention.rs` (learning).
 
-### Parts 4 and 6 · Where the first version looks, and the name it didn't copy (not released yet)
+### Parts 4 and 5 · The first version, and the name it didn't copy
 
 ```bash
 qlm block explain bc "the dog wanted to play with the cat , so the dog ran to the" --top 3
 qlm block explain bc "the girl named lily had a red ball , and every day the girl named" --top 3
 ```
 
-The first: park `9.88%`, and `0.07%` without the read. The second: lily `24.93%`, with a read of `+2.594`, nearly the same as for tim (`+2.601`).
+The first: attention mostly on ran `33.4%`, to `31.0%` and dog `20.3%`; the read's closest words `ran 0.61, hopped 0.59`; park `9.88%`, and `0.07%` without the read. The second: lily `24.93%`, with a read of `+2.594`, nearly the same as for tim (`+2.601`); lily itself got `5.4%` of the attention.
 
 ### Part 7 · GPT-2
 
