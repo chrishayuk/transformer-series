@@ -2,15 +2,40 @@
 
 *I Rebuilt AI Attention to Understand How It Works*, the first video in *Understanding Transformers by Reinventing Them*.
 
-Every result in the video comes from a command you can run. There are three steps: install two programs, get the files and models, then run the commands in the order the video does. Each command's expected output is shown under it. If yours matches, you've reproduced the video.
+Every result in the video comes from something you can run. Each step's expected output is shown under it. If yours matches, you've reproduced the video.
 
-You need macOS on Apple Silicon, Linux on x86_64, or Windows, plus Python 3 with numpy (`pip3 install numpy`) and git.
+## Quick start
 
-> The video works with Q-LM in Python, through the `qlm` Python package. Install it with `pip3 install qlm-engine` (version 0.2.1 or later). The package is named `qlm-engine` on PyPI and imported as `qlm`; `pip3 install qlm` installs an unrelated program. The same numbers also come from the `qlm` command below.
+The model from the video, in three lines. You need Python 3.11 or later, on macOS (Apple Silicon), Linux (x86_64) or Windows.
+
+```bash
+pip3 install numpy qlm-engine==0.2.1
+python3
+```
+
+```python
+>>> import qlm
+>>> model = qlm.load("fr")
+>>> model.predict("the dog wanted to play with the cat , so the dog ran to the", top=3)
+park 11.01%  store 3.49%  kitchen 2.46%
+```
+
+The package is named `qlm-engine` on PyPI and imported as `qlm`. (`pip3 install qlm` installs an unrelated program.) The first `qlm.load` downloads the model (about 50 MB), checks it against its published hash, prints what it verified, and keeps it in `~/.cache/qlm`.
+
+The rest of this page is everything else in the video, in order.
 
 ## 1 · Install
 
-**LARQL**, for looking inside GPT-2 (v0.5.0 or later):
+**Q-LM**, the language model in the video (the Python package, version 0.2.1):
+
+```bash
+pip3 install numpy qlm-engine==0.2.1
+python3 -c "import qlm; print(qlm.__version__)"        # 0.2.1
+```
+
+If your Python is managed by your system and refuses the install, make an environment first: `python3 -m venv .venv && source .venv/bin/activate`.
+
+**LARQL**, for looking inside GPT-2 (version 0.5.0):
 
 ```bash
 # macOS (Apple Silicon)
@@ -28,24 +53,6 @@ On Windows, download `larql-x86_64-pc-windows-msvc.zip` from the [v0.5.0 release
 larql --version        # larql 0.5.0
 ```
 
-**qlm**, the language model in the video (v0.2.0 or later):
-
-```bash
-# macOS (Apple Silicon)
-curl -LsSf https://github.com/chrishayuk/qlm/releases/download/v0.2.0/qlm-aarch64-apple-darwin.tar.gz | tar xz
-sudo mv qlm /usr/local/bin/
-
-# Linux (x86_64)
-curl -LsSf https://github.com/chrishayuk/qlm/releases/download/v0.2.0/qlm-x86_64-unknown-linux-gnu.tar.gz | tar xz
-sudo mv qlm /usr/local/bin/
-```
-
-On Windows, download `qlm-x86_64-pc-windows-msvc.zip` from the [v0.2.0 release](https://github.com/chrishayuk/qlm/releases/tag/v0.2.0). With Rust installed you can build it instead: `cargo install --git https://github.com/chrishayuk/qlm --tag v0.2.0 qlm-cli`.
-
-```bash
-qlm --version          # qlm 0.2.0
-```
-
 ## 2 · Get the files and the models
 
 ```bash
@@ -53,24 +60,32 @@ git clone https://github.com/chrishayuk/transformer-series
 cd transformer-series/studies/01-attention/video
 ```
 
-Every command below is run in this folder. The two pulls print `bc: checkpoint 43e608f2… verified at bc` and `fr: checkpoint 5082d7da… verified at fr`, and put the models in `./bc` and `./fr`.
+Every command below is run in this folder.
 
 ```bash
-larql pull larql/gpt2                  # GPT-2 small, about 500 MB, once
-qlm pull bc                            # the first version of the model
-qlm pull fr                            # the model now, shown at the start and end
+larql pull larql/gpt2                                        # GPT-2 small, about 500 MB, once
+python3 -c "import qlm; qlm.load('bc'); qlm.load('fr')"      # both versions of the model, once
 ```
+
+The second line prints `qlm: bc: checkpoint 43e608f2… verified` and `qlm: fr: checkpoint 5082d7da… verified`. `bc` is the first version of the model (Parts 4 and 5); `fr` is the model now, shown at the start and end.
 
 ## 3 · Run it, in the video's order
 
 ### Part 1 · Change where it looks
 
-```bash
-qlm block explain fr "the dog wanted to play with the cat , so the dog ran to the" --top 3
-qlm block explain fr "the dog wanted to play with the cat , so the dog ran to the" --top 3 --attend 12
+Start `python3` and type what the video types. Each result is shown under the line that prints it. (`qlm.load` also prints two lines of its own: the checkpoint it verified, and the model's licence.)
+
+```python
+>>> import qlm
+>>> model = qlm.load("fr")
+>>> text = "the dog wanted to play with the cat , so the dog ran to the"
+>>> model.predict(text, top=3)
+park 11.01%  store 3.49%  kitchen 2.46%
+>>> model.predict(text, top=3, attend="dog")
+cat 21.59%  dog 8.68%  little 3.55%
 ```
 
-The first predicts `park` at `11.01%`. The second forces all of attention onto word 12, "dog" (words count from 1), and the top word becomes `cat` at `21.59%`. The `without read` column is the prediction recomputed with what attention read taken away: park drops to `0.24%`.
+The second `predict` forces all of attention onto "dog" (its last occurrence, word 12): weight 1 there and 0 everywhere else. Nothing else changes, and the top word becomes `cat`.
 
 ### Part 2 · Attention by hand
 
@@ -108,18 +123,86 @@ To try the video's changes: change `np.eye(4)[[0, 1, 2]]` to `np.eye(4)[[0, 3, 2
 
 The learning example is made up, three words and a two-word table, to show the rule. The real model's attention, in [chrishayuk/qlm](https://github.com/chrishayuk/qlm), uses the same rule over thousands of sentences: `crates/qlm-block/src/address.rs` (scores), `attention.rs` (softmax), `read.rs` (read), `readout/mod.rs` (prediction), `fit/attention.rs` (learning).
 
-### Parts 4 and 5 · The first version, and the name it didn't copy
+### Part 4 · The same three steps, trained
+
+In `python3` again (a new session is fine). This is the first version of the model, `bc`, and the same three steps as Part 3: score, softmax, read.
+
+```python
+>>> import qlm
+>>> model = qlm.load("bc")
+>>> text = "the dog wanted to play with the cat , so the dog ran to the"
+>>> ctx = model.context(text)
+>>> q = model.query(ctx.current)
+>>> K = model.keys(ctx.words)
+>>> scores = (model.content_scores(q, K)
+...           + model.distance_scores(ctx.distances)
+...           + model.query_distance_scores(q, ctx.distances))
+>>> weights = qlm.softmax(scores)
+>>> read = weights @ model.values(ctx.words)
+>>> model.top(weights, ctx.words, 3)
+ran 33.41%  to 30.98%  dog 20.30%
+```
+
+What it read, and what the prediction is with and without it:
+
+```python
+>>> model.nearest(read, 5)
+ran 0.61  hopped 0.59  to 0.59  could 0.58  walked 0.58
+>>> model.predict(text, top=3)
+park 9.88%  boat 2.57%  store 2.50%
+>>> model.predict(text, top=3, read=False)
+little 8.39%  bird 3.34%  end 3.07%
+```
+
+`read=False` recomputes the prediction with the read set to zero. Park falls from `9.88%` to `0.07%`.
+
+### Part 5 · The name it didn't copy
+
+In the same session as Part 4:
+
+```python
+>>> lily = "the girl named lily had a red ball , and every day the girl named"
+>>> model.predict(lily, top=3)
+lily 24.93%  tim 10.03%  timmy 8.23%
+>>> [round(part["read"], 2) for part in model.logit_parts(lily, ["lily", "tim", "timmy"])]
+[2.59, 2.6, 2.51]
+>>> model.attention(lily).row("lily")
+{'word': 'lily', 'position': 4, 'distance': 11, 'content': -0.171, 'distance_score': -1.162, 'by_query': 0.097, 'score': -1.236, 'weight': 0.054}
+```
+
+The read pushes lily (`2.59`) no more than it pushes tim (`2.6`), a name that isn't in the sentence. Lily itself got `5.4%` of the attention.
+
+### The same numbers from the command line
+
+The package is a thin layer over the engine, and the engine's own account gives the same numbers. This is optional. Install the `qlm` command (v0.2.1):
 
 ```bash
+# macOS (Apple Silicon)
+curl -LsSf https://github.com/chrishayuk/qlm/releases/download/v0.2.1/qlm-aarch64-apple-darwin.tar.gz | tar xz
+sudo mv qlm /usr/local/bin/
+
+# Linux (x86_64)
+curl -LsSf https://github.com/chrishayuk/qlm/releases/download/v0.2.1/qlm-x86_64-unknown-linux-gnu.tar.gz | tar xz
+sudo mv qlm /usr/local/bin/
+```
+
+On Windows, download `qlm-x86_64-pc-windows-msvc.zip` from the [v0.2.1 release](https://github.com/chrishayuk/qlm/releases/tag/v0.2.1). With Rust installed you can build it instead: `cargo install --git https://github.com/chrishayuk/qlm --tag v0.2.1 qlm-cli`.
+
+```bash
+qlm --version          # qlm 0.2.1
+qlm pull bc            # puts the model in ./bc
+qlm pull fr
+qlm block explain fr "the dog wanted to play with the cat , so the dog ran to the" --top 3
+qlm block explain fr "the dog wanted to play with the cat , so the dog ran to the" --top 3 --attend 12
 qlm block explain bc "the dog wanted to play with the cat , so the dog ran to the" --top 3
 qlm block explain bc "the girl named lily had a red ball , and every day the girl named" --top 3
 ```
 
-The first: attention mostly on ran `33.4%`, to `31.0%` and dog `20.3%`; the read's closest words `ran 0.61, hopped 0.59`; park `9.88%`, and `0.07%` without the read. The second: lily `24.93%`, with a read of `+2.594`, nearly the same as for tim (`+2.601`); lily itself got `5.4%` of the attention.
+In order: park `11.01%`; cat `21.59%` with attention forced onto word 12; ran `33.4%` and park `9.88%` (`0.07%` without the read); lily `24.93%` with a read of `+2.594`, against `+2.601` for tim.
 
 ### Part 7 · GPT-2
 
-Part 7 is one LQL session, the statements typed in the video, in [`video/gpt2.lql`](video/gpt2.lql). It needs larql 0.5.0 or later. From `video/`, run it in one go:
+Part 7 is one LQL session, the statements typed in the video, in [`video/gpt2.lql`](video/gpt2.lql). It needs larql 0.5.0. From `video/`, run it in one go:
 
 ```bash
 larql lql "$(cat gpt2.lql)"
