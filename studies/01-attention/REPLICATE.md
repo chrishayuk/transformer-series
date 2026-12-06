@@ -60,6 +60,8 @@ git clone https://github.com/chrishayuk/transformer-series
 cd transformer-series/studies/01-attention/video
 ```
 
+Only want the finished code from the video? The same samples are in a small repository of their own, [chrishayuk/attention-video](https://github.com/chrishayuk/attention-video) (there the teaching file is named `attention.py`, as on camera).
+
 No git? [Download the repository as a zip](https://github.com/chrishayuk/transformer-series/archive/refs/heads/main.zip), unzip it, and `cd` into `studies/01-attention/video` inside it.
 
 Every command below is run in this folder. The samples in it:

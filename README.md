@@ -10,6 +10,8 @@ The research is public. The conclusions are provisional. The claims follow the e
 
 **Following the video *I Rebuilt AI Attention to Understand How It Works*?** Every step, with what you should see, is in [`studies/01-attention/REPLICATE.md`](studies/01-attention/REPLICATE.md), and the samples to run are in [`studies/01-attention/video/`](studies/01-attention/video/). No git needed: [download everything as a zip](https://github.com/chrishayuk/transformer-series/archive/refs/heads/main.zip).
 
+Just want the video's code? It is also on its own, in [chrishayuk/attention-video](https://github.com/chrishayuk/attention-video).
+
 | Study | Mechanism | Status |
 |---|---|---|
 | [01 · attention](studies/01-attention/) | Finding is not reading: queries and keys, values | interactive study, experiments E1–E4 |
