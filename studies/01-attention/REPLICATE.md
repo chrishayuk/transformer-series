@@ -6,7 +6,7 @@ Every result in the video comes from a command you can run. There are three step
 
 You need macOS on Apple Silicon, Linux on x86_64, or Windows, plus Python 3 with numpy (`pip3 install numpy`) and git.
 
-> **Draft.** The video works with Q-LM in Python, through the `qlm` Python package, which is being released. Until then the same numbers come from the `qlm` command below. Everything on this page works today.
+> The video works with Q-LM in Python, through the `qlm` Python package. Install it with `pip3 install qlm-engine` (version 0.2.1 or later). The package is named `qlm-engine` on PyPI and imported as `qlm`; `pip3 install qlm` installs an unrelated program. The same numbers also come from the `qlm` command below.
 
 ## 1 · Install
 
