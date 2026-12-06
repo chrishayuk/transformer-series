@@ -9,7 +9,8 @@
    step, ds = a (u - sum(a u)), in qlm's crates/qlm-block/src/fit/attention.rs. In the file each
    word sits at its own distance, so the credit goes straight into that distance's score; in the
    engine it flows into the content matrix and the distance scores of many sentences.
-3. attention_by_hand.py itself prints what the video shows.
+3. attention_by_hand.py itself prints what the video shows, and change_value_and_key.py prints
+   the two changes the video makes in the browser.
 """
 import json
 import subprocess
@@ -72,8 +73,14 @@ for _ in range(20):
 print("PASS learning: credit equals minus the loss gradient (20 random points, finite differences)")
 
 out = subprocess.run([sys.executable, str(HERE / "attention_by_hand.py")], capture_output=True, text=True, check=True).stdout
-for line in ["scores  [0 4 0]", "weights [0.018 0.965 0.018]", "  Lily  0.965", "attention reads Lily",
+for line in ["scores  [0 4 0]", "weights [0.018 0.965 0.018]", "  Lily  96.5%", "attention reads Lily", "weights [0.33 0.33 0.33]",
              "p(park) 0.58", "usefulness [-0.83  0.83  0.42]  credit [-0.32  0.23  0.09]",
              "round 0  weights [0.33 0.33 0.33]  p(park) 0.58", "round 5  weights [0.06 0.71 0.23]  p(park) 0.82"]:
     assert line in out.splitlines(), line
 print("PASS attention_by_hand.py prints what the video shows")
+
+out = subprocess.run([sys.executable, str(HERE / "change_value_and_key.py")], capture_output=True, text=True, check=True).stdout
+for line in ["  weights [0.018 0.965 0.018]", "  read    dog 1.8%  Lily 96.5%  brown 1.8%", "  read    dog 1.8%  brown 1.8%  Max 96.5%",
+             "  weights [0.009 0.495 0.495]", "  read    dog 0.9%  Lily 49.5%  brown 49.5%"]:
+    assert line in out.splitlines(), line
+print("PASS change_value_and_key.py prints the browser's two changes")
