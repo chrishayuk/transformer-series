@@ -10,22 +10,22 @@ You need macOS on Apple Silicon, Linux on x86_64, or Windows, plus Python 3 with
 
 ## 1 · Install
 
-**LARQL**, for looking inside GPT-2 (v0.4.0 or later):
+**LARQL**, for looking inside GPT-2 (v0.5.0 or later):
 
 ```bash
 # macOS (Apple Silicon)
-curl -L https://github.com/chrishayuk/larql/releases/download/v0.4.0/larql-aarch64-apple-darwin.tar.gz | tar xz
+curl -L https://github.com/chrishayuk/larql/releases/download/v0.5.0/larql-aarch64-apple-darwin.tar.gz | tar xz
 sudo mv larql-aarch64-apple-darwin/larql* /usr/local/bin/
 
 # Linux (x86_64). Needs OpenBLAS first: sudo apt-get install -y libopenblas0
-curl -L https://github.com/chrishayuk/larql/releases/download/v0.4.0/larql-x86_64-unknown-linux-gnu.tar.gz | tar xz
+curl -L https://github.com/chrishayuk/larql/releases/download/v0.5.0/larql-x86_64-unknown-linux-gnu.tar.gz | tar xz
 sudo mv larql-x86_64-unknown-linux-gnu/larql* /usr/local/bin/
 ```
 
-On Windows, download `larql-x86_64-pc-windows-msvc.zip` from the [v0.4.0 release](https://github.com/chrishayuk/larql/releases/tag/v0.4.0).
+On Windows, download `larql-x86_64-pc-windows-msvc.zip` from the [v0.5.0 release](https://github.com/chrishayuk/larql/releases/tag/v0.5.0).
 
 ```bash
-larql --version        # larql 0.4.0
+larql --version        # larql 0.5.0
 ```
 
 **qlm**, the language model in the video (v0.2.0 or later):
