@@ -1,0 +1,32 @@
+USE "larql/gpt2";
+LET words = "<|endoftext|> honey tiger milk silver snake glass rice mango honey tiger milk silver";
+INFER words TOP 3;
+LET repeat = TOKENS FROM "repeat.tokens";
+INDUCTION repeat TOP 5;
+ATTENTION words HEAD L5H5;
+LET red = "<|endoftext|> honey tiger milk silver red glass rice mango honey tiger milk silver";
+CAPTURE VALUES FROM red
+  AT POSITION 5
+  HEADS (L5H5, L5H1, L6H9, L7H10, L7H2)
+  AS red_values;
+INFER words
+  PROBE (" snake", " red")
+  WATCH L5H5
+  GENERATE 3
+  WITH VALUES red_values HEAD L5H5;
+INFER words
+  PROBE (" snake", " red")
+  WATCH L5H5
+  GENERATE 3
+  WITH VALUES red_values;
+LET stone = "<|endoftext|> honey tiger milk stone snake glass rice mango honey tiger milk silver";
+LET decoy = "<|endoftext|> honey tiger milk silver snake silver rice mango honey tiger milk silver";
+CAPTURE KEYS FROM stone AT POSITION 5 HEAD L5H5
+  AS plain_key;
+CAPTURE KEYS FROM decoy AT POSITION 7 HEAD L5H5
+  AS decoy_key;
+INFER words
+  PROBE (" snake", " red")
+  WATCH L5H5
+  GENERATE 3
+  WITH KEYS plain_key, KEYS decoy_key;

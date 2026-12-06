@@ -1,0 +1,4 @@
+{"interventions": [
+  {"layer": 5, "kv_head": 5, "positions": [5], "kind": "replace",
+   "vector": {"file": "red.json", "layer": 5, "kv_head": 5, "position": 5}}
+]}

@@ -2,6 +2,8 @@
 
 Attention does two separate jobs. Queries scored against keys decide **where** to look; values decide **what is read** from there. This study builds that from first principles, runs Q-LM, whose explicit, separately learned operations needed the same split, and tests it inside GPT-2.
 
+**Run everything from the video yourself:** [`REPLICATE.md`](REPLICATE.md), with the files in [`video/`](video/).
+
 ## The interactive study (`web/`)
 
 Open `web/index.html` through any static server (`python3 -m http.server -d web`), or see it on chrishayuk.com at `/demos/attention`. Five panels:
