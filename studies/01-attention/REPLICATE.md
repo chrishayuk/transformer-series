@@ -60,7 +60,18 @@ git clone https://github.com/chrishayuk/transformer-series
 cd transformer-series/studies/01-attention/video
 ```
 
-Every command below is run in this folder.
+No git? [Download the repository as a zip](https://github.com/chrishayuk/transformer-series/archive/refs/heads/main.zip), unzip it, and `cd` into `studies/01-attention/video` inside it.
+
+Every command below is run in this folder. The samples in it:
+
+| File | Part of the video | Run it |
+| --- | --- | --- |
+| `qlm_now.py` | 1, the model now: park, then cat | `python3 qlm_now.py` |
+| `attention_by_hand.py` | 3, attention built in Python, and made to learn | `python3 attention_by_hand.py` |
+| `change_value_and_key.py` | 2, the browser's two changes, in code | `python3 change_value_and_key.py` |
+| `qlm_first_version.py` | 4 and 5, the first version taken apart | `python3 qlm_first_version.py` |
+| `gpt2.lql` | 7, GPT-2 | `larql lql "$(cat gpt2.lql)"` |
+| `test_by_hand.py` | checks the Python samples' numbers | `python3 test_by_hand.py` |
 
 ```bash
 larql pull larql/gpt2                                        # GPT-2 small, about 500 MB, once
@@ -87,13 +98,35 @@ cat 21.59%  dog 8.68%  little 3.55%
 
 The second `predict` forces all of attention onto "dog" (its last occurrence, word 12): weight 1 there and 0 everywhere else. Nothing else changes, and the top word becomes `cat`.
 
-### Part 2 · Attention by hand
+### Part 2 · Play with attention
 
 Nothing to install. Open the [study page](https://chrishayuk.com/demos/attention?panel=toy):
-- panel 01, three facts: [`?panel=toy`](https://chrishayuk.com/demos/attention?panel=toy);
+- panel 01, three pieces of information: [`?panel=toy`](https://chrishayuk.com/demos/attention?panel=toy);
 - panel 02, a sentence: [`?panel=lily`](https://chrishayuk.com/demos/attention?panel=lily).
 
-(The video then builds attention in Python, Part 3. The parts below follow the video's order.)
+In panel 01, the buttons set the query: what you are looking for. `name` reads back Lily, with `96.5%` of the weight; `animal` reads dog; `colour` reads brown. Then the two changes:
+- click the value `Lily` on the second card. It becomes `Max`. The three weights don't move, and you read Max. Click it again to put Lily back;
+- click the key `colour` on the third card. It becomes `name`. Two keys match, the weights become `0.9%`, `49.5%`, `49.5%`, and you read a blend of Lily and brown.
+
+`Reset` puts everything back. "View implementation" shows the sums and the Rust that runs them.
+
+The same two changes in code:
+
+```bash
+python3 change_value_and_key.py
+```
+
+```text
+As it starts
+  weights [0.018 0.965 0.018]
+  read    dog 1.8%  Lily 96.5%  brown 1.8%
+Change a value: Lily becomes Max
+  weights [0.018 0.965 0.018]
+  read    dog 1.8%  brown 1.8%  Max 96.5%
+Change a key: the third key becomes name
+  weights [0.009 0.495 0.495]
+  read    dog 0.9%  Lily 49.5%  brown 49.5%
+```
 
 ### Part 3 · Build attention in Python
 
@@ -106,10 +139,9 @@ python3 attention_by_hand.py
 ```text
 scores  [0 4 0]
 weights [0.018 0.965 0.018]
-  dog   0.018
-  Lily  0.965
-  brown 0.018
-  Max   0.000
+  dog   1.8%
+  Lily  96.5%
+  brown 1.8%
 attention reads Lily
 weights [0.33 0.33 0.33]
 p(park) 0.58
@@ -119,29 +151,32 @@ round 0  weights [0.33 0.33 0.33]  p(park) 0.58
 round 5  weights [0.06 0.71 0.23]  p(park) 0.82
 ```
 
-To try the video's changes: change `np.eye(4)[[0, 1, 2]]` to `np.eye(4)[[0, 3, 2]]` (the second fact now holds Max, and you read Max), or the third key `[0, 0, 2]` to `[0, 2, 0]` (two keys match, and the weight splits in half). `python3 test_by_hand.py` checks the numbers against [experiment E1](experiments/e1/) and the learning rule against a numerical gradient.
+The first six lines are find, weigh and read on the three facts, then the same thing as one function. The rest is learning: three earlier words, "dog ran to", with one score each that starts at zero, and a small table I wrote that turns what was read into a chance of "park". Each round asks which word would have helped, and moves the scores that way. `python3 test_by_hand.py` checks the numbers against [experiment E1](experiments/e1/) and the learning rule against a numerical gradient.
 
 The learning example is made up, three words and a two-word table, to show the rule. The real model's attention, in [chrishayuk/qlm](https://github.com/chrishayuk/qlm), uses the same rule over thousands of sentences: `crates/qlm-block/src/address.rs` (scores), `attention.rs` (softmax), `read.rs` (read), `readout/mod.rs` (prediction), `fit/attention.rs` (learning).
 
-### Part 4 · The same three steps, trained
+### Part 4 · The same thing, at scale
 
-In `python3` again (a new session is fine). This is the first version of the model, `bc`, and the same three steps as Part 3: score, softmax, read.
+In `python3` again (a new session is fine), or all at once with `python3 qlm_first_version.py`. This is the first version of the model, `bc`, with the names Part 3 used: a query, keys and values, then find, weigh, read.
 
 ```python
 >>> import qlm
 >>> model = qlm.load("bc")
 >>> text = "the dog wanted to play with the cat , so the dog ran to the"
 >>> ctx = model.context(text)
->>> q = model.query(ctx.current)
->>> K = model.keys(ctx.words)
->>> scores = (model.content_scores(q, K)
-...           + model.distance_scores(ctx.distances)
-...           + model.query_distance_scores(q, ctx.distances))
+>>> query = model.query(ctx.current)
+>>> keys = model.keys(ctx.words)
+>>> values = model.values(ctx.words)
+>>> scores = model.content_scores(query, keys)
+>>> scores += model.distance_scores(ctx.distances)
+>>> scores += model.query_distance_scores(query, ctx.distances)
 >>> weights = qlm.softmax(scores)
->>> read = weights @ model.values(ctx.words)
+>>> read = weights @ values
 >>> model.top(weights, ctx.words, 3)
 ran 33.41%  to 30.98%  dog 20.30%
 ```
+
+The score has three parts: how well each word matches what the current word is looking for, how far back it is, and how far back this current word prefers to look. The last two lines before `top` are Part 3's weigh and read.
 
 What it read, and what the prediction is with and without it:
 
@@ -156,21 +191,22 @@ little 8.39%  bird 3.34%  end 3.07%
 
 `read=False` recomputes the prediction with the read set to zero. Park falls from `9.88%` to `0.07%`.
 
-### Part 5 · The name it didn't copy
+### Part 5 · Why can't it remember a name?
 
 In the same session as Part 4:
 
 ```python
->>> lily = "the girl named lily had a red ball , and every day the girl named"
->>> model.predict(lily, top=3)
+>>> text = "the girl named lily had a red ball , and every day the girl named"
+>>> model.predict(text, top=3)
 lily 24.93%  tim 10.03%  timmy 8.23%
->>> [round(part["read"], 2) for part in model.logit_parts(lily, ["lily", "tim", "timmy"])]
-[2.59, 2.6, 2.51]
->>> model.attention(lily).row("lily")
+>>> model.attention(text).row("lily")
 {'word': 'lily', 'position': 4, 'distance': 11, 'content': -0.171, 'distance_score': -1.162, 'by_query': 0.097, 'score': -1.236, 'weight': 0.054}
+>>> names = ["lily", "tim", "timmy"]
+>>> [round(part["read"], 2) for part in model.logit_parts(text, names)]
+[2.59, 2.6, 2.51]
 ```
 
-The read pushes lily (`2.59`) no more than it pushes tim (`2.6`), a name that isn't in the sentence. Lily itself got `5.4%` of the attention.
+Lily has the best content score of the earlier words (`-0.171`), but she is 11 words back, and gets `5.4%` of the attention. And the read pushes lily (`2.59`) no more than it pushes tim (`2.6`), a name that isn't in the sentence.
 
 ### The same numbers from the command line
 
@@ -215,9 +251,9 @@ or start `larql repl` and type the statements one at a time, as in the video. Na
 **Find the heads that copy.** `INDUCTION repeat TOP 5;` reads 50 random tokens, then the same 50 again, from [`video/repeat.tokens`](video/repeat.tokens). It prints `second time through   0.86` and the five heads: `L6H9   0.941`, `L5H5   0.936`, `L7H10  0.920`, `L5H1   0.911`, `L7H2   0.852`.
 
 **Change what they read, and where one looks.**
-- `ATTENTION words HEAD L5H5;` shows the head looking from the last silver to snake, at position 5 (`0.688`).
+- `ATTENTION words HEAD L5H5;` shows the head looking from the last silver to snake, at position 5 (`0.688`), before anything is changed.
 - `CAPTURE VALUES` takes what the five heads would read at position 5 if the word were red.
-- The two `INFER ... WITH VALUES` lines swap that into one head (`p(" snake") 0.964`), then into all five (`p(" snake") 0.018   p(" red") 0.214`, `generated: " red wine white"`). Layer 5 head 5 still looks exactly where it did.
+- The two `INFER ... WITH VALUES` lines swap that into one head (`p(" snake") 0.964`; the video shows this one as a small on-screen control and doesn't type it), then into all five (`p(" snake") 0.018   p(" red") 0.214`, `generated: " red wine white"`). Layer 5 head 5 still looks exactly where it did.
 - `CAPTURE KEYS` takes two keys for one head: snake's from a list where stone came before it, and rice's from a list where silver came before rice. With both swapped in, the head looks at rice (`7 " rice" 0.823`, `5 " snake" 0.002`), and GPT-2 still says ` snake glass rice`.
 
 `SHOW CAPTURES;` lists what was captured, and `EXPORT CAPTURE red_values TO "red.json";` writes one out, so you can see exactly what's swapped.
@@ -225,7 +261,7 @@ or start `larql repl` and type the statements one at a time, as in the video. Na
 ## The experiments behind the charts
 
 The charts come from experiments with protocols frozen before they ran, including the ones that didn't go the way I expected:
-- **Parts 4, 5, 6 and 8 (Q-LM):** [github.com/chrishayuk/q-lm](https://github.com/chrishayuk/q-lm): protocols in `docs/`, results in `docs/results/`, tables in `docs/tables/`. For example ATTENTION-SCALE-001 (Part 4), GENERATION-001 (Part 5), NAME-RECALL-001 and 002 (Part 6), COOP-ATTN-001 and `docs/results/day-2026-12-03.md` (Part 8).
+- **Parts 4, 5, 6 and 8 (Q-LM):** [github.com/chrishayuk/q-lm](https://github.com/chrishayuk/q-lm): protocols in `docs/`, results in `docs/results/`, tables in `docs/tables/`. For example ATTENTION-SCALE-001 (Part 4), NAME-RECALL-001 and 002 (Part 5), GENERATION-001 (Part 6), COOP-ATTN-001 and `docs/results/day-2026-12-03.md` (Part 8).
 - **Part 7 (GPT-2):** [`experiments/`](experiments/) here, E2 to E4. [`README.md`](README.md) lists them with their verdicts.
 
 ## Licences
