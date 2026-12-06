@@ -3,15 +3,18 @@
 .fr {
   --fr-paper: #f4f1ea; --fr-ink: #1c1a17; --fr-mute: #7d7465; --fr-rule: #d9d2c3; --fr-card: #fbf9f4;
   --fr-find: #2f6fb0; --fr-read: #2f7a3d; --fr-red: #b0402f; --fr-accent: #a8822e;
+  --fr-c1: #7a4fa3; --fr-c2: #2f7a3d; --fr-c3: #b06a1f;
   --fr-mono: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
   color: var(--fr-ink);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .fr:not(.fr-light) { --fr-paper: #14120f; --fr-ink: #eee6d6; --fr-mute: #9c917e; --fr-rule: #3a352c; --fr-card: #1d1a16;
-    --fr-find: #7fb4ea; --fr-read: #79c48a; --fr-red: #e0877b; --fr-accent: #d1a64a; }
+    --fr-find: #7fb4ea; --fr-read: #79c48a; --fr-red: #e0877b; --fr-accent: #d1a64a;
+    --fr-c1: #b99ae0; --fr-c2: #79c48a; --fr-c3: #e0a860; }
 }
 :root[data-theme="dark"] .fr:not(.fr-light) { --fr-paper: #14120f; --fr-ink: #eee6d6; --fr-mute: #9c917e; --fr-rule: #3a352c; --fr-card: #1d1a16;
-  --fr-find: #7fb4ea; --fr-read: #79c48a; --fr-red: #e0877b; --fr-accent: #d1a64a; }
+  --fr-find: #7fb4ea; --fr-read: #79c48a; --fr-red: #e0877b; --fr-accent: #d1a64a;
+  --fr-c1: #b99ae0; --fr-c2: #79c48a; --fr-c3: #e0a860; }
 .fr, .fr * { box-sizing: border-box; }
 .fr .fr-panel { background: var(--fr-paper); border: 1px solid var(--fr-rule); border-radius: 10px; padding: 18px 20px 20px; margin: 0 0 22px; }
 .fr .fr-label { font: 11px var(--fr-mono); letter-spacing: .08em; color: var(--fr-mute); margin: 0 0 6px; }
@@ -30,18 +33,32 @@
 
 /* 01 cards */
 .fr .fr-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 14px 0; }
-.fr .fr-card { background: var(--fr-card); border: 2px solid color-mix(in srgb, var(--fr-find) calc(var(--w) * 100%), var(--fr-rule));
+.fr .fr-card { background: var(--fr-card); border: 2px solid color-mix(in srgb, var(--c, var(--fr-find)) calc(var(--w) * 100%), var(--fr-rule));
   border-radius: 10px; padding: 12px; transition: border-color .6s, transform .6s; transform: translateY(calc(var(--w) * -6px)); }
 .fr .fr-key, .fr .fr-value { font-size: 20px; font-weight: 600; margin-bottom: 6px; }
-.fr .fr-key { color: var(--fr-find); } .fr .fr-value { color: var(--fr-read); }
+.fr .fr-key { color: var(--fr-find); } .fr .fr-value { color: var(--c, var(--fr-read)); }
 .fr small { display: block; font: 10px var(--fr-mono); letter-spacing: .08em; color: var(--fr-mute); font-weight: 400; }
 .fr .fr-bar { display: block; height: 8px; background: var(--fr-rule); border-radius: 4px; overflow: hidden; margin: 6px 0 4px; }
-.fr .fr-bar > span { display: block; height: 100%; background: var(--fr-find); transition: width .6s; }
+.fr .fr-bar > span { display: block; height: 100%; background: var(--c, var(--fr-find)); transition: width .6s; }
 .fr .fr-num { font: 11.5px var(--fr-mono); color: var(--fr-mute); }
 .fr .fr-read { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; font-size: 24px; margin: 6px 0; }
 .fr .fr-read strong { color: var(--fr-read); }
 .fr .fr-mix { display: flex; width: 100%; height: 22px; border-radius: 5px; overflow: hidden; font: 11px/22px var(--fr-mono); color: #fff; }
-.fr .fr-mix > span { background: var(--fr-read); text-align: center; transition: flex .6s; border-right: 1px solid var(--fr-paper); white-space: nowrap; overflow: hidden; }
+.fr .fr-mix > span { background: var(--c, var(--fr-read)); text-align: center; transition: flex .6s; border-right: 1px solid var(--fr-paper); white-space: nowrap; overflow: hidden; }
+/* 01: what can be clicked looks like it (a dashed box and a swap mark), and says when it has been changed */
+.fr .fr-edit { display: inline-flex; align-items: center; gap: 8px; font: inherit; color: inherit; background: none; border: 1.5px dashed currentColor; border-radius: 7px; padding: 1px 9px 2px; margin: 1px 0 0 -10px; cursor: pointer; transition: background .2s, box-shadow .2s; }
+.fr .fr-edit .fr-swap { font: 13px var(--fr-mono); opacity: .6; }
+.fr .fr-edit:hover, .fr .fr-edit:focus-visible { background: color-mix(in srgb, currentColor 14%, var(--fr-card)); box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 22%, transparent); outline: none; }
+.fr .fr-edit:hover .fr-swap, .fr .fr-edit:focus-visible .fr-swap { opacity: 1; }
+.fr .fr-edit.changed { border-style: solid; background: color-mix(in srgb, currentColor 14%, var(--fr-card)); }
+.fr .fr-pct { font: 600 16px var(--fr-mono); color: var(--c, var(--fr-find)); }
+.fr .fr-was { font: 11px var(--fr-mono); color: var(--fr-mute); min-height: 1.4em; }
+.fr .fr-reset { margin-left: auto; }
+.fr .fr-reset:disabled { opacity: .45; cursor: default; }
+.fr .fr-try { font-size: 14px; color: var(--fr-mute); margin: 10px 0 0; }
+.fr .fr-impl { margin-top: 12px; }
+.fr .fr-impl > summary { font: 12px var(--fr-mono); color: var(--fr-mute); cursor: pointer; width: fit-content; padding: 4px 0; }
+.fr .fr-impl > summary:hover { color: var(--fr-ink); }
 .fr .fr-sums-pre { color: var(--fr-mute); white-space: pre-wrap; margin: 8px 0 0; }
 .fr .fr-code pre { background: var(--fr-card); border: 1px solid var(--fr-rule); border-radius: 8px; padding: 10px 12px; }
 
