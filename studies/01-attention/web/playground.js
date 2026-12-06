@@ -88,12 +88,40 @@ const FACTS = [["animal", "dog"], ["name", "Lily"], ["colour", "brown"]];
 const WORDS = ["dog", "Lily", "brown", "Max"];
 const onehot = (i, n, s = 1) => Array.from({ length: n }, (_, j) => (j === i ? s : 0));
 
+// One colour per fact, on its card and on its share of what is read.
+const FACT_COLOURS = ["var(--fr-c1)", "var(--fr-c2)", "var(--fr-c3)"];
+const pct1 = (x) => `${(100 * x).toFixed(1)}%`;
+
 function toyPanel() {
-  const state = { query: "name", key3name: false, max: false };
-  const cards = el("div", { class: "fr-cards" });
-  const read = el("div", { class: "fr-read", role: "status", "aria-live": "polite" });
-  const sums = el("div", { class: "fr-sums" });
+  const START = { query: "name", key3name: false, max: false };
+  const state = { ...START };
   const ask = latest(call);
+  const sums = el("div", { class: "fr-sums" });
+  const headline = el("strong", {});
+  const reset = el("button", { type: "button", class: "fr-reset", onclick: () => { Object.assign(state, START); drawQuery(); update(); } }, "Reset");
+  // The value of the second fact and the key of the third are buttons: click one to change it.
+  const swap = (kind, flip) => el("button", { type: "button", class: `fr-edit fr-edit-${kind}`, onclick: () => { flip(); update(); } },
+    el("span", { class: "fr-edit-text" }), el("span", { class: "fr-swap", "aria-hidden": "true" }, "⇄"));
+  const plain = () => el("span", { class: "fr-fixed" }, el("span", { class: "fr-edit-text" }));
+  const cards = FACTS.map((_, i) => {
+    const key = i === 2 ? swap("key", () => { state.key3name = !state.key3name; }) : plain();
+    const value = i === 1 ? swap("value", () => { state.max = !state.max; }) : plain();
+    const bar = el("span");
+    const num = el("div", { class: "fr-pct" });
+    const was = el("div", { class: "fr-was" });
+    const card = el("div", { class: "fr-card", style: `--c:${FACT_COLOURS[i]};--w:0` },
+      el("div", { class: "fr-key" }, el("small", {}, "KEY"), key),
+      el("div", { class: "fr-value" }, el("small", {}, "VALUE"), value),
+      el("div", { class: "fr-bar" }, bar), num, was);
+    return { card, key, value, bar, num, was };
+  });
+  const segments = FACTS.map((_, i) => el("span", { style: `--c:${FACT_COLOURS[i]};flex:0` }));
+  let queryBar = el("div");
+  function drawQuery() {
+    const next = choice([["animal", "animal"], ["name", "name"], ["colour", "colour"]], state.query, (v) => { state.query = v; update(); });
+    queryBar.replaceWith(next);
+    queryBar = next;
+  }
   async function update() {
     const labels = FACTS.map(([k]) => k);
     if (state.key3name) labels[2] = "name";
@@ -102,30 +130,47 @@ function toyPanel() {
     const keyVec = (label) => onehot(["animal", "name", "colour"].indexOf(label), 3, 2);
     let a;
     try { a = await ask({ cmd: "toy", q: keyVec(state.query), keys: labels.map(keyVec), values: contents.map((w) => onehot(WORDS.indexOf(w), 4)) }); } catch { return; }
-    cards.replaceChildren(...labels.map((label, i) => el("div", { class: "fr-card", style: `--w:${a.weights[i]}` },
-      el("div", { class: "fr-key" }, el("small", {}, "KEY"), label),
-      el("div", { class: "fr-value" }, el("small", {}, "VALUE"), contents[i]),
-      el("div", { class: "fr-bar" }, el("span", { style: `width:${100 * a.weights[i]}%` })),
-      el("div", { class: "fr-num" }, `score ${a.scores[i].toFixed(1)} · weight ${a.weights[i].toFixed(3)}`))));
-    const mix = WORDS.map((w, i) => [w, a.read[i]]).filter(([, x]) => x > 0.001);
+    cards.forEach((c, i) => {
+      c.card.style.setProperty("--w", a.weights[i]);
+      c.key.querySelector(".fr-edit-text").textContent = labels[i];
+      c.value.querySelector(".fr-edit-text").textContent = contents[i];
+      c.bar.style.width = `${100 * a.weights[i]}%`;
+      c.num.textContent = pct1(a.weights[i]);
+    });
+    const [third, second] = [cards[2], cards[1]];
+    third.key.classList.toggle("changed", state.key3name);
+    third.key.setAttribute("aria-pressed", String(state.key3name));
+    third.key.setAttribute("aria-label", `Key: ${labels[2]}. Click to change it to ${state.key3name ? "colour" : "name"}.`);
+    second.value.classList.toggle("changed", state.max);
+    second.value.setAttribute("aria-pressed", String(state.max));
+    second.value.setAttribute("aria-label", `Value: ${contents[1]}. Click to change it to ${state.max ? "Lily" : "Max"}.`);
+    third.was.textContent = state.key3name ? "key changed (was colour)" : "";
+    second.was.textContent = state.max ? "value changed (was Lily)" : "";
+    // What is read, from the engine's blend: each fact's share is the share of the word it holds.
+    const share = contents.map((w) => a.read[WORDS.indexOf(w)]);
+    segments.forEach((s, i) => {
+      s.style.flex = String(share[i]);
+      s.title = `${contents[i]} ${pct1(share[i])}`;
+      s.textContent = share[i] > 0.12 ? `${contents[i]} ${pct1(share[i])}` : "";
+    });
     // The headline names the blend when no single value dominates it.
-    const big = mix.filter(([, x]) => x > 0.25).sort((p, q) => q[1] - p[1]).map(([w]) => w);
-    read.replaceChildren(el("small", {}, "READ"), el("strong", {}, big.length > 1 ? `a blend of ${big.join(" and ")}` : WORDS[a.read_index]),
-      el("div", { class: "fr-mix" }, mix.map(([w, x]) => el("span", { style: `flex:${x}`, title: `${w} ${x.toFixed(3)}` }, x > 0.12 ? `${w} ${pct(x)}` : ""))));
+    const big = contents.map((w, i) => [w, share[i]]).filter(([, x]) => x > 0.25).sort((p, q) => q[1] - p[1]).map(([w]) => w);
+    headline.textContent = big.length > 1 ? `a blend of ${big.join(" and ")}` : WORDS[a.read_index];
     sums.textContent = `scores = keys · query = [${a.scores.map((x) => x.toFixed(1)).join(", ")}]   weights = softmax(scores) = [${a.weights.map((x) => x.toFixed(3)).join(", ")}]`;
+    reset.disabled = state.query === START.query && !state.key3name && !state.max;
   }
   const panel = el("section", { class: "fr-panel", "data-panel": "toy" },
     el("p", { class: "fr-label" }, "01 / FIND, THEN READ"),
-    el("p", { class: "fr-lede" }, "Three facts. Each has a key, what it is about, and a value, what it holds. Ask a question, the query. Every key is scored against it, the scores become weights, and you read a blend of the values."),
-    el("div", { class: "fr-row" },
-      el("span", { class: "fr-hint" }, "Query"),
-      choice([["animal", "animal"], ["name", "name"], ["colour", "colour"]], state.query, (v) => { state.query = v; update(); })),
-    el("div", { class: "fr-row" },
-      el("label", {}, el("input", { type: "checkbox", onchange: (e) => { state.key3name = e.target.checked; update(); } }), " change a key: the third fact's key also says ", el("code", {}, "name")),
-      el("label", {}, el("input", { type: "checkbox", onchange: (e) => { state.max = e.target.checked; update(); } }), " change a value: the second fact holds ", el("code", {}, "Max"))),
-    cards, read, el("pre", { class: "fr-sums-pre" }, sums),
-    el("p", { class: "fr-label" }, "THE CODE RUNNING THIS PANEL: RUST, COMPILED TO WEBASSEMBLY"),
-    code("attention", "softmax"));
+    el("p", { class: "fr-lede" }, "Three pieces of information. Each has a key, how it is found, and a value, what you get back. The query is what you are looking for."),
+    el("div", { class: "fr-row" }, el("span", { class: "fr-hint" }, "What are you looking for?"), queryBar, reset),
+    el("div", { class: "fr-cards" }, cards.map((c) => c.card)),
+    el("div", { class: "fr-read", role: "status", "aria-live": "polite" }, el("small", {}, "WHAT YOU READ BACK"), headline, el("div", { class: "fr-mix" }, segments)),
+    el("p", { class: "fr-try" }, "Click ", el("b", {}, "Lily"), " or the third card's key to change them. Notice which change moves the weights."),
+    el("details", { class: "fr-impl" }, el("summary", {}, "View implementation"),
+      el("pre", { class: "fr-sums-pre" }, sums),
+      el("p", { class: "fr-label" }, "THE CODE RUNNING THIS PANEL: RUST, COMPILED TO WEBASSEMBLY"),
+      code("attention", "softmax")));
+  drawQuery();
   update();
   return panel;
 }
