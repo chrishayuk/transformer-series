@@ -2,9 +2,9 @@
 
 Executable studies for a video series that asks one question:
 
-**Can we reproduce the computational capabilities of modern language models without neural networks or backpropagation?**
+**Can we reproduce the computational capabilities of modern language models without conventional neural-network architectures or end-to-end backpropagation?**
 
-Each study takes one mechanism inside a transformer, builds it from first principles, runs it, and investigates how a real trained model does it. Where an alternative exists, it is built too, in [Q-LM](https://github.com/chrishayuk/qlm), a graph-based language model that learns by counting and estimation rather than gradient descent. Trained models are investigated with [LARQL](https://github.com/chrishayuk/larql).
+Each study takes one mechanism inside a transformer, builds it from first principles, runs it, and investigates how a real trained model does it. Where an alternative exists, it is built too, in [Q-LM](https://github.com/chrishayuk/qlm), a language model that learns with statistical estimation and local optimisation, one operation at a time, rather than as one network trained end to end. It is not gradient-free: its attention is fitted with a local gradient, as the first video shows. Trained models are investigated with [LARQL](https://github.com/chrishayuk/larql).
 
 The research is public. The conclusions are provisional. The claims follow the evidence.
 
