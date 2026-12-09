@@ -1,0 +1,13 @@
+{
+  "protocol": "EXPLAINER-REPRESENTATION-002 E2",
+  "note": "A and B: the same word doing different jobs. A and C: the same word doing the same job, after a different left context. Each sentence ends on the word, so the role read is the word's own occurrence role.",
+  "pairs": [
+    {"word": "play",  "A": "she wanted to play",      "B": "after the play",       "C": "every day they play",     "jobs": ["verb", "noun", "verb"]},
+    {"word": "watch", "A": "they sat down to watch",  "B": "he looked at his watch", "C": "every day they watch",   "jobs": ["verb", "noun", "verb"]},
+    {"word": "fly",   "A": "the bird began to fly",   "B": "there was a fly",      "C": "the birds can fly",       "jobs": ["verb", "noun", "verb"]},
+    {"word": "light", "A": "she turned on the light", "B": "the box was light",    "C": "he saw a bright light",   "jobs": ["noun", "adjective", "noun"]},
+    {"word": "smile", "A": "she gave a big smile",    "B": "she began to smile",   "C": "he had a happy smile",    "jobs": ["noun", "verb", "noun"]},
+    {"word": "park",  "A": "they went to the park",   "B": "dad stopped to park",  "C": "they played in the park", "jobs": ["noun", "verb", "noun"]}
+  ],
+  "e1_scale_words": ["cat", "ball", "ran", "happy", "lily", "play"]
+}
