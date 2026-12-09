@@ -1,0 +1,113 @@
+{
+ "engine_revision": "28bb9ed55851aa0e33a6201ec2c2b04232a5a2fd",
+ "pairs_sha256": "a027f3924c69ada6d04debdc60de6007349da99caa5be15c50fd099082b1668f",
+ "rows": [
+  {
+   "word": "play",
+   "jobs": [
+    "verb",
+    "noun",
+    "verb"
+   ],
+   "word_vector_cos_AB": 1.0,
+   "role_cos_AB": -0.033322,
+   "role_cos_AC": 0.996203,
+   "next": {
+    "A": "with 55.55%  in 7.02%  outside 4.95%",
+    "B": ", 31.22%  . 13.66%  was 8.23%",
+    "C": "with 29.97%  in 13.62%  together 9.03%"
+   },
+   "different_job_lower": true
+  },
+  {
+   "word": "watch",
+   "jobs": [
+    "verb",
+    "noun",
+    "verb"
+   ],
+   "word_vector_cos_AB": 1.0,
+   "role_cos_AB": -0.135771,
+   "role_cos_AC": 0.875808,
+   "next": {
+    "A": "the 27.45%  . 9.72%  them 8.41%",
+    "B": "and 36.29%  . 28.80%  , 4.04%",
+    "C": "the 42.72%  them 16.47%  their 5.55%"
+   },
+   "different_job_lower": true
+  },
+  {
+   "word": "fly",
+   "jobs": [
+    "verb",
+    "noun",
+    "verb"
+   ],
+   "word_vector_cos_AB": 1.0,
+   "role_cos_AB": 0.098586,
+   "role_cos_AC": 0.998902,
+   "next": {
+    "A": "away 17.56%  around 9.95%  down 7.62%",
+    "B": ". 28.19%  in 21.62%  and 7.41%",
+    "C": "around 24.55%  and 13.72%  in 8.23%"
+   },
+   "different_job_lower": true
+  },
+  {
+   "word": "light",
+   "jobs": [
+    "noun",
+    "adjective",
+    "noun"
+   ],
+   "word_vector_cos_AB": 1.0,
+   "role_cos_AB": -0.1559,
+   "role_cos_AC": 0.763412,
+   "next": {
+    "A": "and 40.24%  . 9.05%  on 4.34%",
+    "B": "and 45.96%  . 23.09%  ! 7.37%",
+    "C": "on 28.11%  and 16.97%  . 15.42%"
+   },
+   "different_job_lower": true
+  },
+  {
+   "word": "smile",
+   "jobs": [
+    "noun",
+    "verb",
+    "noun"
+   ],
+   "word_vector_cos_AB": 1.0,
+   "role_cos_AB": 0.337353,
+   "role_cos_AC": 0.999949,
+   "next": {
+    "A": "on 29.60%  . 25.42%  and 21.99%",
+    "B": "and 28.09%  on 25.36%  . 15.17%",
+    "C": "on 43.12%  . 27.15%  and 12.29%"
+   },
+   "different_job_lower": true
+  },
+  {
+   "word": "park",
+   "jobs": [
+    "noun",
+    "verb",
+    "noun"
+   ],
+   "word_vector_cos_AB": 1.0,
+   "role_cos_AB": -0.16386,
+   "role_cos_AC": 1.0,
+   "next": {
+    "A": ". 27.04%  and 23.03%  with 16.59%",
+    "B": "where 31.06%  . 20.01%  with 8.84%",
+    "C": ". 25.40%  and 22.47%  with 16.74%"
+   },
+   "different_job_lower": true
+  }
+ ],
+ "gate": {
+  "different_job_lower": 6,
+  "of": 6,
+  "pass": true
+ }
+}
