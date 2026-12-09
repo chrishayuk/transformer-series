@@ -1,0 +1,58 @@
+// Checks the study page's arithmetic (web/compute.js) against the Python references in web/data.json.
+import { readFileSync } from "node:fs";
+import { wordVectors, nearest, embedRows, cosine, symmetricEigen } from "../web/compute.js";
+
+const web = new URL("../web/", import.meta.url);
+const data = JSON.parse(readFileSync(new URL("data.json", web), "utf8"));
+let failures = 0;
+const check = (ok, msg) => { console.log(`${ok ? "ok  " : "FAIL"} ${msg}`); if (!ok) failures++; };
+const close = (a, b, tol) => Math.abs(a - b) <= tol;
+
+// Jacobi against a known decomposition
+{
+  const { values } = symmetricEigen([[2, 1], [1, 2]]);
+  check(values.map((x) => +x.toFixed(9)).sort().join() === "1,3", "eigenvalues of [[2,1],[1,2]] are 1 and 3");
+}
+
+// Panel 01: the toy recipe gives Python's similarities for every word (names may differ only within ties)
+{
+  const t = wordVectors(data.toy.corpus, { window: data.toy.window, dims: data.toy.dims });
+  let worst = 0, mismatched = [];
+  for (const [w, ref] of Object.entries(data.toy.reference)) {
+    const got = nearest(t.vectors, t.words, t.words.indexOf(w), ref.length);
+    ref.forEach(([name, s], i) => {
+      worst = Math.max(worst, Math.abs(got[i][1] - s));
+      const tied = ref.filter(([, s2]) => Math.abs(s2 - s) < 1e-3).map(([n]) => n);
+      if (got[i][0] !== name && !tied.includes(got[i][0])) mismatched.push(`${w}: ${got[i][0]} vs ${name}`);
+    });
+  }
+  check(worst < 1e-3 && !mismatched.length, `toy nearest words match Python (max |diff| ${worst.toExponential(1)}) ${mismatched.join("; ")}`);
+}
+
+// Panel 02: FR's word vectors from the binary file give Python's neighbours
+{
+  const buf = readFileSync(new URL(data.embed.file, web));
+  const rows = embedRows(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength), data.embed.rows, data.embed.dims);
+  for (const [w, ref] of Object.entries(data.embed.reference)) {
+    const got = nearest(rows, data.vocab, data.vocab.indexOf(w), 5);
+    const ok = ref.every(([n, s], i) => got[i][0] === n && close(got[i][1], s, 1e-4));
+    check(ok, `FR neighbours of ${w}: ${got.map(([n, s]) => `${n} ${s.toFixed(3)}`).join(", ")}`);
+  }
+}
+
+// Panel 03: role similarities recomputed from the exported role vectors
+for (const j of data.jobs) {
+  const r = (k) => j.sentences[k].role;
+  const ab = cosine(r("A"), r("B")), ac = cosine(r("A"), r("C"));
+  check(close(ab, j.role_cos.AB, 1e-5) && close(ac, j.role_cos.AC, 1e-5), `${j.word}: role A·B ${ab.toFixed(3)}, A·C ${ac.toFixed(3)}`);
+}
+
+// Panel 04: the summary agrees with the per-name rows
+{
+  const n = data.identity.names;
+  const s = data.identity.summary;
+  check(n.filter((x) => x.own_rank === 1).length === s.own_top && n.filter((x) => x.whole_rank === 1).length === s.whole_top,
+    `identity: own part top for ${s.own_top}/54, whole vector top for ${s.whole_top}/54`);
+}
+
+if (failures) { console.error(`${failures} check(s) failed`); process.exit(1); }
