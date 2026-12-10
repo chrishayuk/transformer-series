@@ -21,18 +21,20 @@ What attention reads of an earlier word is its word vector (checked: `values == 
 |---|---|
 | I1 · rank of the 54 name vectors / of their deviations from the average name | 54 / **53** (the maximum) |
 | I1 · cosine of each name vector to the mean name (min / median) | 0.44 / 0.91 |
-| I1 · the deviation's share of each vector's length (min / median) | **0.29 / 0.41** |
+| I1 · the deviation's share of each vector's length (min / median / max¹) | **0.29 / 0.41** / 1.00 (teddy) |
 | I2 · whole vector through the readout: name is top / S | 0 / 54; +0.49 [+0.19, +0.81] |
 | I3 · the deviation alone: name is top / S | 3 / 54; **+0.49 [+0.33, +0.67]** |
 | I4 · shared "a name" push: spread over names (SD) / largest | **0.94** logits / max +2.75, jill +2.43, sue +2.31, sammy +2.25, timmy +1.95 |
 
+¹ The maximum is not in the frozen script's output. It was computed afterwards with the same definition (‖E − mean‖ / ‖E‖, engine e955b97); lily's is 0.39. It is a ratio of vector norms, not a share of information.
+
 **Registered readings:** identity present: **yes**. Identity used (name top for ≥ 50% and the CI excludes 0): **no**.
 
 What it shows:
-1. **High similarity is not missing identity.** Names sit close together (median cosine to the mean name 0.91), but removing the average name leaves a sizeable deviation in every vector (at least 29% of its length), and those deviations are linearly independent. A readout *could* tell all 54 apart. The deviation is name-specific information, not necessarily a pure identity code.
+1. **High similarity is not missing identity.** Names sit close together (median cosine to the mean name 0.91), but removing the average name leaves a sizeable deviation in every vector: its length is at least 0.29 of the vector's (median 0.41, maximum 1.00 for teddy; a ratio of norms, not a share of information). The 54 centred vectors span 53 independent directions, the maximum possible after centring (they sum to zero). A readout *could* tell all 54 apart. The deviation is name-specific information, not necessarily a pure identity code.
 2. **The readout hears it, faintly.** The deviation pushes its own name up by +0.49 logits on average, an interval clear of 0. So it isn't ignored.
 3. **The shared part shouts over it.** The "a name comes next" push varies by 0.94 logits from name to name (common names like max are favoured by up to +2.75). That's about twice the identity push, so the right name comes out top for 3 of 54 even when only the deviation is read.
-4. **Represented is not used.** This is a contributing mechanism, not a full account of name recall. The Lily failure has two layers: attention seldom lands on her (E3, 0.027), and when it does, the readout's per-name preferences drown the half-logit that says "Lily".
+4. **Represented is not used well.** The name-specific information is used, in that it contributes a real push (point 2), but that contribution is overwhelmed. The ranks here are the read's push ranked among the 54 names, not the model's full next-word prediction. This is a contributing mechanism, not a full account of name recall. The Lily failure has two layers: attention seldom lands on her (E3, 0.027), and when it does, the readout's per-name preferences drown the half-logit that says "Lily".
 
 Not claimed: what a differently trained readout would do (no readout refit was run here); anything about GPT-2.
 

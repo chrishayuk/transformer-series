@@ -207,18 +207,18 @@ function identityPanel() {
     const maxPush = Math.max(...n.top_whole.map(([, x]) => x), ...n.top_own.map(([, x]) => x), 0.01);
     body.replaceChildren(
       el("p", { class: "fr-big" }, said === n.name
-        ? el("span", {}, "Read ", el("em", {}, n.name), "'s vector back, and the model says ", el("em", {}, said), ".")
-        : el("span", {}, "Read ", el("em", {}, n.name), "'s vector back, and the model says ", el("strong", {}, said), ".")),
+        ? el("span", {}, "Read ", el("em", {}, n.name), "'s vector back, and among the 54 names the read favours ", el("em", {}, said), ".")
+        : el("span", {}, "Read ", el("em", {}, n.name), "'s vector back, and among the 54 names the read favours ", el("strong", {}, said), ".")),
       el("div", { class: "fr-two" },
         el("div", {},
           el("p", { class: "fr-label" }, "SIMILAR: THE NAMES NEAREST TO IT"), bars(n.nearest),
           el("p", { class: "fr-label" }, "BUT NOT THE SAME: ITS DEVIATION FROM THE AVERAGE NAME"),
           el("div", { class: "fr-bar" }, el("span", { style: `width:${100 * n.own_share}%;background:var(--fr-accent)` })),
-          el("p", { class: "fr-num" }, `Removing the average name leaves ${pct(n.own_share)} of the vector's length: information specific to ${n.name} (not necessarily a pure identity code). Cosine to the average name ${f3(n.cos_to_mean)}.`)),
+          el("p", { class: "fr-num" }, `Removing the average name leaves a deviation ${pct(n.own_share)} as long as the vector (a ratio of lengths): information specific to ${n.name}, not necessarily a pure identity code. Cosine to the average name ${f3(n.cos_to_mean)}.`)),
         el("div", {},
           el("p", { class: "fr-label" }, `READ THE WHOLE VECTOR · ${n.name} RANKS ${n.whole_rank} OF 54`), bars(n.top_whole, { max: maxPush, fmt: (x) => signed(x), colour: "var(--fr-red)" }),
           el("p", { class: "fr-label" }, `READ ONLY THE DEVIATION · ${n.name} RANKS ${n.own_rank} OF 54`), bars(n.top_own, { max: maxPush, fmt: (x) => signed(x), colour: "var(--fr-accent)" }))),
-      el("p", { class: "fr-note" }, `Across all 54 names: the deviation alone pushes the right name up by ${signed(s.own_push_mean)} logits on average and puts it on top for ${s.own_top} of 54. But the part every name shares pushes some names more than others (spread ${s.shared_push_sd.toFixed(2)} logits; max is favoured most), so the whole vector puts the right name on top for ${s.whole_top} of 54. Name-specific information is represented, but not used: the model hears it faintly, and the shared part drowns it. A contributing mechanism, not the whole story of name recall.`));
+      el("p", { class: "fr-note" }, `Across all 54 names: the deviation alone pushes the right name up by ${signed(s.own_push_mean)} logits on average and puts it on top for ${s.own_top} of 54. But the part every name shares pushes some names more than others (spread ${s.shared_push_sd.toFixed(2)} logits; max is favoured most), so the whole vector puts the right name on top for ${s.whole_top} of 54. Name-specific information is represented and contributes, but its push is overwhelmed by the shared part. These are the read's pushes ranked among the 54 names, not the model's full next-word prediction. A contributing mechanism, not the whole story of name recall.`));
   }
   data().then((d) => {
     const sel = el("select", { "aria-label": "a name", onchange: (e) => { state.name = e.target.value; update(); } },
