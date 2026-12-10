@@ -73,15 +73,16 @@ def attention(query, keys, values):
     weights = softmax(scores)
     return weights @ values
 
-# Add what attention reads from the rest of the sentence to the word itself.
+# Add what attention reads from the words before it to the word itself. (Like GPT-2, it can't see ahead.)
 def in_context(sentence, word):
-    others = np.array([vectors[index[w]] for w in sentence.split() if w != word])
+    s = sentence.split()
+    before = np.array([vectors[index[w]] for w in s[:s.index(word)]])
     v = vectors[index[word]]
-    return v + attention(v, others, others)
+    return v + attention(v, before, before)
 
 def bird_or_stick(v):
     sims = {w: float(v @ vectors[index[w]] / (np.linalg.norm(v) * np.linalg.norm(vectors[index[w]]))) for w in ("bird", "stick")}
     return max(sims, key=sims.get), {w: round(x, 2) for w, x in sims.items()}
 
-for sentence in ["the bat flew to the tree", "lily hit the ball with the bat"]:
+for sentence in ["into the cave flew the bat", "lily hit the ball with the bat"]:
     print(f"{sentence:32}", bird_or_stick(in_context(sentence, "bat")))
