@@ -233,3 +233,14 @@
 .fr .fr-cinema .fr-answer { padding: 1.4em 1.6em; }
 .fr .fr-match { color: var(--fr-find); }
 .fr .fr-cinema .fr-uses .fr-ai-word { font-size: 4em; }
+
+/* panel 00 and 06 */
+.fr .fr-short { width: 8em; margin-right: .5em; }
+.fr .fr-wide { width: 100%; max-width: 32em; }
+.fr .fr-ids { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1em; margin: .8em 0; }
+.fr .fr-grid { border-collapse: collapse; margin: .4em 0 .6em; font: 13px var(--fr-mono); }
+.fr .fr-grid th, .fr .fr-grid td { padding: .45em .8em; text-align: center; border: 1px solid var(--fr-rule); }
+.fr .fr-grid td.same { color: var(--fr-mute); }
+.fr .fr-mute { color: var(--fr-mute); }
+@media (max-width: 720px) { .fr .fr-ids { grid-template-columns: 1fr; } }
+.fr [data-panel="bat"] .fr-three { margin-top: 1.2em; }

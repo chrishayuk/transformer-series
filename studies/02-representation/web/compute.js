@@ -136,3 +136,17 @@ export function predictWith(v, uses, W, k = 3) {
   for (const x of logits) z += Math.exp(x - mx);
   return [...logits.keys()].sort((a, b) => logits[b] - logits[a]).slice(0, k).map((i) => [uses.words[i], (100 * Math.exp(logits[i] - mx)) / z]);
 }
+
+// video/embeddings_by_hand.py's in_context, for the bat panel: the word's own numbers are the query; the words before
+// it are the keys and the values (it can't see ahead); add what attention reads to the word.
+export function inContext(words, i, vectors, index) {
+  const v = vectors[index.get(words[i])];
+  const before = words.slice(0, i).filter((w) => index.has(w));
+  const keys = before.map((w) => vectors[index.get(w)]);
+  const scores = keys.map((k) => k.reduce((a, x, d) => a + x * v[d], 0));
+  const mx = Math.max(...scores), e = scores.map((s) => Math.exp(s - mx)), z = e.reduce((a, b) => a + b, 0);
+  const weights = e.map((x) => x / z);
+  const read = v.map((_, d) => keys.reduce((a, k, j) => a + weights[j] * k[d], 0));
+  return { before, weights, read, rep: v.map((x, d) => x + read[d]) };
+}
+export const cos = (a, b) => a.reduce((s, x, d) => s + x * b[d], 0) / (Math.hypot(...a) * Math.hypot(...b));

@@ -7,7 +7,7 @@
 // from FR (data.json, written by web/export.py). tests/verify.mjs checks the browser's arithmetic
 // against Python's.
 
-import { wordVectors, nearest, embedRows, cosine, foldIn, guesses, predictWith } from "./compute.js";
+import { wordVectors, nearest, embedRows, cosine, foldIn, guesses, predictWith, inContext, cos } from "./compute.js";
 
 const here = (f) => new URL(f, import.meta.url);
 let dataP = null;
@@ -251,6 +251,8 @@ function identityPanel() {
 const tidy = (t) => t.replace(/ ' (s|t|ll|re|ve|d|m)\b/g, "'$1").replace(/ ([.,!?;:])/g, "$1").replace(/" (.*?) "/g, "“$1”");
 const CHALLENGES = [["running", "Challenge 1"], ["important", "Challenge 2"], ["puppy", "Bonus: a slow one"]];
 let readoutP = null;
+let batP = null;
+const batData = () => (batP ??= fetch(here("bat.json")).then((r) => r.json()));
 function gamePanel(opts = {}) {
   const cinema = !!opts.cinema;
   const state = { word: "running", k: 1, revealed: false, guess: "", guessAt: 0, uses: "never", usesShown: false };
@@ -327,7 +329,96 @@ function gamePanel(opts = {}) {
     stage);
 }
 
-const PANELS = { company: companyPanel, learned: learnedPanel, play: playPanel, identity: identityPanel, game: gamePanel };
+// ---------- 00 / words as numbers ----------
+function numbersPanel() {
+  const state = { view: "ids", words: ["cat", "dog", "car"] };
+  const out = el("div");
+  const inputs = state.words.map((w, j) => el("input", { class: "fr-text fr-short", value: w, "aria-label": `word ${j + 1}`,
+    onchange: (e) => { state.words[j] = e.target.value.trim().toLowerCase(); update(); } }));
+  const grid = (words, f, fmt) => el("table", { class: "fr-grid" },
+    el("tr", {}, el("th", {}), words.map((w) => el("th", {}, w))),
+    words.map((a, i) => el("tr", {}, el("th", {}, a), words.map((b, j) => {
+      const x = f(i, j);
+      return el("td", { class: i === j ? "same" : "", style: i === j ? "" : `background:color-mix(in srgb, var(--fr-find) ${Math.round(Math.max(0, Math.min(1, x)) * 45)}%, var(--fr-card))` }, fmt(x));
+    }))));
+  async function update() {
+    const [d, rows] = await Promise.all([data(), embeds()]);
+    const ids = state.words.map((w) => d.vocab.indexOf(w));
+    const missing = state.words.filter((w, j) => ids[j] < 0);
+    if (missing.length) { out.replaceChildren(el("p", { class: "fr-problem" }, `Not in the model's ${d.vocab.length.toLocaleString()}-word vocabulary: ${missing.join(", ")}.`)); return; }
+    const W = state.words;
+    if (state.view === "ids") {
+      const far = (i, j) => Math.abs(ids[i] - ids[j]);
+      const m = Math.max(...W.flatMap((_, i) => W.map((_, j) => far(i, j)))) || 1;
+      const closest = W.map((_, j) => j).filter((j) => j !== 0).sort((a, b) => far(0, a) - far(0, b))[0];
+      out.replaceChildren(
+        el("div", { class: "fr-ids" }, W.map((w, j) => el("div", {}, el("p", { class: "fr-label" }, w), el("p", { class: "fr-ai-word" }, String(ids[j]))))),
+        el("p", { class: "fr-label" }, "HOW FAR APART ARE THE NUMBERS?"), grid(W, (i, j) => 1 - far(i, j) / m, (x) => ""),
+        el("p", { class: "fr-hint" }, W.map((a, i) => W.slice(i + 1).map((b, k) => `${a}–${b}: ${far(i, i + 1 + k)}`)).flat().join(" · ")),
+        el("p", { class: "fr-lede" }, `Each word's number in my model's vocabulary, which is in alphabetical order. By these numbers, ${W[closest]} is the closest word to ${W[0]}. The numbers say which word it is, and nothing about it.`));
+    } else if (state.view === "onehot") {
+      out.replaceChildren(
+        el("div", { class: "fr-ids" }, W.map((w, j) => el("div", {}, el("p", { class: "fr-label" }, w),
+          el("p", { class: "fr-hint" }, `${d.vocab.length.toLocaleString()} slots: a 1 in slot ${ids[j]}, 0 everywhere else`)))),
+        el("p", { class: "fr-label" }, "SIMILARITY"), grid(W, (i, j) => (i === j ? 1 : 0), (x) => x.toFixed(3)),
+        el("p", { class: "fr-lede" }, "One slot per word. Now every word is a list of numbers, but no two different words share a slot, so every pair has a similarity of zero. Cat is as different from dog as it is from car."));
+    } else {
+      out.replaceChildren(
+        el("div", { class: "fr-ids" }, W.map((w, j) => el("div", {}, el("p", { class: "fr-label" }, w), strip(rows[ids[j]])))),
+        el("p", { class: "fr-label" }, "SIMILARITY"), grid(W, (i, j) => cosine(rows[ids[i]], rows[ids[j]]), f3),
+        el("p", { class: "fr-lede" }, "64 numbers per word, learned from the company each word keeps. Words used in similar places point in similar directions, so now the numbers say something about the word."));
+    }
+  }
+  data().then(update);
+  return el("section", { class: "fr-panel", "data-panel": "numbers" },
+    el("p", { class: "fr-label" }, "00 / WORDS AS NUMBERS"), badge(LIVE),
+    el("p", { class: "fr-lede" }, "A model doesn't see words; it sees numbers. Three ways to choose them, for the same three words. Change the words if you like."),
+    el("div", { class: "fr-row" }, inputs),
+    choice([["ids", "1 / A number each"], ["onehot", "2 / A slot each"], ["embed", "3 / An embedding"]], state.view, (v) => { state.view = v; update(); }),
+    out,
+    el("p", { class: "fr-note" }, "Measured: the numbers are Q-LM FR's vocabulary positions and its word vectors (fr-embed.f32); similarity is cosine (1: pointing the same way; 0: not lined up at all), computed in your browser."));
+}
+
+// ---------- 06 / the same word, in context ----------
+const BAT_SENTENCES = ["into the cave flew the bat", "lily hit the ball with the bat"];
+function batPanel() {
+  const state = { text: BAT_SENTENCES[0] };
+  const out = el("div");
+  const input = el("input", { class: "fr-text fr-wide", value: state.text, "aria-label": "a sentence ending in bat",
+    onkeydown: (e) => { if (e.key === "Enter") { state.text = e.target.value.trim().toLowerCase(); update(); } } });
+  async function update() {
+    const B = await batData();
+    const index = new Map(B.words.map((w, i) => [w, i]));
+    const words = state.text.split(/\s+/).filter(Boolean);
+    const i = words.lastIndexOf("bat");
+    const unknown = [...new Set(words.slice(0, Math.max(i, 0)).filter((w) => !index.has(w)))];
+    if (i < 0) { out.replaceChildren(el("p", { class: "fr-problem" }, "Put “bat” in the sentence: it reads the words before the last bat.")); return; }
+    const r = inContext(words, i, B.vectors, index);
+    if (!r.before.length) { out.replaceChildren(el("p", { class: "fr-problem" }, "No words before bat that the twelve sentences know, so there's nothing to read.")); return; }
+    const v = B.vectors[index.get("bat")], bird = B.vectors[index.get("bird")], stick = B.vectors[index.get("stick")];
+    const now = { bird: cos(r.rep, bird), stick: cos(r.rep, stick) }, alone = { bird: cos(v, bird), stick: cos(v, stick) };
+    const win = now.bird >= now.stick ? "bird" : "stick";
+    out.replaceChildren(
+      el("p", { class: "fr-clue-text" }, words.map((w, j) => [j ? " " : "", j === i ? el("strong", { class: "fr-wug" }, w) : j < i ? w : el("span", { class: "fr-mute" }, w)]).flat()),
+      el("p", { class: "fr-label" }, "WHAT ATTENTION READS: THE WORDS BEFORE BAT"),
+      bars(r.before.map((w, j) => [w, r.weights[j]]), { fmt: pct }),
+      el("div", { class: "fr-three" },
+        el("div", {}, el("p", { class: "fr-label" }, "BAT ALONE (ITS EMBEDDING)"), bars([["bird", alone.bird], ["stick", alone.stick]])),
+        el("div", {}, el("p", { class: "fr-label" }, "BAT + WHAT IT READ"), bars([["bird", now.bird], ["stick", now.stick]])),
+        el("div", { class: "fr-ai right" }, el("p", { class: "fr-label" }, "THIS BAT IS MORE LIKE"), el("p", { class: "fr-ai-word" }, win))),
+      ...(unknown.length ? [el("p", { class: "fr-hint" }, `Skipped (not in the twelve sentences): ${unknown.join(", ")}.`)] : []));
+  }
+  const section = el("section", { class: "fr-panel", "data-panel": "bat" },
+    el("p", { class: "fr-label" }, "06 / THE SAME WORD, IN CONTEXT"), badge(LIVE),
+    el("p", { class: "fr-lede" }, "Bat has one embedding, built from twelve short sentences, and alone it sits with the flying bat. Add what attention reads from the words before it, and the sentence decides. Pick a sentence, or write one ending in bat."),
+    choice(BAT_SENTENCES.map((t) => [t, t]), state.text, (t) => { state.text = t; input.value = t; update(); }),
+    el("div", { class: "fr-row" }, input), out,
+    el("p", { class: "fr-note" }, "Computed in your browser, from video/embeddings_by_hand.py's embeddings (3 numbers per word, bat.json) and episode one's attention: the word's own numbers are the query, and the words before it are the keys and the values. Like a language model reading left to right, it can't see ahead. Simplified: a transformer learns separate queries, keys and values, and its attention also looks at the word itself."));
+  batData().then(update);
+  return section;
+}
+
+const PANELS = { numbers: numbersPanel, company: companyPanel, learned: learnedPanel, play: playPanel, identity: identityPanel, bat: batPanel, game: gamePanel };
 
 export function mountStudy(host, { panels, theme = "auto", cinema = false } = {}) {
   const chosen = (panels ?? Object.keys(PANELS)).filter((p) => PANELS[p]);
