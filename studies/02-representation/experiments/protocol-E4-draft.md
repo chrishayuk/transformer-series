@@ -48,10 +48,10 @@ Positions: a = A's, b = B's; a − 1 holds A's predecessor, b − 1 B's.
 
 Discovery runs on the 50 discovery pairs only. The **rules** below are frozen now, before discovery. The heads and layer they pick are then written into the frozen plan, before the held-out set is opened. Ties are broken by (layer, head), ascending. Every score is computed from `--json` records, never from printed tables.
 
-- **Induction heads.** `INFER` base `WATCH` all 144 heads, at the final position. A head's score is the median over pairs of its weight on position a (the token after the earlier `named`). Heads in layer 0 are excluded. Choose every head with score ≥ 0.30, keeping at most 5, the highest first. If none reaches 0.30, take the top 3 and say so. Expected: L5H5, L5H1, L6H9, L7H10, L7H2. (`INDUCTION` has no JSON form, so it's used only as a printed cross-check.)
-- **Previous-token heads.** `PREVIOUS TOKEN` on 50 random-token sequences (seed 3000) and on the base sentences. A head's score is its mean weight on the previous position, over both. Only layers below the first chosen induction head count. Choose every head with score ≥ 0.50, at most 3, the highest first. Expected: L4H11, L2H2 (Wang et al. 2022: 4.11, 2.2).
+- **Target-attending heads** (the protocol's induction-head candidates; the rule selects by attention, not by function). `INFER` base `WATCH` all 144 heads, at the final position. A head's score is the median over pairs of its weight on position a (the token after the earlier `named`). Heads in layer 0 are excluded. Choose every head with score ≥ 0.30, keeping at most 5, the highest first. If none reaches 0.30, take the top 3 and say so. Expected: L5H5, L5H1, L6H9, L7H10, L7H2. (`INDUCTION` has no JSON form, so it's used only as a printed cross-check.) A selected head is called *target-attending* in every result. It is called an induction head only where its functional role is shown separately: by the `INDUCTION` cross-check on repeated random tokens, or by its place in the arms (it reads what the previous-token heads write). Late selected heads may instead be name movers (Wang et al. 2022).
+- **Previous-token heads.** `PREVIOUS TOKEN` on 50 random-token sequences (seed 3000) and on the base sentences. A head's score is its mean weight on the previous position, over both. Only layers below the lowest chosen target-attending head count. Choose every head with score ≥ 0.50, at most 3, the highest first. Expected: L4H11, L2H2 (Wang et al. 2022: 4.11, 2.2).
 - **Duplicate-token head.** In layer 0 only, a head's score is the median over pairs of the final `named`'s weight on position a − 1 (the earlier `named`). Choose the highest head if its score is ≥ 0.30; otherwise there is none, and arm 3's single-head part is reported as "none found" (pilot: L0H1).
-- **Lq**, the Q4 layer: the layer before the lowest chosen induction head. Patches "after Lq" feed that head (expected Lq = 4).
+- **Lq**, the Q4 layer: the layer before the lowest chosen target-attending head. Patches "after Lq" feed that head (expected Lq = 4).
 - **Random heads** (arm 5's control): the same number as the chosen previous-token heads, drawn with seed 4000 from the heads not chosen above, in the same layers.
 - **Random positions:** one per pair, drawn by `pairs.py` with the set's own seed (1000 or 2000), from positions 1 to the last but one, never 0, a − 1, a, b − 1 or b, and recorded in the pairs file.
 
@@ -120,3 +120,13 @@ There are about 40 arm × layer cells. These four are primary, with a Holm corre
 6. Release binaries (macOS arm64, Linux, Windows); `larql/gpt2` unchanged. Cut when the owner says, after the held-out run is pinned on the release build.
 
 Credit on screen: Elhage et al. 2021 (the circuits framework), Olsson et al. 2022 (induction heads), Wang et al. 2022 (previous-token and duplicate-token heads in GPT-2 small).
+
+## Discovery, run 2026-12-10 (selections to be written into the frozen plan)
+
+On the 50 discovery pairs, LARQL built from f04bba3eb (`larql 0.5.0 (commit f04bba3eba30966939c223151c28428fc103aca4, aarch64-apple-darwin)`, sha256 304efd3f…bde), by the rules above:
+- target-attending heads: L5H5 (0.549), L5H1 (0.418), L10H6 (0.377), L9H9 (0.366), L9H6 (0.357); so **Lq = 4**;
+- previous-token heads: L4H11 (0.992), L2H2 (0.530);
+- duplicate-token head: L0H5 (0.597; L0H1, the pilot's, 0.448);
+- random heads: L4H10, L4H2.
+
+L5H5 and L5H1 match the induction heads expected; L10H6, L9H9 and L9H6 are reported as target-attending, function not established. The held-out run uses the CI-built pre-release binary (owner, as relayed by the LARQL session, 2026-12-10), once LARQL #918 and #919 are merged.
