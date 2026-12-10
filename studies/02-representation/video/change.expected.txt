@@ -1,0 +1,2 @@
+[('crying', 0.54), ('smiling', 0.46), ('angry', 0.41)]
+[('eating', 0.63), ('watching', 0.59), ('smiling', 0.59)]
