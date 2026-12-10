@@ -68,3 +68,11 @@ nothing is read.
 - That the folded vector is what FR would have learned had the word been in its training text, beyond the re-fold check.
 - Anything about learning a word's address or role: those stay the unknown word's. Only its word vector is learned.
 - Generalisation beyond TinyStories, or to words whose company is unlike any common word's.
+
+## Amendment 1 (2026-12-10, before any result was produced)
+
+The first confirmation run stopped with an error in the first target's control C1, before printing or writing anything:
+when the hidden word appears within two words of itself, one occurrence is the other's context, and `foldin.py` passed
+that context's id (−1) to a count. The new word has no column in the training basis, so that context is now dropped,
+as contexts unseen in training already were. Nothing else changes. `FROZEN-E7.sha256` is recomputed for `e7/foldin.py`
+and this file; the first freeze is commit 525a003.

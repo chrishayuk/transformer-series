@@ -33,7 +33,7 @@ def ppmi_row(sentences, word):
     """The new word's PPMI row from its company in `sentences` (word order kept, START/END as in training)."""
     NEW = -1
     r, c = _counts(sentences, lambda w: NEW if w == word else wid.get(w, wid["<unk>"]))
-    c = c[r == NEW]
+    c = c[(r == NEW) & (c >= 0)]  # the new word as its own context has no column in the training basis (amendment 1)
     cnt = np.bincount(c, minlength=4 * V2).astype(float)
     pw = cnt.sum() / tot
     with np.errstate(divide="ignore", invalid="ignore"):
