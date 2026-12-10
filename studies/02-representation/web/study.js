@@ -35,6 +35,10 @@ const svg = (tag, attrs = {}, ...kids) => {
 };
 const f3 = (x) => (x < 0 ? "−" : "") + Math.abs(x).toFixed(3);
 const signed = (x, d = 2) => (x < 0 ? "−" : "+") + Math.abs(x).toFixed(d);
+// What a panel shows: computed here, now, or values recorded from the model.
+const LIVE = "LIVE · computed in your browser";
+const RECORDED = "RECORDED · measured from Q-LM FR, replayed";
+const badge = (kind) => el("p", { class: "fr-badge" + (kind === RECORDED ? " fr-badge-recorded" : "") }, kind);
 const pct = (x) => `${(100 * x).toFixed(x < 0.1 ? 1 : 0)}%`;
 
 function choice(options, value, onpick) {
@@ -106,7 +110,7 @@ function companyPanel() {
   }
   data().then((d) => { corpus.value = d.toy.corpus.join("\n"); update(); });
   return el("section", { class: "fr-panel", "data-panel": "company" },
-    el("p", { class: "fr-label" }, "01 / WHO AM I? THE COMPANY A WORD KEEPS"),
+    el("p", { class: "fr-label" }, "01 / WHO AM I? THE COMPANY A WORD KEEPS"), badge(LIVE),
     el("p", { class: "fr-lede" }, "Count the words around each word, keep the company that's more common than chance (PPMI), and squeeze what's left into a few numbers (SVD). Words that keep the same company end up close together. Edit the sentences and watch."),
     corpus,
     el("div", { class: "fr-row" }, el("span", { class: "fr-hint" }, "window"), choice([[1, "±1"], [2, "±2"], [3, "±3"]], 2, (v) => { state.window = v; update(); }),
@@ -143,7 +147,7 @@ function learnedPanel() {
   });
   input.addEventListener("keydown", (e) => { if (e.key === "Enter" && input.value.trim()) { state.word = input.value.trim().toLowerCase(); update(); } });
   return el("section", { class: "fr-panel", "data-panel": "learned" },
-    el("p", { class: "fr-label" }, "02 / WHAT HAS MY MODEL LEARNED?"),
+    el("p", { class: "fr-label" }, "02 / WHAT HAS MY MODEL LEARNED?"), badge(LIVE),
     el("p", { class: "fr-lede" }, "The same recipe at scale: Q-LM's FR model, word vectors built from 100,000 TinyStories sentences. Pick a word, or type one."),
     picker, el("div", { class: "fr-row" }, input), problem, out,
     el("p", { class: "fr-note" }, "Measured: FR's word vectors (64 numbers each, fr-embed.f32), cosine similarity over its whole vocabulary, computed in your browser. Note lily: its neighbours are other names. Its vector says “a name”. Panel 04 asks whether it also says which one."));
@@ -184,7 +188,7 @@ function playPanel() {
     update();
   });
   return el("section", { class: "fr-panel", "data-panel": "play" },
-    el("p", { class: "fr-label" }, "03 / SAME WORD, DIFFERENT JOB"),
+    el("p", { class: "fr-label" }, "03 / SAME WORD, DIFFERENT JOB"), badge(RECORDED),
     el("p", { class: "fr-lede" }, "Each word in three sentences: A, B doing a different job, and C doing the same job as A after different words. Switch between the word vector and the role, the part that depends on the sentence."),
     top, body,
     el("p", { class: "fr-note" }, "Measured: Q-LM FR, role vectors and next-word predictions recorded by web/export.py; similarities recomputed here and checked against Python (tests/verify.mjs). Six words chosen before the run; gate 4 of 6; result 6 of 6 (experiments/results.md)."));
@@ -223,7 +227,7 @@ function identityPanel() {
     update();
   });
   return el("section", { class: "fr-panel", "data-panel": "identity" },
-    el("p", { class: "fr-label" }, "04 / SIMILARITY IS NOT IDENTITY"),
+    el("p", { class: "fr-label" }, "04 / SIMILARITY IS NOT IDENTITY"), badge(RECORDED),
     el("p", { class: "fr-lede" }, "When attention reads an earlier word, it reads that word's vector. So suppose all of the attention lands on the name: what does the model's readout make of it?"),
     picker, body,
     el("p", { class: "fr-note" }, "Measured: Q-LM FR's readout, its read part applied to each name's word vector (the push a read with all attention on that name adds), over the 54 names of the name-recall test. Recorded by web/export.py; experiments/results-E3-E6.md (E6)."));

@@ -183,3 +183,4 @@
 .fr .fr-big strong { color: var(--fr-red); }
 .fr .fr-big em { font-style: normal; color: var(--fr-accent); font-weight: 600; }
 .fr [data-panel="identity"] .fr-two .fr-label:not(:first-child) { margin-top: 16px; }
+.fr .fr-badge-recorded { color: var(--fr-find); border-color: var(--fr-find); }
