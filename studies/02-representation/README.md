@@ -7,7 +7,7 @@ Episode two of the transformer series ("Why AI Needs More Than Word Embeddings")
 | E1 · word vectors from the company a word keeps | `python/embeddings.py` (toy, typed in the video), `experiments/e1/` (FR's word vectors) | done |
 | E2 · same word, two jobs | `experiments/e2/` | done: gate passed, 6 of 6 |
 | E3 · the 54-name test on bc and fr, as fitted and with attention forced onto the name | `experiments/e3/` | done: reproduces NAME-RECALL-001; neither recalls which name |
-| E6 · is a name's identity in its vector? | `experiments/e6/` | done: present, pushed +0.49 logits, drowned by a shared name prior (spread 0.94) |
+| E6 · is a name's identity in its vector? | `experiments/e6/` | done: name-specific information is present (the deviation from the average name), pushes the right name +0.49 logits, drowned by a shared name prior (spread 0.94) |
 | E4 · GPT-2 residual stream | LARQL | protocol draft (`experiments/protocol-E4-draft.md`); needs a LARQL release |
 | Interactive study | `web/` | four panels (below) |
 

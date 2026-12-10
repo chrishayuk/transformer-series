@@ -29,6 +29,15 @@ const close = (a, b, tol) => Math.abs(a - b) <= tol;
   check(worst < 1e-3 && !mismatched.length, `toy nearest words match Python (max |diff| ${worst.toExponential(1)}) ${mismatched.join("; ")}`);
 }
 
+// Panel 01's on-camera moment (video part 3): a made-up word takes on the company it keeps
+{
+  const near = (extra) => { const t = wordVectors([...data.toy.corpus, extra], { window: 2, dims: 3 });
+    return nearest(t.vectors, t.words, t.words.indexOf("wug"), 3).map(([w]) => w); };
+  const a = near("the wug chased the ball"), b = near("wug ran to the park");
+  check(new Set(a.slice(0, 2)).has("dog") && new Set(a.slice(0, 2)).has("cat"), `"the wug chased the ball": wug → ${a.join(", ")}`);
+  check(b[0] === "park" && b.slice(1).includes("lily") && b.slice(1).includes("tom"), `"wug ran to the park": wug → ${b.join(", ")}`);
+}
+
 // Panel 02: FR's word vectors from the binary file give Python's neighbours
 {
   const buf = readFileSync(new URL(data.embed.file, web));
