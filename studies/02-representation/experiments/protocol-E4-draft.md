@@ -1,4 +1,4 @@
-# EXPLAINER-REPRESENTATION-002 · E4 protocol (DRAFT v2, not frozen)
+# EXPLAINER-REPRESENTATION-002 · E4 protocol (DRAFT v3, not frozen)
 
 **Status: DRAFT v2, 2026-12-10.** The GPT-2 residual-stream investigation. v2 takes in the LARQL review of v1: six design holes (H1–H6) and changes to every reading. It is frozen (hashes, commit) after the discovery set has fixed the heads and the layer Lq, and **before** the held-out run. Nothing here is a result. Earlier single-sentence pilots (n = 1 each) shaped the design only.
 
@@ -19,6 +19,8 @@ We don't force a single-vector explanation: Q4 is a registered reading, not an a
 
 LARQL, GPT-2 small (`models/gpt2.vindex3`, as in episode one), reference backend. A harness drives `larql lql --json` (one JSON record per statement, full precision) and never scrapes printed tables. Statements: `COMPARE RESIDUAL` (sites `embedding`, `post_attention`, `residual`, `attention.write`, `ffn.write`, and `attention.head_write`, the residual-space write of one head: ctx_h · W_O[h]), `PREVIOUS TOKEN`, `LENS`, `CAPTURE RESIDUAL` / `WITH RESIDUAL`, `CAPTURE HEAD OUTPUT` / `WITH OUTPUT` / `WITH ZERO HEAD`, and 0.5.0's `CAPTURE KEYS|VALUES`, `INFER … PROBE … WATCH`. Every frozen-run number comes from the LARQL **release** build, each statement matching `vindex3 observe` bit for bit, with captures round-tripping through `EXPORT` / `IMPORT` to a bit-identical p.
 
+**The binary is pinned before the held-out run.** The frozen plan records the qualified binary's sha256, `larql --version`, the commit it was built from, the platform, and the sha256 of every model file it reads. The harness refuses to run the held-out set on any other binary. When the release is cut, its binary for the same platform is checked against the pin. If the sha256 differs (a rebuild), the positive control and 5 held-out pairs are re-run on the release binary: every JSON value must be bit-identical to the pinned run. If any differs, the held-out run is repeated on the release binary and both are reported.
+
 ## Sentences
 
 Every variant starts with `<|endoftext|>` at position 0 (H5: GPT-2's first position is an attention sink; fixing it keeps every variant's sink the same). Template, all single GPT-2 tokens so positions match across every variant:
@@ -32,20 +34,26 @@ Positions: a = A's, b = B's; a − 1 holds A's predecessor, b − 1 B's.
 - **Far floor:** only the opening token changed (`Once` → `Then`).
 - **Near floor:** an irrelevant change next to the name's clause, at a − 2 (`a girl` → `one girl`, tokenisation checked) (H5). Q1 reads against the near floor.
 - **Identity run (Q2):** base with A replaced by another name A′, same context.
-- **Names:** single-token capitalised girls' names, the pool fixed and each tokenisation checked by the generator before freezing. Pairs (A, B) are drawn by a fixed seed: **discovery** 50 pairs (seed 1000), **held-out** 50 pairs (seed 2000, sealed until the plan is frozen). The pairs are disjoint between the sets. **Names may repeat** (a pool of about 30). That's fine for choosing heads; it's stated here, and every bootstrap resamples pairs.
+- **Names:** single-token capitalised girls' names, the pool fixed and each tokenisation checked by the generator before freezing. Pairs (A, B) are drawn by a fixed seed: **discovery** 50 pairs (seed 1000), **held-out** 50 pairs (seed 2000, sealed until the plan is frozen). The pairs are disjoint between the sets. **Names may repeat** (a pool of 57). That's fine for choosing heads; it's stated here, and every bootstrap resamples pairs.
 
 ## Outcome and statistics (H6)
 
 - Outcome per run: D = log p(A) − log p(B) at the final position (`INFER … PROBE`), plus every chosen induction head's weight on A and on B (`WATCH`).
 - **Share** of an intervention = Σ(D_base − D_patched) / Σ(D_base − D_donor) over pairs: a ratio of means, never a mean of per-pair ratios. 95% intervals by bootstrap over pairs (10,000 resamples, seed fixed in the frozen plan).
 - Reported twice: over all pairs, and over the subset where base prefers A and donor prefers B. Shares outside [0, 1] are reported as they are, never clipped.
+- **Every bootstrap resamples pairs once, and the same resamples serve every arm,** so differences between arms (P2 against P1, the joint against the sum) have paired intervals.
+- **Denominator stability.** Δ = mean over pairs of (D_base − D_donor), in nats. If Δ's 95% interval has a lower bound below **0.5 nats**, or fewer than **60%** of pairs have D_base − D_donor > 0, every share in that set is reported as **inconclusive** (the context change doesn't move recall enough to divide by). The subset reading needs at least **20** pairs, otherwise it's inconclusive too. Δ, its interval, and the fraction of pairs are reported first, before any share.
 
 ## Discovery (fixes what the frozen plan names)
 
-- The induction heads (`INDUCTION`, and weight on A in base), expected to include L5H5, L5H1, L6H9, L7H10, L7H2.
-- The previous-token heads (`PREVIOUS TOKEN` on random tokens and on these sentences), expected to include L4H11 and L2H2 (Wang et al. 2022: 4.11, 2.2).
-- The duplicate-token head(s) at layer 0, if any (pilot: L0H1).
-- **Lq**, the Q4 layer: the layer before the first chosen induction head. Patches "after Lq" feed that head (expected Lq = 4).
+Discovery runs on the 50 discovery pairs only. The **rules** below are frozen now, before discovery. The heads and layer they pick are then written into the frozen plan, before the held-out set is opened. Ties are broken by (layer, head), ascending. Every score is computed from `--json` records, never from printed tables.
+
+- **Induction heads.** `INFER` base `WATCH` all 144 heads, at the final position. A head's score is the median over pairs of its weight on position a (the token after the earlier `named`). Heads in layer 0 are excluded. Choose every head with score ≥ 0.30, keeping at most 5, the highest first. If none reaches 0.30, take the top 3 and say so. Expected: L5H5, L5H1, L6H9, L7H10, L7H2. (`INDUCTION` has no JSON form, so it's used only as a printed cross-check.)
+- **Previous-token heads.** `PREVIOUS TOKEN` on 50 random-token sequences (seed 3000) and on the base sentences. A head's score is its mean weight on the previous position, over both. Only layers below the first chosen induction head count. Choose every head with score ≥ 0.50, at most 3, the highest first. Expected: L4H11, L2H2 (Wang et al. 2022: 4.11, 2.2).
+- **Duplicate-token head.** In layer 0 only, a head's score is the median over pairs of the final `named`'s weight on position a − 1 (the earlier `named`). Choose the highest head if its score is ≥ 0.30; otherwise there is none, and arm 3's single-head part is reported as "none found" (pilot: L0H1).
+- **Lq**, the Q4 layer: the layer before the lowest chosen induction head. Patches "after Lq" feed that head (expected Lq = 4).
+- **Random heads** (arm 5's control): the same number as the chosen previous-token heads, drawn with seed 4000 from the heads not chosen above, in the same layers.
+- **Random positions:** one per pair, drawn by `pairs.py` with the set's own seed (1000 or 2000), from positions 1 to the last but one, never 0, a − 1, a, b − 1 or b, and recorded in the pairs file.
 
 ## Arms (Q3, Q4)
 
@@ -56,7 +64,7 @@ Every patch comes from the donor, and every arm is run on the A side and the B s
 3. Layer-0 keys and values at a − 1 and b − 1: all heads, then the duplicate-token head alone.
 4. **Positive control (H1):** every differing position (a − 1 and b − 1), with layer-0 K/V plus the residual after L0. It must reproduce the donor exactly (share 1.000) or the harness is wrong.
 5. The previous-token heads' outputs at a and at b (`WITH OUTPUT` from the donor; and `WITH ZERO HEAD`).
-6. **Joint at Lq:** residual at a and b together, after Lq.
+6. **Joints at Lq:** residual at a and b together, after Lq (P2); and at all four of a − 1, a, b − 1, b together, after Lq (Q4's J).
 
 Controls, all with a seed fixed in the frozen plan:
 - the same patch at a random other position before the query, at the same layer, for every arm;
@@ -86,12 +94,15 @@ There are about 40 arm × layer cells. These four are primary, with a Holm corre
   - *Represented at layer l:* a nearest-neighbour test with `COMPARE` only. Is d(base, donor) < d(base, identity) at a? The donor is the same name in a different context; the identity run is a different name in the same context. Reported as the fraction of pairs per layer, with a bootstrap interval.
   - *Used at layer l:* patch the residual at a from the identity run (A → A′) after l, and measure the shift in log p(A′) − log p(A).
   - *LENS rank* of A at a: a third, weaker reading. With tied embeddings it shows the input token early, so a poor rank means "not aligned with the unembedding", not "not there". It's labelled that way.
-- **Q3:** a primary arm "moves recall as predicted" if its Holm-adjusted interval agrees with its registered prediction, and both its random-position and late controls stay near 0.
+- **Near zero, numerically.** A control is *near zero* when its share's 95% interval lies entirely inside **[−0.10, +0.10]**. It is *not near zero* when the interval excludes 0. Otherwise (it includes 0 but reaches outside ±0.10) it is *inconclusive*. The positive control must give share 1.000 to within 10⁻⁶, or the harness is wrong and nothing is read.
+- **Q3:** a primary arm "moves recall as predicted" if its Holm-adjusted interval agrees with its registered prediction, **and** both its random-position and late controls are near zero. If either control is inconclusive, the arm's reading is inconclusive; if either is not near zero, the arm is not read as moving recall.
 - **Q4 (H3):** the family is the positions before the query (a − 1, a, b − 1, b, and one random control position), patched after Lq.
-  - *Concentrated:* one position reaches ≥ 0.8 of the joint's share.
-  - *Distributed:* no single position reaches 0.5 while the joint reaches ≥ 0.8.
-  - Otherwise *mixed*.
-  - Interaction: the joint against the sum of the single-position shares. Joint ≈ sum means additive; joint > sum means both are needed.
+  - J is the four-position joint's share (arm 6). m is the largest single-position share among a − 1, a, b − 1, b. r = m / J.
+  - First, J's interval must have a lower bound ≥ 0.5. If not, the family isn't classified: "these positions, patched together, carry less than half the effect".
+  - Then exactly one class, by r's point estimate: *concentrated* if r ≥ 0.8; *mixed* if 0.5 ≤ r < 0.8; *distributed* if r < 0.5. The bands don't overlap, so the classes can't.
+  - Stability: the class is also computed in each bootstrap resample. The share of resamples in the reported class is given; below 0.8, the class is labelled *unstable*.
+  - Interaction: I = J − (sum of the single-position shares), with a paired bootstrap interval. *Additive* if the interval lies inside [−0.10, +0.10]; *super-additive* if its lower bound is above +0.10; *sub-additive* if its upper bound is below −0.10; otherwise *inconclusive*.
+  - A super-additive result shows that the positions interact under these interventions. It is not proof that each position is necessary, or that the model uses them together in any other sentence.
 - Every arm is reported, whatever it shows. The on-screen example is labelled as selected, with its rate ("k of 50").
 
 ## What this can't measure
