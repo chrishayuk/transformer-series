@@ -213,3 +213,22 @@
 .fr .fr-cinema .fr-ai-word { font-size: 3em; }
 .fr .fr-cinema-strap { font: 600 13px var(--fr-mono); letter-spacing: .08em; color: var(--fr-accent); }
 @media (max-width: 720px) { .fr .fr-versus, .fr .fr-three { grid-template-columns: 1fr; } }
+
+.fr .fr-clue-now { min-height: 6.5em; margin: .5em 0 1em; }
+.fr .fr-clue-text { font-size: 1.25em; line-height: 1.45; margin: .2em 0; }
+.fr .fr-you.right, .fr .fr-ai.right { border-color: var(--fr-find); box-shadow: 0 0 0 2px color-mix(in srgb, var(--fr-find) 35%, transparent); }
+.fr .fr-ai.wrong .fr-ai-word { color: var(--fr-mute); }
+.fr .fr-answer { margin: 1em 0; padding: .8em 1em; border-radius: 8px; background: color-mix(in srgb, var(--fr-find) 12%, var(--fr-card)); }
+.fr .fr-answer-word { font: 800 2.6em/1 var(--fr-mono); color: var(--fr-find); margin: .1em 0 .3em; letter-spacing: .02em; }
+.fr .fr-primary { border-color: var(--fr-find); color: var(--fr-find); font-weight: 600; }
+.fr .fr-predict { margin: .8em 0; }
+.fr details.fr-note summary { cursor: pointer; }
+.fr .fr-cinema .fr-clue-text { font-size: 1.9em; }
+.fr .fr-cinema .fr-answer-word { font-size: 3.6em; }
+.fr .fr-cinema .fr-game-title { font-size: 1.3em; color: var(--fr-mute); }
+.fr .fr-answer-word, .fr .fr-ai-word { overflow-wrap: normal; word-break: keep-all; }
+.fr .fr-answer-word { font-size: clamp(1.6em, 9vw, 2.6em); }
+.fr .fr-cinema .fr-answer-word { font-size: clamp(2em, 9vw, 4.5em); }
+.fr .fr-cinema .fr-answer { padding: 1.4em 1.6em; }
+.fr .fr-match { color: var(--fr-find); }
+.fr .fr-cinema .fr-uses .fr-ai-word { font-size: 4em; }

@@ -120,3 +120,19 @@ export function foldIn(sentences, game, index) {
 export function guesses(v, rows, common, vocab, n = 3) {
   return common.map((i) => [vocab[i], rows[i].reduce((a, x, d) => a + x * v[d], 0)]).sort((a, b) => b[1] - a[1]).slice(0, n);
 }
+
+// FR's next-word prediction for one fixed sentence whose current word is the made-up one, with that word's vector
+// set to v: logits = base + W_word (v - v_unk) (FR's readout is linear in its word-vector block; export_game.py checks it).
+export function predictWith(v, uses, W, k = 3) {
+  const dims = uses.unk.length, logits = Float64Array.from(uses.base);
+  const dv = Array.from(v, (x, d) => x - uses.unk[d]);
+  for (let i = 0; i < logits.length; i++) {
+    let s = 0;
+    for (let d = 0; d < dims; d++) s += W[i * dims + d] * dv[d];
+    logits[i] += s;
+  }
+  const mx = Math.max(...logits);
+  let z = 0;
+  for (const x of logits) z += Math.exp(x - mx);
+  return [...logits.keys()].sort((a, b) => logits[b] - logits[a]).slice(0, k).map((i) => [uses.words[i], (100 * Math.exp(logits[i] - mx)) / z]);
+}

@@ -60,10 +60,24 @@ g = f.replace("important", R.NEW)
 pick = lambda top: [[w, p] for w, p in top[:3]]
 game["uses"].update(untaught=pick(R.P.predict(g, top=3)[0]), taught=pick(R.P.predict(g, {R.NEW: v}, top=3)[0]),
                     real=pick(R.P.predict(f, top=3)[0]))
+# Live before/after: FR's logits are linear in the current word's vector, so for this sentence
+# logits(v) = base + W_word (v - v_unk), W_word the readout's word-vector block (checked to 1e-14).
+from qlm import _engine
+words = m.words(g); ids = m.ids(words); e = _engine.explain(m.engine, ids, None)
+emb_unk = np.asarray(_engine.embedding(m.engine, ids[-1]))
+read = np.asarray(e["weights"]) @ np.stack([R.P.VAL[ids[q]] for q in e["positions"]])
+st = lambda emb: np.concatenate([emb, read, np.asarray(e["roles"])])
+base = np.asarray(m.readout(st(emb_unk))); z = np.asarray(m.readout(st(np.zeros(64))))
+W = np.stack([np.asarray(m.readout(st(np.eye(64)[d]))) - z for d in range(64)], 1)
+assert np.abs(base + W @ (v - emb_unk) - np.asarray(m.readout(st(v)))).max() < 1e-9
+W.astype("<f4").tofile(os.path.join(HERE, "fr-readout-word.f32"))
+game["uses"].update(base=[float(x) for x in base], unk=[float(x) for x in emb_unk], rows=int(W.shape[0]),
+                    words=[m.word(i) for i in range(W.shape[0])], file="fr-readout-word.f32",
+                    python={str(k): [[w, p] for w, p in R.P.predict(g, {R.NEW: F.vector(teach[:k], R.NEW)[0]}, top=3)[0]] for k in range(1, 7)})
 assert all(w in m.index for w in F.vocab[:5])
 with open(os.path.join(HERE, "game.json"), "w") as fh:
     json.dump(game, fh, separators=(",", ":"))
 print(f"{len(cols)} columns; {os.path.getsize(os.path.join(HERE, 'game.json')) / 1e3:.0f} kB")
 for c in out:
     print(c["word"], [s["top"][0][0] for s in c["python"]])
-print("uses:", game["uses"])
+print("uses:", {k: game["uses"][k] for k in ("frame", "untaught", "taught", "real")}, "python k=1..6:", [game["uses"]["python"][str(k)][0] for k in range(1, 7)])

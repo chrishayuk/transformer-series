@@ -1,6 +1,6 @@
 // Checks the study page's arithmetic (web/compute.js) against the Python references in web/data.json.
 import { readFileSync } from "node:fs";
-import { wordVectors, nearest, embedRows, cosine, symmetricEigen, foldIn, guesses } from "../web/compute.js";
+import { wordVectors, nearest, embedRows, cosine, symmetricEigen, foldIn, guesses, predictWith } from "../web/compute.js";
 
 const web = new URL("../web/", import.meta.url);
 const data = JSON.parse(readFileSync(new URL("data.json", web), "utf8"));
@@ -87,6 +87,17 @@ for (const j of data.jobs) {
     });
     const first = c.python.findIndex((s) => s.top[0][0] === c.word) + 1;
     check(!wrong.length && worst < 1e-5, `game ${c.word}: ${c.python.length} sentences, guesses match Python (max |diff| ${worst.toExponential(1)}), right from sentence ${first} ${wrong.slice(0, 3).join(" ")}`);
+  }
+  {
+    const u = game.uses, b = readFileSync(new URL(u.file, web));
+    const W = new Float32Array(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength));
+    const c = game.challenges.find((x) => x.word === "important");
+    let worst = 0, wrong = [];
+    for (let k = 1; k <= 6; k++) {
+      const got = predictWith(foldIn(c.sentences.slice(0, k), game, index), u, W, 3), ref = u.python[String(k)];
+      got.forEach(([w, p], j) => { worst = Math.max(worst, Math.abs(p - ref[j][1])); if (w !== ref[j][0]) wrong.push(`${k}:${w}≠${ref[j][0]}`); });
+    }
+    check(!wrong.length && worst < 0.01, `game uses: the browser's next-word prediction matches the engine, 1–6 sentences (max |diff| ${worst.toFixed(4)} points) ${wrong.join(" ")}`);
   }
 }
 
