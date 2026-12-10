@@ -1,0 +1,2971 @@
+{
+ "engine_revision": "e955b97ae98ab450fd3820645c606a5982d64974",
+ "targets": [
+  "important",
+  "be",
+  "john",
+  "soon",
+  "forest",
+  "mommy",
+  "running",
+  "before"
+ ],
+ "common_words": 916,
+ "candidates": 380,
+ "results": [
+  {
+   "word": "important",
+   "control_word": "be",
+   "unseen_sentences": 909,
+   "k": {
+    "1": {
+     "rank_median": 25.5,
+     "rank1": 3,
+     "rank_le5": 6,
+     "ranks": [
+      9,
+      6,
+      61,
+      87,
+      1,
+      63,
+      78,
+      16,
+      138,
+      57,
+      1,
+      620,
+      34,
+      335,
+      1,
+      2,
+      61,
+      17,
+      2,
+      2
+     ],
+     "c1_rank_median": 636.0,
+     "c2_rank_median": 571.0
+    },
+    "2": {
+     "rank_median": 3.5,
+     "rank1": 6,
+     "rank_le5": 14,
+     "ranks": [
+      3,
+      4,
+      1,
+      1,
+      1,
+      135,
+      33,
+      3,
+      10,
+      3,
+      1,
+      14,
+      4,
+      17,
+      3,
+      1,
+      4,
+      8,
+      1,
+      4
+     ],
+     "c1_rank_median": 457.5,
+     "c2_rank_median": 573.0
+    },
+    "4": {
+     "rank_median": 1.0,
+     "rank1": 12,
+     "rank_le5": 19,
+     "ranks": [
+      1,
+      3,
+      1,
+      4,
+      1,
+      3,
+      1,
+      3,
+      5,
+      1,
+      2,
+      1,
+      1,
+      22,
+      1,
+      1,
+      1,
+      1,
+      1,
+      3
+     ],
+     "c1_rank_median": 465.5,
+     "c2_rank_median": 605.0
+    },
+    "8": {
+     "rank_median": 1.0,
+     "rank1": 18,
+     "rank_le5": 20,
+     "ranks": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      1,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "c1_rank_median": 210.0,
+     "c2_rank_median": 644.5
+    },
+    "16": {
+     "rank_median": 1.0,
+     "rank1": 20,
+     "rank_le5": 20,
+     "ranks": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "c1_rank_median": 256.0,
+     "c2_rank_median": 617.5
+    },
+    "32": {
+     "rank_median": 1.0,
+     "rank1": 20,
+     "rank_le5": 20,
+     "ranks": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "c1_rank_median": 230.0,
+     "c2_rank_median": 525.0
+    },
+    "64": {
+     "rank_median": 1.0,
+     "rank1": 20,
+     "rank_le5": 20,
+     "ranks": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "c1_rank_median": 216.0,
+     "c2_rank_median": 569.5
+    }
+   },
+   "m2": {
+    "frames": 60,
+    "unknown": {
+     "js_median": 0.3723263723000221,
+     "top_match": 6
+    },
+    "1": {
+     "js_median": 0.30103306863271506,
+     "top_match": 6
+    },
+    "2": {
+     "js_median": 0.469562342146776,
+     "top_match": 0
+    },
+    "4": {
+     "js_median": 0.35177589744236476,
+     "top_match": 1
+    },
+    "8": {
+     "js_median": 0.12532809524528676,
+     "top_match": 33
+    },
+    "16": {
+     "js_median": 0.06188692575006975,
+     "top_match": 44
+    },
+    "32": {
+     "js_median": 0.07155094348705986,
+     "top_match": 35
+    },
+    "64": {
+     "js_median": 0.03348979726623531,
+     "top_match": 45
+    }
+   },
+   "game": [
+    {
+     "k": 1,
+     "sentence": "it had an wug job - it could unlock a long chain .",
+     "guess": "amazing"
+    },
+    {
+     "k": 2,
+     "sentence": "it is wug for your health .",
+     "guess": "perfect"
+    },
+    {
+     "k": 3,
+     "sentence": "but next time , listen to me when i tell you to be careful . \" moral : it is wug to listen to your parents , as they usually know what is best for us !",
+     "guess": "important"
+    },
+    {
+     "k": 4,
+     "sentence": "the teacher told her that she was still new to school and didn ' t understand all the wug rules , so he had to be <unk> and harder on her .",
+     "guess": "important"
+    },
+    {
+     "k": 5,
+     "sentence": "her mom told her that it ' s wug to always take care of our things , but accidents happen .",
+     "guess": "important"
+    },
+    {
+     "k": 6,
+     "sentence": "her mommy told her that it ' s wug to be careful and watch where you step .",
+     "guess": "important"
+    },
+    {
+     "k": 7,
+     "sentence": "the moral of the story is : sometimes , being neat and tidy is more wug than being creative and fun .",
+     "guess": "important"
+    },
+    {
+     "k": 8,
+     "sentence": "but you are more wug than the books .",
+     "guess": "important"
+    },
+    {
+     "k": 9,
+     "sentence": "they learned that it ' s wug to take responsibility for your actions and work together to make things right .",
+     "guess": "important"
+    },
+    {
+     "k": 10,
+     "sentence": "timmy thought it was wug .",
+     "guess": "important"
+    },
+    {
+     "k": 11,
+     "sentence": "but then , nemo forgot something wug .",
+     "guess": "important"
+    },
+    {
+     "k": 12,
+     "sentence": "they learned that true friendship is more wug than anything else .",
+     "guess": "important"
+    },
+    {
+     "k": 13,
+     "sentence": "friendship is more wug than winning .",
+     "guess": "important"
+    },
+    {
+     "k": 14,
+     "sentence": "it was made from soft , furry material and it was very precious and wug to her .",
+     "guess": "important"
+    },
+    {
+     "k": 15,
+     "sentence": "her mom saw what happened and told her that it ' s okay to not know how to solve something new , but it ' s wug to keep trying .",
+     "guess": "important"
+    },
+    {
+     "k": 16,
+     "sentence": "by listening to the stranger and taking his advice , polly learned that it is wug to always listen to warning signs .",
+     "guess": "important"
+    }
+   ]
+  },
+  {
+   "word": "be",
+   "control_word": "john",
+   "unseen_sentences": 7248,
+   "k": {
+    "1": {
+     "rank_median": 51.5,
+     "rank1": 0,
+     "rank_le5": 0,
+     "ranks": [
+      73,
+      83,
+      169,
+      11,
+      13,
+      7,
+      70,
+      90,
+      91,
+      25,
+      12,
+      74,
+      62,
+      106,
+      31,
+      6,
+      6,
+      53,
+      50,
+      35
+     ],
+     "c1_rank_median": 565.5,
+     "c2_rank_median": 479.5
+    },
+    "2": {
+     "rank_median": 24.5,
+     "rank1": 1,
+     "rank_le5": 5,
+     "ranks": [
+      48,
+      51,
+      84,
+      1,
+      26,
+      41,
+      42,
+      19,
+      12,
+      50,
+      4,
+      31,
+      23,
+      78,
+      8,
+      3,
+      2,
+      2,
+      7,
+      29
+     ],
+     "c1_rank_median": 481.5,
+     "c2_rank_median": 542.5
+    },
+    "4": {
+     "rank_median": 6.5,
+     "rank1": 2,
+     "rank_le5": 8,
+     "ranks": [
+      9,
+      9,
+      21,
+      2,
+      20,
+      8,
+      6,
+      1,
+      7,
+      52,
+      2,
+      3,
+      28,
+      7,
+      2,
+      1,
+      5,
+      6,
+      3,
+      11
+     ],
+     "c1_rank_median": 542.0,
+     "c2_rank_median": 534.0
+    },
+    "8": {
+     "rank_median": 2.0,
+     "rank1": 7,
+     "rank_le5": 16,
+     "ranks": [
+      8,
+      6,
+      2,
+      1,
+      3,
+      3,
+      2,
+      1,
+      2,
+      14,
+      1,
+      1,
+      10,
+      2,
+      1,
+      2,
+      2,
+      1,
+      2,
+      1
+     ],
+     "c1_rank_median": 596.0,
+     "c2_rank_median": 601.0
+    },
+    "16": {
+     "rank_median": 1.0,
+     "rank1": 11,
+     "rank_le5": 20,
+     "ranks": [
+      3,
+      2,
+      1,
+      1,
+      2,
+      2,
+      1,
+      2,
+      1,
+      1,
+      2,
+      1,
+      1,
+      2,
+      1,
+      2,
+      1,
+      1,
+      2,
+      1
+     ],
+     "c1_rank_median": 632.5,
+     "c2_rank_median": 506.0
+    },
+    "32": {
+     "rank_median": 1.0,
+     "rank1": 16,
+     "rank_le5": 20,
+     "ranks": [
+      2,
+      2,
+      1,
+      1,
+      1,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      1,
+      1
+     ],
+     "c1_rank_median": 656.5,
+     "c2_rank_median": 552.0
+    },
+    "64": {
+     "rank_median": 1.0,
+     "rank1": 20,
+     "rank_le5": 20,
+     "ranks": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "c1_rank_median": 659.0,
+     "c2_rank_median": 543.5
+    }
+   },
+   "m2": {
+    "frames": 60,
+    "unknown": {
+     "js_median": 0.47971784891592717,
+     "top_match": 1
+    },
+    "1": {
+     "js_median": 0.39295714669808657,
+     "top_match": 1
+    },
+    "2": {
+     "js_median": 0.344817078061036,
+     "top_match": 1
+    },
+    "4": {
+     "js_median": 0.33423526306791507,
+     "top_match": 2
+    },
+    "8": {
+     "js_median": 0.32061601819144403,
+     "top_match": 0
+    },
+    "16": {
+     "js_median": 0.2908749554378422,
+     "top_match": 2
+    },
+    "32": {
+     "js_median": 0.28918027096355436,
+     "top_match": 1
+    },
+    "64": {
+     "js_median": 0.2251607014324677,
+     "top_match": 2
+    }
+   },
+   "game": [
+    {
+     "k": 1,
+     "sentence": "i ' m new here , and i wanted to wug friends ! \" the two brothers smiled and greeted the kitten .",
+     "guess": "grow"
+    },
+    {
+     "k": 2,
+     "sentence": "but the flower refused to let the bee in because it was afraid the bee would wug naughty again .",
+     "guess": "grow"
+    },
+    {
+     "k": 3,
+     "sentence": "the bird wug singing too .",
+     "guess": "grow"
+    },
+    {
+     "k": 4,
+     "sentence": "you just have to wug ready to find a way to play together !",
+     "guess": "grow"
+    },
+    {
+     "k": 5,
+     "sentence": "\" maybe it is not for cakes . \" \" don ' t wug silly , \" ben said .",
+     "guess": "follow"
+    },
+    {
+     "k": 6,
+     "sentence": "the brave one said , \" there must wug danger .",
+     "guess": "stay"
+    },
+    {
+     "k": 7,
+     "sentence": "the mom and dad were happy to wug on vacation .",
+     "guess": "stay"
+    },
+    {
+     "k": 8,
+     "sentence": "mom nodded and said , \" sure , but wug gentle and quiet .",
+     "guess": "stay"
+    },
+    {
+     "k": 9,
+     "sentence": "it was a dangerous worm , and it didn ' t want to wug seen .",
+     "guess": "stay"
+    },
+    {
+     "k": 10,
+     "sentence": "don ' t wug scared .",
+     "guess": "stay"
+    },
+    {
+     "k": 11,
+     "sentence": "you have to wug nice and share , \" sam ' s mom says to the big boy .",
+     "guess": "stay"
+    },
+    {
+     "k": 12,
+     "sentence": "he thought it would wug fun to sell it and make some money .",
+     "guess": "stay"
+    },
+    {
+     "k": 13,
+     "sentence": "he realized that some things are not meant to wug played with , and some things need to wug treated gently .",
+     "guess": "stay"
+    },
+    {
+     "k": 14,
+     "sentence": "let ' s wug friends ! \" on the picture .",
+     "guess": "stay"
+    },
+    {
+     "k": 15,
+     "sentence": "the boy warned his mom , \" wug careful with the fire .",
+     "guess": "stay"
+    },
+    {
+     "k": 16,
+     "sentence": "i just want to wug friends . \" the friends were surprised , but they decided to give it a try .",
+     "guess": "stay"
+    }
+   ]
+  },
+  {
+   "word": "john",
+   "control_word": "soon",
+   "unseen_sentences": 957,
+   "k": {
+    "1": {
+     "rank_median": 62.5,
+     "rank1": 0,
+     "rank_le5": 0,
+     "ranks": [
+      30,
+      17,
+      49,
+      58,
+      748,
+      78,
+      29,
+      52,
+      58,
+      67,
+      110,
+      153,
+      316,
+      46,
+      115,
+      84,
+      128,
+      29,
+      31,
+      110
+     ],
+     "c1_rank_median": 343.0,
+     "c2_rank_median": 552.5
+    },
+    "2": {
+     "rank_median": 62.5,
+     "rank1": 0,
+     "rank_le5": 0,
+     "ranks": [
+      77,
+      11,
+      67,
+      58,
+      191,
+      49,
+      45,
+      69,
+      43,
+      54,
+      252,
+      52,
+      115,
+      77,
+      263,
+      57,
+      175,
+      16,
+      29,
+      84
+     ],
+     "c1_rank_median": 386.5,
+     "c2_rank_median": 481.0
+    },
+    "4": {
+     "rank_median": 37.5,
+     "rank1": 0,
+     "rank_le5": 0,
+     "ranks": [
+      40,
+      7,
+      182,
+      33,
+      34,
+      34,
+      35,
+      29,
+      21,
+      31,
+      85,
+      59,
+      45,
+      37,
+      40,
+      65,
+      68,
+      13,
+      38,
+      105
+     ],
+     "c1_rank_median": 446.5,
+     "c2_rank_median": 643.5
+    },
+    "8": {
+     "rank_median": 33.5,
+     "rank1": 0,
+     "rank_le5": 0,
+     "ranks": [
+      34,
+      18,
+      231,
+      34,
+      34,
+      41,
+      31,
+      24,
+      17,
+      31,
+      50,
+      49,
+      34,
+      27,
+      33,
+      28,
+      37,
+      16,
+      34,
+      29
+     ],
+     "c1_rank_median": 366.0,
+     "c2_rank_median": 420.0
+    },
+    "16": {
+     "rank_median": 30.0,
+     "rank1": 0,
+     "rank_le5": 0,
+     "ranks": [
+      31,
+      21,
+      48,
+      29,
+      31,
+      33,
+      31,
+      27,
+      21,
+      25,
+      43,
+      31,
+      30,
+      20,
+      28,
+      38,
+      29,
+      27,
+      30,
+      35
+     ],
+     "c1_rank_median": 303.0,
+     "c2_rank_median": 336.0
+    },
+    "32": {
+     "rank_median": 29.0,
+     "rank1": 0,
+     "rank_le5": 0,
+     "ranks": [
+      35,
+      28,
+      35,
+      29,
+      28,
+      31,
+      33,
+      25,
+      19,
+      23,
+      34,
+      29,
+      31,
+      19,
+      20,
+      36,
+      30,
+      28,
+      27,
+      32
+     ],
+     "c1_rank_median": 248.0,
+     "c2_rank_median": 439.5
+    },
+    "64": {
+     "rank_median": 27.5,
+     "rank1": 0,
+     "rank_le5": 0,
+     "ranks": [
+      30,
+      21,
+      28,
+      28,
+      19,
+      28,
+      26,
+      32,
+      17,
+      30,
+      27,
+      25,
+      28,
+      19,
+      28,
+      33,
+      28,
+      24,
+      20,
+      27
+     ],
+     "c1_rank_median": 171.0,
+     "c2_rank_median": 416.0
+    }
+   },
+   "m2": {
+    "frames": 60,
+    "unknown": {
+     "js_median": 0.42279472152046427,
+     "top_match": 8
+    },
+    "1": {
+     "js_median": 0.37819580073910486,
+     "top_match": 1
+    },
+    "2": {
+     "js_median": 0.5797649674294145,
+     "top_match": 0
+    },
+    "4": {
+     "js_median": 0.39269497000658016,
+     "top_match": 2
+    },
+    "8": {
+     "js_median": 0.4094654575594207,
+     "top_match": 7
+    },
+    "16": {
+     "js_median": 0.31724389097474676,
+     "top_match": 13
+    },
+    "32": {
+     "js_median": 0.3386822042793842,
+     "top_match": 9
+    },
+    "64": {
+     "js_median": 0.3286950782612276,
+     "top_match": 11
+    }
+   },
+   "game": [
+    {
+     "k": 1,
+     "sentence": "after a while , wug felt tired .",
+     "guess": "timmy"
+    },
+    {
+     "k": 2,
+     "sentence": "jack said : \" no wug , don ' t go near it !",
+     "guess": "oh"
+    },
+    {
+     "k": 3,
+     "sentence": "wug was a little boy .",
+     "guess": "once"
+    },
+    {
+     "k": 4,
+     "sentence": "wug was very happy and he knew that he wouldn ' t forget that wonderful day .",
+     "guess": "once"
+    },
+    {
+     "k": 5,
+     "sentence": "wug picked up a piece of bubble gum and popped it into his mouth .",
+     "guess": "once"
+    },
+    {
+     "k": 6,
+     "sentence": "\" i sneezed , \" said wug .",
+     "guess": "once"
+    },
+    {
+     "k": 7,
+     "sentence": "wug was very intelligent and clever .",
+     "guess": "once"
+    },
+    {
+     "k": 8,
+     "sentence": "mom opened up the sack and showed wug all the pieces .",
+     "guess": "susie"
+    },
+    {
+     "k": 9,
+     "sentence": "the ice cracked and wug fell in .",
+     "guess": "susie"
+    },
+    {
+     "k": 10,
+     "sentence": "with that , wug and sophie started looking for another barber , one who would make sure that wug wouldn ' t feel embarrassed again .",
+     "guess": "once"
+    },
+    {
+     "k": 11,
+     "sentence": "wug ' s mom fetched a special toy from the kitchen .",
+     "guess": "susie"
+    },
+    {
+     "k": 12,
+     "sentence": "wug was so excited .",
+     "guess": "once"
+    },
+    {
+     "k": 13,
+     "sentence": "wug was very scared , but he thought of a plan .",
+     "guess": "once"
+    },
+    {
+     "k": 14,
+     "sentence": "wug and his mum and dad had a good time together .",
+     "guess": "once"
+    },
+    {
+     "k": 15,
+     "sentence": "once upon a time , there was a sweet little boy named wug .",
+     "guess": "peter"
+    },
+    {
+     "k": 16,
+     "sentence": "i ' m so proud of you . \" wug smiled back and went back to playing .",
+     "guess": "peter"
+    }
+   ]
+  },
+  {
+   "word": "soon",
+   "control_word": "forest",
+   "unseen_sentences": 1630,
+   "k": {
+    "1": {
+     "rank_median": 32.5,
+     "rank1": 0,
+     "rank_le5": 1,
+     "ranks": [
+      101,
+      26,
+      26,
+      155,
+      27,
+      641,
+      31,
+      302,
+      26,
+      32,
+      266,
+      37,
+      226,
+      30,
+      31,
+      335,
+      20,
+      3,
+      33,
+      117
+     ],
+     "c1_rank_median": 385.0,
+     "c2_rank_median": 368.0
+    },
+    "2": {
+     "rank_median": 25.5,
+     "rank1": 0,
+     "rank_le5": 3,
+     "ranks": [
+      153,
+      29,
+      19,
+      25,
+      4,
+      36,
+      33,
+      170,
+      2,
+      5,
+      11,
+      33,
+      13,
+      15,
+      26,
+      407,
+      8,
+      10,
+      31,
+      162
+     ],
+     "c1_rank_median": 400.5,
+     "c2_rank_median": 584.0
+    },
+    "4": {
+     "rank_median": 4.0,
+     "rank1": 2,
+     "rank_le5": 11,
+     "ranks": [
+      4,
+      2,
+      3,
+      12,
+      2,
+      34,
+      36,
+      29,
+      2,
+      2,
+      11,
+      2,
+      2,
+      9,
+      22,
+      1,
+      4,
+      1,
+      15,
+      45
+     ],
+     "c1_rank_median": 454.5,
+     "c2_rank_median": 645.0
+    },
+    "8": {
+     "rank_median": 2.5,
+     "rank1": 6,
+     "rank_le5": 13,
+     "ranks": [
+      2,
+      2,
+      4,
+      14,
+      3,
+      10,
+      7,
+      7,
+      8,
+      2,
+      5,
+      1,
+      1,
+      17,
+      2,
+      1,
+      1,
+      1,
+      1,
+      9
+     ],
+     "c1_rank_median": 325.5,
+     "c2_rank_median": 351.5
+    },
+    "16": {
+     "rank_median": 1.0,
+     "rank1": 13,
+     "rank_le5": 18,
+     "ranks": [
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      4,
+      9,
+      3,
+      1,
+      1,
+      1,
+      1,
+      8,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "c1_rank_median": 268.5,
+     "c2_rank_median": 471.5
+    },
+    "32": {
+     "rank_median": 1.0,
+     "rank1": 16,
+     "rank_le5": 20,
+     "ranks": [
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      4,
+      3,
+      1,
+      1,
+      1,
+      1,
+      1,
+      5,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "c1_rank_median": 247.5,
+     "c2_rank_median": 453.0
+    },
+    "64": {
+     "rank_median": 1.0,
+     "rank1": 20,
+     "rank_le5": 20,
+     "ranks": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "c1_rank_median": 197.0,
+     "c2_rank_median": 461.0
+    }
+   },
+   "m2": {
+    "frames": 60,
+    "unknown": {
+     "js_median": 0.26351960999396695,
+     "top_match": 29
+    },
+    "1": {
+     "js_median": 0.2812925716473005,
+     "top_match": 15
+    },
+    "2": {
+     "js_median": 0.4346378352317788,
+     "top_match": 26
+    },
+    "4": {
+     "js_median": 0.2814703987009724,
+     "top_match": 29
+    },
+    "8": {
+     "js_median": 0.1981235250517464,
+     "top_match": 24
+    },
+    "16": {
+     "js_median": 0.1714267625934775,
+     "top_match": 23
+    },
+    "32": {
+     "js_median": 0.1548324398437521,
+     "top_match": 21
+    },
+    "64": {
+     "js_median": 0.12443046017357282,
+     "top_match": 25
+    }
+   },
+   "game": [
+    {
+     "k": 1,
+     "sentence": "wug the food was cooked and they ate it together .",
+     "guess": "once"
+    },
+    {
+     "k": 2,
+     "sentence": "the cat thought , \" that nut will be important wug . \" she watched the mouse and the nut .",
+     "guess": "says"
+    },
+    {
+     "k": 3,
+     "sentence": "at first , it seemed harmless , but wug she started to feel sick .",
+     "guess": "maybe"
+    },
+    {
+     "k": 4,
+     "sentence": "the animal was left alone and wug ran away too .",
+     "guess": "maybe"
+    },
+    {
+     "k": 5,
+     "sentence": "she pointed them in the right direction , and wug they were on their way home .",
+     "guess": "maybe"
+    },
+    {
+     "k": 6,
+     "sentence": "but as wug as alice saw it , she started to run around it , trying to open it .",
+     "guess": "soon"
+    },
+    {
+     "k": 7,
+     "sentence": "this time she chose a different , <unk> song and wug they were both laughing and having fun .",
+     "guess": "soon"
+    },
+    {
+     "k": 8,
+     "sentence": "he wug realised that something was telling him to keep walking .",
+     "guess": "wished"
+    },
+    {
+     "k": 9,
+     "sentence": "your lung will feel better wug . \" timmy nodded and said , \" okay , i will rest . \" and that ' s exactly what he did .",
+     "guess": "wished"
+    },
+    {
+     "k": 10,
+     "sentence": "wug , all the animals were hanging on the swing , one by one .",
+     "guess": "soon"
+    },
+    {
+     "k": 11,
+     "sentence": "wug , sam got better and made a goal .",
+     "guess": "soon"
+    },
+    {
+     "k": 12,
+     "sentence": "the boy wug realized that the scale was leading him back home - like a <unk> force !",
+     "guess": "soon"
+    },
+    {
+     "k": 13,
+     "sentence": "wug , jack was able to open the umbrella on his own .",
+     "guess": "soon"
+    },
+    {
+     "k": 14,
+     "sentence": "wug , the toy was as good as new .",
+     "guess": "eventually"
+    },
+    {
+     "k": 15,
+     "sentence": "wug , the little girl realized that the button held a very special power .",
+     "guess": "eventually"
+    },
+    {
+     "k": 16,
+     "sentence": "\" wug , sweetie , wug , \" her mom said .",
+     "guess": "soon"
+    }
+   ]
+  },
+  {
+   "word": "forest",
+   "control_word": "mommy",
+   "unseen_sentences": 960,
+   "k": {
+    "1": {
+     "rank_median": 46.5,
+     "rank1": 0,
+     "rank_le5": 0,
+     "ranks": [
+      67,
+      41,
+      73,
+      20,
+      39,
+      15,
+      48,
+      74,
+      10,
+      69,
+      53,
+      20,
+      39,
+      20,
+      74,
+      45,
+      86,
+      75,
+      20,
+      76
+     ],
+     "c1_rank_median": 797.5,
+     "c2_rank_median": 513.5
+    },
+    "2": {
+     "rank_median": 19.5,
+     "rank1": 0,
+     "rank_le5": 0,
+     "ranks": [
+      45,
+      13,
+      8,
+      19,
+      41,
+      18,
+      15,
+      12,
+      7,
+      17,
+      38,
+      10,
+      10,
+      20,
+      44,
+      45,
+      49,
+      23,
+      20,
+      20
+     ],
+     "c1_rank_median": 814.5,
+     "c2_rank_median": 634.5
+    },
+    "4": {
+     "rank_median": 10.5,
+     "rank1": 0,
+     "rank_le5": 6,
+     "ranks": [
+      4,
+      4,
+      13,
+      4,
+      26,
+      6,
+      5,
+      3,
+      8,
+      7,
+      16,
+      13,
+      5,
+      13,
+      18,
+      8,
+      20,
+      24,
+      22,
+      15
+     ],
+     "c1_rank_median": 862.5,
+     "c2_rank_median": 470.0
+    },
+    "8": {
+     "rank_median": 6.5,
+     "rank1": 0,
+     "rank_le5": 9,
+     "ranks": [
+      4,
+      2,
+      7,
+      4,
+      9,
+      5,
+      3,
+      4,
+      6,
+      4,
+      9,
+      10,
+      5,
+      12,
+      11,
+      5,
+      10,
+      11,
+      17,
+      11
+     ],
+     "c1_rank_median": 884.5,
+     "c2_rank_median": 469.5
+    },
+    "16": {
+     "rank_median": 4.5,
+     "rank1": 0,
+     "rank_le5": 11,
+     "ranks": [
+      6,
+      4,
+      3,
+      3,
+      8,
+      5,
+      2,
+      3,
+      2,
+      3,
+      13,
+      3,
+      4,
+      11,
+      10,
+      2,
+      7,
+      13,
+      16,
+      8
+     ],
+     "c1_rank_median": 894.0,
+     "c2_rank_median": 650.5
+    },
+    "32": {
+     "rank_median": 2.0,
+     "rank1": 2,
+     "rank_le5": 19,
+     "ranks": [
+      3,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2,
+      4,
+      2,
+      4,
+      1,
+      3,
+      2,
+      2,
+      2,
+      2,
+      6,
+      5,
+      2
+     ],
+     "c1_rank_median": 896.5,
+     "c2_rank_median": 702.5
+    },
+    "64": {
+     "rank_median": 1.5,
+     "rank1": 10,
+     "rank_le5": 20,
+     "ranks": [
+      3,
+      2,
+      1,
+      1,
+      2,
+      2,
+      1,
+      1,
+      1,
+      1,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1
+     ],
+     "c1_rank_median": 893.0,
+     "c2_rank_median": 772.5
+    }
+   },
+   "m2": {
+    "frames": 60,
+    "unknown": {
+     "js_median": 0.17207577090862117,
+     "top_match": 49
+    },
+    "1": {
+     "js_median": 0.4753464143040923,
+     "top_match": 3
+    },
+    "2": {
+     "js_median": 0.30338688640801337,
+     "top_match": 3
+    },
+    "4": {
+     "js_median": 0.1060913772944771,
+     "top_match": 20
+    },
+    "8": {
+     "js_median": 0.06356169413315803,
+     "top_match": 57
+    },
+    "16": {
+     "js_median": 0.06060259672226957,
+     "top_match": 57
+    },
+    "32": {
+     "js_median": 0.05571416145841418,
+     "top_match": 55
+    },
+    "64": {
+     "js_median": 0.05100173045431294,
+     "top_match": 53
+    }
+   },
+   "game": [
+    {
+     "k": 1,
+     "sentence": "it went back to its home in the big wug and took a long nap .",
+     "guess": "breath"
+    },
+    {
+     "k": 2,
+     "sentence": "once upon a time , in a big wug , there was a wise old cat .",
+     "guess": "breath"
+    },
+    {
+     "k": 3,
+     "sentence": "one day , they were walking through the wug when they saw something big and fierce .",
+     "guess": "hill"
+    },
+    {
+     "k": 4,
+     "sentence": "one day , tom heard about a big meeting with all the animals in the wug .",
+     "guess": "field"
+    },
+    {
+     "k": 5,
+     "sentence": "one day , the bird and the cat were playing together in the wug .",
+     "guess": "field"
+    },
+    {
+     "k": 6,
+     "sentence": "tim loved to hunt for deer in the wug .",
+     "guess": "bush"
+    },
+    {
+     "k": 7,
+     "sentence": "the next day the goose met some new friends , and together they explored the wug .",
+     "guess": "jungle"
+    },
+    {
+     "k": 8,
+     "sentence": "they played together in the wug and benny always made sure to share his honey with her .",
+     "guess": "jungle"
+    },
+    {
+     "k": 9,
+     "sentence": "he asked the squirrel how to enter the race , and the squirrel told him that he had to run through the wug and cross the finish line first .",
+     "guess": "bush"
+    },
+    {
+     "k": 10,
+     "sentence": "one day she went for a walk in the wug .",
+     "guess": "bush"
+    },
+    {
+     "k": 11,
+     "sentence": "they asked all the other animals in the wug if they had seen the fox , but no one had .",
+     "guess": "jungle"
+    },
+    {
+     "k": 12,
+     "sentence": "once upon a time , a little boy named tim went to the wug with his mom .",
+     "guess": "jungle"
+    },
+    {
+     "k": 13,
+     "sentence": "this is my wug ! \" zero was sad , but he did not want to fight with the dog .",
+     "guess": "jungle"
+    },
+    {
+     "k": 14,
+     "sentence": "one day , jack decided to travel to the wug to find more wood for his fire .",
+     "guess": "jungle"
+    },
+    {
+     "k": 15,
+     "sentence": "he lived in a pretty wug with lots of trees and flowers .",
+     "guess": "jungle"
+    },
+    {
+     "k": 16,
+     "sentence": "lila and tom were playing in the wug .",
+     "guess": "jungle"
+    }
+   ]
+  },
+  {
+   "word": "mommy",
+   "control_word": "running",
+   "unseen_sentences": 4068,
+   "k": {
+    "1": {
+     "rank_median": 24.5,
+     "rank1": 1,
+     "rank_le5": 2,
+     "ranks": [
+      24,
+      7,
+      10,
+      8,
+      28,
+      61,
+      50,
+      66,
+      72,
+      2,
+      50,
+      124,
+      1,
+      6,
+      42,
+      8,
+      54,
+      10,
+      25,
+      8
+     ],
+     "c1_rank_median": 407.5,
+     "c2_rank_median": 605.0
+    },
+    "2": {
+     "rank_median": 8.0,
+     "rank1": 0,
+     "rank_le5": 5,
+     "ranks": [
+      16,
+      8,
+      9,
+      4,
+      6,
+      11,
+      5,
+      9,
+      42,
+      6,
+      12,
+      187,
+      2,
+      5,
+      13,
+      5,
+      11,
+      7,
+      8,
+      8
+     ],
+     "c1_rank_median": 330.5,
+     "c2_rank_median": 607.5
+    },
+    "4": {
+     "rank_median": 5.0,
+     "rank1": 4,
+     "rank_le5": 11,
+     "ranks": [
+      1,
+      8,
+      6,
+      3,
+      6,
+      3,
+      3,
+      7,
+      12,
+      18,
+      4,
+      5,
+      1,
+      5,
+      3,
+      9,
+      6,
+      8,
+      1,
+      1
+     ],
+     "c1_rank_median": 513.0,
+     "c2_rank_median": 485.5
+    },
+    "8": {
+     "rank_median": 2.0,
+     "rank1": 7,
+     "rank_le5": 18,
+     "ranks": [
+      4,
+      1,
+      6,
+      1,
+      2,
+      1,
+      2,
+      4,
+      5,
+      19,
+      1,
+      3,
+      1,
+      1,
+      2,
+      5,
+      5,
+      2,
+      4,
+      1
+     ],
+     "c1_rank_median": 460.5,
+     "c2_rank_median": 456.0
+    },
+    "16": {
+     "rank_median": 1.5,
+     "rank1": 10,
+     "rank_le5": 18,
+     "ranks": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      3,
+      4,
+      4,
+      1,
+      3,
+      1,
+      3,
+      1,
+      2,
+      5,
+      7,
+      2,
+      6,
+      1
+     ],
+     "c1_rank_median": 479.5,
+     "c2_rank_median": 397.5
+    },
+    "32": {
+     "rank_median": 1.0,
+     "rank1": 13,
+     "rank_le5": 20,
+     "ranks": [
+      1,
+      1,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      3,
+      1,
+      1,
+      1,
+      2,
+      1,
+      1,
+      2,
+      3,
+      2,
+      3,
+      1
+     ],
+     "c1_rank_median": 642.5,
+     "c2_rank_median": 367.0
+    },
+    "64": {
+     "rank_median": 1.0,
+     "rank1": 16,
+     "rank_le5": 20,
+     "ranks": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      1,
+      2,
+      1
+     ],
+     "c1_rank_median": 736.0,
+     "c2_rank_median": 303.0
+    }
+   },
+   "m2": {
+    "frames": 60,
+    "unknown": {
+     "js_median": 0.24179518131105449,
+     "top_match": 26
+    },
+    "1": {
+     "js_median": 0.19100153589575247,
+     "top_match": 30
+    },
+    "2": {
+     "js_median": 0.18406889707340585,
+     "top_match": 26
+    },
+    "4": {
+     "js_median": 0.2027230055443659,
+     "top_match": 20
+    },
+    "8": {
+     "js_median": 0.17701045314381678,
+     "top_match": 23
+    },
+    "16": {
+     "js_median": 0.14401576713804867,
+     "top_match": 23
+    },
+    "32": {
+     "js_median": 0.18390734402367842,
+     "top_match": 23
+    },
+    "64": {
+     "js_median": 0.15899581586286063,
+     "top_match": 22
+    }
+   },
+   "game": [
+    {
+     "k": 1,
+     "sentence": "why don ' t you read a book or watch some cartoons ? \" wug said .",
+     "guess": "anna"
+    },
+    {
+     "k": 2,
+     "sentence": "i love you . \" coco hugged lily and said , \" i love you too . \" wug smiled and said , \" let ' s go home , lily and coco .",
+     "guess": "mama"
+    },
+    {
+     "k": 3,
+     "sentence": "lily ' s wug told her that if she wanted to keep playing with her friends , she needed to exercise and make her body stronger .",
+     "guess": "mother"
+    },
+    {
+     "k": 4,
+     "sentence": "she lived in a cozy house with her wug and daddy .",
+     "guess": "mommy"
+    },
+    {
+     "k": 5,
+     "sentence": "abbie was such a good girl , that her wug and daddy were so proud of her !",
+     "guess": "mother"
+    },
+    {
+     "k": 6,
+     "sentence": "ernie and his wug were looking at a photo .",
+     "guess": "mother"
+    },
+    {
+     "k": 7,
+     "sentence": "one day , she asked her wug if they could go to the store to buy some mints .",
+     "guess": "mother"
+    },
+    {
+     "k": 8,
+     "sentence": "wug smiles and comes to see their house .",
+     "guess": "mother"
+    },
+    {
+     "k": 9,
+     "sentence": "suddenly , wug had an idea .",
+     "guess": "mother"
+    },
+    {
+     "k": 10,
+     "sentence": "but her wug saw how she felt and told her it was okay .",
+     "guess": "mother"
+    },
+    {
+     "k": 11,
+     "sentence": "she pointed at it and said , \" look , wug , birdie ! \" later that day , lily ' s mom gave her a piece of mint candy .",
+     "guess": "mother"
+    },
+    {
+     "k": 12,
+     "sentence": "lily was so happy to have her favorite jacket back and hugged her wug tightly , feeling quiet and content .",
+     "guess": "mother"
+    },
+    {
+     "k": 13,
+     "sentence": "timmy ' s wug said it was too expensive and they had to leave .",
+     "guess": "mother"
+    },
+    {
+     "k": 14,
+     "sentence": "\" wug , look !",
+     "guess": "mum"
+    },
+    {
+     "k": 15,
+     "sentence": "wug reminded timmy to be patient and wait for things to cool down before eating them .",
+     "guess": "mum"
+    },
+    {
+     "k": 16,
+     "sentence": "timmy ' s eyes grew big and he said \" wug , look !",
+     "guess": "mommy"
+    }
+   ]
+  },
+  {
+   "word": "running",
+   "control_word": "before",
+   "unseen_sentences": 596,
+   "k": {
+    "1": {
+     "rank_median": 17.0,
+     "rank1": 2,
+     "rank_le5": 7,
+     "ranks": [
+      4,
+      31,
+      24,
+      71,
+      14,
+      5,
+      13,
+      7,
+      245,
+      94,
+      1,
+      1,
+      61,
+      122,
+      3,
+      2,
+      5,
+      102,
+      20,
+      106
+     ],
+     "c1_rank_median": 606.0,
+     "c2_rank_median": 506.5
+    },
+    "2": {
+     "rank_median": 2.0,
+     "rank1": 7,
+     "rank_le5": 13,
+     "ranks": [
+      2,
+      1,
+      26,
+      3,
+      2,
+      1,
+      18,
+      14,
+      2,
+      126,
+      1,
+      1,
+      4,
+      12,
+      1,
+      2,
+      1,
+      10,
+      1,
+      80
+     ],
+     "c1_rank_median": 592.5,
+     "c2_rank_median": 416.0
+    },
+    "4": {
+     "rank_median": 1.5,
+     "rank1": 10,
+     "rank_le5": 17,
+     "ranks": [
+      2,
+      2,
+      18,
+      1,
+      1,
+      1,
+      4,
+      1,
+      2,
+      1,
+      1,
+      2,
+      3,
+      1,
+      1,
+      1,
+      1,
+      5,
+      13,
+      12
+     ],
+     "c1_rank_median": 660.0,
+     "c2_rank_median": 452.0
+    },
+    "8": {
+     "rank_median": 1.0,
+     "rank1": 14,
+     "rank_le5": 20,
+     "ranks": [
+      1,
+      1,
+      2,
+      2,
+      1,
+      2,
+      1,
+      1,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      3,
+      2
+     ],
+     "c1_rank_median": 728.5,
+     "c2_rank_median": 544.0
+    },
+    "16": {
+     "rank_median": 1.0,
+     "rank1": 18,
+     "rank_le5": 20,
+     "ranks": [
+      1,
+      1,
+      1,
+      2,
+      1,
+      1,
+      1,
+      1,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "c1_rank_median": 717.0,
+     "c2_rank_median": 492.0
+    },
+    "32": {
+     "rank_median": 1.0,
+     "rank1": 19,
+     "rank_le5": 20,
+     "ranks": [
+      1,
+      1,
+      1,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "c1_rank_median": 690.5,
+     "c2_rank_median": 528.5
+    },
+    "64": {
+     "rank_median": 1.0,
+     "rank1": 20,
+     "rank_le5": 20,
+     "ranks": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "c1_rank_median": 611.0,
+     "c2_rank_median": 536.5
+    }
+   },
+   "m2": {
+    "frames": 60,
+    "unknown": {
+     "js_median": 0.2604927879879203,
+     "top_match": 15
+    },
+    "1": {
+     "js_median": 0.19954254790761777,
+     "top_match": 24
+    },
+    "2": {
+     "js_median": 0.5049552272663598,
+     "top_match": 0
+    },
+    "4": {
+     "js_median": 0.3627573000735669,
+     "top_match": 4
+    },
+    "8": {
+     "js_median": 0.1823841295586648,
+     "top_match": 12
+    },
+    "16": {
+     "js_median": 0.11324188545489944,
+     "top_match": 20
+    },
+    "32": {
+     "js_median": 0.1056486500344018,
+     "top_match": 19
+    },
+    "64": {
+     "js_median": 0.06689263041514616,
+     "top_match": 26
+    }
+   },
+   "game": [
+    {
+     "k": 1,
+     "sentence": "but then , she saw a playful puppy wug around .",
+     "guess": "flew"
+    },
+    {
+     "k": 2,
+     "sentence": "they kept wug for a few minutes , until it was time to go home .",
+     "guess": "looking"
+    },
+    {
+     "k": 3,
+     "sentence": "they saw a squirrel wug up a tree and a butterfly flying by .",
+     "guess": "looking"
+    },
+    {
+     "k": 4,
+     "sentence": "timmy started to cry and his mommy came wug .",
+     "guess": "looking"
+    },
+    {
+     "k": 5,
+     "sentence": "he started wug towards bob and bob ran to get away .",
+     "guess": "running"
+    },
+    {
+     "k": 6,
+     "sentence": "she wanted to win so badly that she kept wug around trying to catch jack .",
+     "guess": "running"
+    },
+    {
+     "k": 7,
+     "sentence": "suddenly , timmy ' s little sister came wug over and told everyone about the monster under timmy ' s bed .",
+     "guess": "running"
+    },
+    {
+     "k": 8,
+     "sentence": "the girl had so much fun wug up the steps and sliding down again .",
+     "guess": "running"
+    },
+    {
+     "k": 9,
+     "sentence": "while he was sleeping , he dreamed about wug and jumping .",
+     "guess": "running"
+    },
+    {
+     "k": 10,
+     "sentence": "they did not see lila and tom wug into the water .",
+     "guess": "running"
+    },
+    {
+     "k": 11,
+     "sentence": "betsy was so happy to have a friend like lily and would always come wug when she heard her clap her hands .",
+     "guess": "running"
+    },
+    {
+     "k": 12,
+     "sentence": "she kept wug and laughing .",
+     "guess": "running"
+    },
+    {
+     "k": 13,
+     "sentence": "thank you , \" lily and sam said , wug back to the starfish .",
+     "guess": "running"
+    },
+    {
+     "k": 14,
+     "sentence": "later that day , the cat saw a mouse wug across the floor .",
+     "guess": "running"
+    },
+    {
+     "k": 15,
+     "sentence": "it was his dad , wug towards him !",
+     "guess": "running"
+    },
+    {
+     "k": 16,
+     "sentence": "timmy ' s mom came wug and took him to the hospital .",
+     "guess": "running"
+    }
+   ]
+  },
+  {
+   "word": "before",
+   "control_word": "important",
+   "unseen_sentences": 1189,
+   "k": {
+    "1": {
+     "rank_median": 42.5,
+     "rank1": 2,
+     "rank_le5": 2,
+     "ranks": [
+      1,
+      48,
+      20,
+      99,
+      8,
+      42,
+      114,
+      99,
+      38,
+      1,
+      195,
+      97,
+      43,
+      11,
+      21,
+      30,
+      41,
+      44,
+      53,
+      94
+     ],
+     "c1_rank_median": 640.0,
+     "c2_rank_median": 306.0
+    },
+    "2": {
+     "rank_median": 26.0,
+     "rank1": 0,
+     "rank_le5": 1,
+     "ranks": [
+      19,
+      16,
+      26,
+      22,
+      11,
+      26,
+      71,
+      32,
+      20,
+      7,
+      100,
+      44,
+      5,
+      15,
+      69,
+      9,
+      61,
+      153,
+      82,
+      171
+     ],
+     "c1_rank_median": 733.5,
+     "c2_rank_median": 284.0
+    },
+    "4": {
+     "rank_median": 18.5,
+     "rank1": 1,
+     "rank_le5": 5,
+     "ranks": [
+      1,
+      19,
+      16,
+      25,
+      2,
+      16,
+      2,
+      24,
+      19,
+      18,
+      3,
+      34,
+      6,
+      48,
+      32,
+      2,
+      22,
+      100,
+      13,
+      46
+     ],
+     "c1_rank_median": 784.0,
+     "c2_rank_median": 351.5
+    },
+    "8": {
+     "rank_median": 2.0,
+     "rank1": 6,
+     "rank_le5": 14,
+     "ranks": [
+      2,
+      2,
+      3,
+      21,
+      1,
+      10,
+      1,
+      1,
+      6,
+      2,
+      1,
+      17,
+      1,
+      7,
+      5,
+      1,
+      2,
+      2,
+      2,
+      10
+     ],
+     "c1_rank_median": 825.0,
+     "c2_rank_median": 483.5
+    },
+    "16": {
+     "rank_median": 1.0,
+     "rank1": 16,
+     "rank_le5": 20,
+     "ranks": [
+      1,
+      1,
+      1,
+      2,
+      1,
+      2,
+      1,
+      1,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "c1_rank_median": 856.5,
+     "c2_rank_median": 427.0
+    },
+    "32": {
+     "rank_median": 1.0,
+     "rank1": 20,
+     "rank_le5": 20,
+     "ranks": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "c1_rank_median": 869.0,
+     "c2_rank_median": 557.5
+    },
+    "64": {
+     "rank_median": 1.0,
+     "rank1": 20,
+     "rank_le5": 20,
+     "ranks": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "c1_rank_median": 841.5,
+     "c2_rank_median": 463.5
+    }
+   },
+   "m2": {
+    "frames": 60,
+    "unknown": {
+     "js_median": 0.1986665166454612,
+     "top_match": 42
+    },
+    "1": {
+     "js_median": 0.18902354711290084,
+     "top_match": 39
+    },
+    "2": {
+     "js_median": 0.22063691503358732,
+     "top_match": 26
+    },
+    "4": {
+     "js_median": 0.19289312525938188,
+     "top_match": 44
+    },
+    "8": {
+     "js_median": 0.1866292851898413,
+     "top_match": 41
+    },
+    "16": {
+     "js_median": 0.12469333688418235,
+     "top_match": 44
+    },
+    "32": {
+     "js_median": 0.12900152692008046,
+     "top_match": 36
+    },
+    "64": {
+     "js_median": 0.11581377807827219,
+     "top_match": 34
+    }
+   },
+   "game": [
+    {
+     "k": 1,
+     "sentence": "lily ' s mother told her that it ' s important to always ask permission wug taking something .",
+     "guess": "before"
+    },
+    {
+     "k": 2,
+     "sentence": "he thanked the old man wug the old man wished him a safe journey and silently left .",
+     "guess": "shook"
+    },
+    {
+     "k": 3,
+     "sentence": "brownie had never seen a bird like that wug .",
+     "guess": "asks"
+    },
+    {
+     "k": 4,
+     "sentence": "mama said , \" let ' s clean it wug we put it up ! \" papa and mama scrubbed the cabinet with soap and water until it was shining like new .",
+     "guess": "before"
+    },
+    {
+     "k": 5,
+     "sentence": "everyone in the village had never seen anything like it wug and they didn ' t believe it could move .",
+     "guess": "tightly"
+    },
+    {
+     "k": 6,
+     "sentence": "he thanked the elevator wug stepping out .",
+     "guess": "tightly"
+    },
+    {
+     "k": 7,
+     "sentence": "this one will pass soon . \" but the hurricane was stronger than wug .",
+     "guess": "before"
+    },
+    {
+     "k": 8,
+     "sentence": "as the bunny was drawn in by this mysterious force , the skull started to vanish wug his eyes .",
+     "guess": "broke"
+    },
+    {
+     "k": 9,
+     "sentence": "they had never been on a plane wug .",
+     "guess": "before"
+    },
+    {
+     "k": 10,
+     "sentence": "she decided it was time to take a rest , so she found a cozy corner and snuggled up \u00e2 \u20ac \u00a6 and wug she knew it , daisy had fallen fast asleep !",
+     "guess": "before"
+    },
+    {
+     "k": 11,
+     "sentence": "you have to ask us wug you use them .",
+     "guess": "before"
+    },
+    {
+     "k": 12,
+     "sentence": "they had more fun with the truck than wug .",
+     "guess": "before"
+    },
+    {
+     "k": 13,
+     "sentence": "timmy was scared because he had never been to the barber wug .",
+     "guess": "before"
+    },
+    {
+     "k": 14,
+     "sentence": "it was different from any other path they had been on wug .",
+     "guess": "before"
+    },
+    {
+     "k": 15,
+     "sentence": "emily always put a collar on max wug they went outside to play .",
+     "guess": "before"
+    },
+    {
+     "k": 16,
+     "sentence": "he looked up at the stars one last time wug going inside and realized he was still so small , just like a star in the night sky .",
+     "guess": "before"
+    }
+   ]
+  }
+ ],
+ "hook": {
+  "word": "puppy",
+  "control_word": "important",
+  "unseen_sentences": 469,
+  "k": {
+   "1": {
+    "rank_median": 137.5,
+    "rank1": 0,
+    "rank_le5": 0,
+    "ranks": [
+     45,
+     174,
+     59,
+     135,
+     104,
+     791,
+     143,
+     168,
+     228,
+     79,
+     27,
+     34,
+     174,
+     225,
+     209,
+     83,
+     730,
+     140,
+     102,
+     77
+    ],
+    "c1_rank_median": 454.0,
+    "c2_rank_median": 358.5
+   },
+   "2": {
+    "rank_median": 118.5,
+    "rank1": 0,
+    "rank_le5": 0,
+    "ranks": [
+     36,
+     173,
+     48,
+     104,
+     133,
+     475,
+     16,
+     276,
+     666,
+     163,
+     11,
+     31,
+     33,
+     337,
+     146,
+     6,
+     204,
+     83,
+     149,
+     23
+    ],
+    "c1_rank_median": 380.0,
+    "c2_rank_median": 471.0
+   },
+   "4": {
+    "rank_median": 28.0,
+    "rank1": 1,
+    "rank_le5": 2,
+    "ranks": [
+     27,
+     94,
+     39,
+     132,
+     335,
+     74,
+     29,
+     20,
+     551,
+     3,
+     6,
+     26,
+     35,
+     15,
+     15,
+     1,
+     91,
+     32,
+     15,
+     11
+    ],
+    "c1_rank_median": 379.0,
+    "c2_rank_median": 503.0
+   },
+   "8": {
+    "rank_median": 8.0,
+    "rank1": 0,
+    "rank_le5": 7,
+    "ranks": [
+     12,
+     50,
+     8,
+     9,
+     47,
+     5,
+     3,
+     13,
+     109,
+     8,
+     10,
+     4,
+     8,
+     6,
+     3,
+     3,
+     27,
+     5,
+     14,
+     3
+    ],
+    "c1_rank_median": 407.5,
+    "c2_rank_median": 489.0
+   },
+   "16": {
+    "rank_median": 3.0,
+    "rank1": 5,
+    "rank_le5": 15,
+    "ranks": [
+     5,
+     8,
+     2,
+     10,
+     2,
+     1,
+     3,
+     1,
+     6,
+     5,
+     7,
+     3,
+     3,
+     3,
+     1,
+     1,
+     7,
+     4,
+     1,
+     2
+    ],
+    "c1_rank_median": 381.0,
+    "c2_rank_median": 362.5
+   },
+   "32": {
+    "rank_median": 1.0,
+    "rank1": 14,
+    "rank_le5": 19,
+    "ranks": [
+     1,
+     3,
+     1,
+     4,
+     1,
+     1,
+     8,
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     1,
+     1,
+     2,
+     2,
+     1,
+     1,
+     1
+    ],
+    "c1_rank_median": 399.5,
+    "c2_rank_median": 349.0
+   },
+   "64": {
+    "rank_median": 1.0,
+    "rank1": 18,
+    "rank_le5": 20,
+    "ranks": [
+     1,
+     2,
+     1,
+     4,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "c1_rank_median": 423.0,
+    "c2_rank_median": 254.5
+   }
+  },
+  "m2": {
+   "frames": 60,
+   "unknown": {
+    "js_median": 0.2050924363570364,
+    "top_match": 43
+   },
+   "1": {
+    "js_median": 0.26272645813793816,
+    "top_match": 25
+   },
+   "2": {
+    "js_median": 0.32980203711161415,
+    "top_match": 27
+   },
+   "4": {
+    "js_median": 0.28306932856209005,
+    "top_match": 31
+   },
+   "8": {
+    "js_median": 0.1890423354584262,
+    "top_match": 41
+   },
+   "16": {
+    "js_median": 0.15422458305933046,
+    "top_match": 42
+   },
+   "32": {
+    "js_median": 0.12189436410224941,
+    "top_match": 45
+   },
+   "64": {
+    "js_median": 0.1096630012597117,
+    "top_match": 45
+   }
+  },
+  "game": [
+   {
+    "k": 1,
+    "sentence": "all the other dogs in the park seemed to have long tails , but the wug had a tiny one .",
+    "guess": "doctor"
+   },
+   {
+    "k": 2,
+    "sentence": "once upon a time , there was a wug living in the park .",
+    "guess": "giant"
+   },
+   {
+    "k": 3,
+    "sentence": "then she saw a wug walking by .",
+    "guess": "giant"
+   },
+   {
+    "k": 4,
+    "sentence": "at that moment a small wug ran up to her and started barking loudly .",
+    "guess": "spider"
+   },
+   {
+    "k": 5,
+    "sentence": "she had a cute wug named max .",
+    "guess": "duck"
+   },
+   {
+    "k": 6,
+    "sentence": "the wug was so happy to meet bob and followed him around the park .",
+    "guess": "spider"
+   },
+   {
+    "k": 7,
+    "sentence": "she started to cry and yell , \" come back wug !",
+    "guess": "spider"
+   },
+   {
+    "k": 8,
+    "sentence": "they searched and searched until they found a man who was looking for his lost wug .",
+    "guess": "spider"
+   },
+   {
+    "k": 9,
+    "sentence": "the bunny and wug spent hours jumping and tumbling around the tube .",
+    "guess": "spider"
+   },
+   {
+    "k": 10,
+    "sentence": "the wug ran back home and told his owner all about his wild adventure .",
+    "guess": "spider"
+   },
+   {
+    "k": 11,
+    "sentence": "sarah and her wug finished their walk safely .",
+    "guess": "spider"
+   },
+   {
+    "k": 12,
+    "sentence": "lily knew she had to help the wug .",
+    "guess": "spider"
+   },
+   {
+    "k": 13,
+    "sentence": "once upon a time , there was a little wug .",
+    "guess": "spider"
+   },
+   {
+    "k": 14,
+    "sentence": "lily and the wug ran as fast as they could , but the bear was too fast .",
+    "guess": "monkey"
+   },
+   {
+    "k": 15,
+    "sentence": "he wanted a wug too , but he did not have a coin .",
+    "guess": "monkey"
+   },
+   {
+    "k": 16,
+    "sentence": "a wug would be fun and friendly .",
+    "guess": "spider"
+   }
+  ]
+ },
+ "readings": {
+  "represented": {
+   "targets_rank_le10_at16": 7,
+   "controls_all_gt100_at16": true,
+   "pass": true
+  },
+  "used": {
+   "targets_js_below_unknown_at64": 8,
+   "pass": true
+  }
+ }
+}

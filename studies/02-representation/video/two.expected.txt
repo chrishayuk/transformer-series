@@ -1,0 +1,3 @@
+running only  [('running', 0.68), ('flying', 0.61), ('swimming', 0.61)]
+forest only   [('field', 0.72), ('bush', 0.72), ('jungle', 0.71)]
+both at once  [('jungle', 0.56), ('building', 0.53), ('running', 0.53), ('field', 0.52), ('pool', 0.51), ('forest', 0.49)]

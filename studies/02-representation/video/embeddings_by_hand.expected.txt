@@ -1,0 +1,10 @@
+cat keeps company with {'chased': 1, 'on': 1, 'sat': 1, 'the': 3}
+cat's weights {'chased': 1.39, 'on': 1.39, 'sat': 1.39, 'the': 0.54}
+cat's embedding [-0.68 -0.03 -1.63]
+cat is nearest to [('dog', 1.0), ('sat', 1.0)]
+lily is nearest to [('tom', 1.0), ('ran', 1.0)]
+ball is nearest to [('kite', 0.92), ('hit', 0.89)]
+a wug is nearest to [('cat', 1.0), ('dog', 1.0)]
+bat is nearest to [('cave', 1.0), ('tree', 1.0), ('flew', 1.0)] in every sentence
+the bird flew with the bat       ('bird', {'bird': 1.0, 'stick': 0.84})
+lily hit the ball with the bat   ('stick', {'bird': 0.9, 'stick': 0.98})

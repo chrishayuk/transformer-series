@@ -1,6 +1,6 @@
 // Checks the study page's arithmetic (web/compute.js) against the Python references in web/data.json.
 import { readFileSync } from "node:fs";
-import { wordVectors, nearest, embedRows, cosine, symmetricEigen } from "../web/compute.js";
+import { wordVectors, nearest, embedRows, cosine, symmetricEigen, foldIn, guesses, predictWith, inContext, cos } from "../web/compute.js";
 
 const web = new URL("../web/", import.meta.url);
 const data = JSON.parse(readFileSync(new URL("data.json", web), "utf8"));
@@ -71,6 +71,57 @@ for (const j of data.jobs) {
   const s = data.identity.summary;
   check(n.filter((x) => x.own_rank === 1).length === s.own_top && n.filter((x) => x.whole_rank === 1).length === s.whole_top,
     `identity: own part top for ${s.own_top}/54, whole vector top for ${s.whole_top}/54`);
+}
+
+// Panel 05 (YOU vs MY AI): the browser's fold-in gives Python's guesses after every sentence (E7, draw 0)
+{
+  const game = JSON.parse(readFileSync(new URL("game.json", web), "utf8"));
+  const buf = readFileSync(new URL(data.embed.file, web));
+  const rows = embedRows(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength), data.embed.rows, data.embed.dims);
+  const index = new Map(data.vocab.map((w, i) => [w, i]));
+  for (const c of game.challenges) {
+    let worst = 0, wrong = [];
+    c.python.forEach((step, k) => {
+      const got = guesses(foldIn(c.sentences.slice(0, k + 1), game, index), rows, game.common, data.vocab, 3);
+      got.forEach(([w, x], j) => { worst = Math.max(worst, Math.abs(x - step.top[j][1])); if (w !== step.top[j][0]) wrong.push(`${k + 1}:${w}≠${step.top[j][0]}`); });
+    });
+    const first = c.python.findIndex((s) => s.top[0][0] === c.word) + 1;
+    check(!wrong.length && worst < 1e-5, `game ${c.word}: ${c.python.length} sentences, guesses match Python (max |diff| ${worst.toExponential(1)}), right from sentence ${first} ${wrong.slice(0, 3).join(" ")}`);
+  }
+  {
+    const u = game.uses, b = readFileSync(new URL(u.file, web));
+    const W = new Float32Array(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength));
+    const c = game.challenges.find((x) => x.word === "important");
+    let worst = 0, wrong = [];
+    for (let k = 1; k <= 6; k++) {
+      const got = predictWith(foldIn(c.sentences.slice(0, k), game, index), u, W, 3), ref = u.python[String(k)];
+      got.forEach(([w, p], j) => { worst = Math.max(worst, Math.abs(p - ref[j][1])); if (w !== ref[j][0]) wrong.push(`${k}:${w}≠${ref[j][0]}`); });
+    }
+    check(!wrong.length && worst < 0.01, `game uses: the browser's next-word prediction matches the engine, 1–6 sentences (max |diff| ${worst.toFixed(4)} points) ${wrong.join(" ")}`);
+  }
+}
+
+// Panel 06 (bat): the browser's in_context gives Python's answers (video/embeddings_by_hand.py)
+{
+  const B = JSON.parse(readFileSync(new URL("bat.json", web), "utf8"));
+  const index = new Map(B.words.map((w, i) => [w, i]));
+  let worst = 0, wrong = [];
+  for (const [sentence, [win, sims]] of Object.entries(B.python)) {
+    const words = sentence.split(" "), r = inContext(words, words.lastIndexOf("bat"), B.vectors, index);
+    const got = { bird: cos(r.rep, B.vectors[index.get("bird")]), stick: cos(r.rep, B.vectors[index.get("stick")]) };
+    for (const w of ["bird", "stick"]) worst = Math.max(worst, Math.abs(got[w] - sims[w]));
+    if ((got.bird >= got.stick ? "bird" : "stick") !== win) wrong.push(sentence);
+  }
+  check(!wrong.length && worst < 0.006, `bat: the browser's in_context matches Python (bird flew: bird; hit the ball: stick; max |diff| ${worst.toFixed(3)}, Python rounds to 2 places) ${wrong.join("; ")}`);
+}
+// Panel 00 (numbers): FR's vocabulary positions and the measured cosines for cat, dog, car
+{
+  const buf = readFileSync(new URL(data.embed.file, web));
+  const rows = embedRows(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength), data.embed.rows, data.embed.dims);
+  const i = (w) => data.vocab.indexOf(w);
+  const c = (a, b) => cosine(rows[i(a)], rows[i(b)]);
+  check([i("cat"), i("dog"), i("car")].join() === "1102,2037,1049" && Math.abs(c("cat", "dog") - 0.954) < 5e-4 && Math.abs(c("cat", "car") - 0.529) < 5e-4 && Math.abs(c("dog", "car") - 0.582) < 5e-4,
+    `numbers: ids cat 1102, dog 2037, car 1049; cosines cat·dog ${c("cat", "dog").toFixed(3)}, cat·car ${c("cat", "car").toFixed(3)}, dog·car ${c("dog", "car").toFixed(3)}`);
 }
 
 if (failures) { console.error(`${failures} check(s) failed`); process.exit(1); }

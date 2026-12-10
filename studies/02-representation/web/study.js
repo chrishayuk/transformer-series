@@ -1,17 +1,19 @@
 // A word is not its representation: an interactive study. No framework.
 //
-//   mountStudy(host, { panels = ["company", "learned", "play", "identity"], theme = "auto" })
+//   mountStudy(host, { panels = ["company", "learned", "play", "identity", "game"], theme = "auto", cinema = false })
 //
 // company runs python/embeddings.py's recipe in the browser (compute.js) on a corpus you can edit.
 // learned reads Q-LM FR's real word vectors (fr-embed.f32). play and identity draw recorded values
 // from FR (data.json, written by web/export.py). tests/verify.mjs checks the browser's arithmetic
 // against Python's.
 
-import { wordVectors, nearest, embedRows, cosine } from "./compute.js";
+import { wordVectors, nearest, embedRows, cosine, foldIn, guesses, predictWith, inContext, cos } from "./compute.js";
 
 const here = (f) => new URL(f, import.meta.url);
 let dataP = null;
 const data = () => (dataP ??= fetch(here("data.json")).then((r) => r.json()));
+let gameP = null;
+const game = () => (gameP ??= fetch(here("game.json")).then((r) => r.json()));
 let embedP = null;
 const embeds = () => (embedP ??= Promise.all([data(), fetch(here("fr-embed.f32")).then((r) => r.arrayBuffer())])
   .then(([d, buf]) => embedRows(buf, d.embed.rows, d.embed.dims)));
@@ -244,11 +246,183 @@ function identityPanel() {
     el("p", { class: "fr-note" }, "Measured: Q-LM FR's readout, its read part applied to each name's word vector (the push a read with all attention on that name adds), over the 54 names of the name-recall test. Recorded by web/export.py; experiments/results-E3-E6.md (E6)."));
 }
 
-const PANELS = { company: companyPanel, learned: learnedPanel, play: playPanel, identity: identityPanel };
+// ---------- 05 / you vs my AI: the hidden word ----------
+// TinyStories' tokens, joined for reading only (the computation uses the tokens): "it ' s" -> "it's", "home ." -> "home."
+const tidy = (t) => t.replace(/ ' (s|t|ll|re|ve|d|m)\b/g, "'$1").replace(/ ([.,!?;:])/g, "$1").replace(/" (.*?) "/g, "“$1”");
+const CHALLENGES = [["running", "Challenge 1"], ["important", "Challenge 2"], ["puppy", "Bonus: a slow one"]];
+let readoutP = null;
+let batP = null;
+const batData = () => (batP ??= fetch(here("bat.json")).then((r) => r.json()));
+function gamePanel(opts = {}) {
+  const cinema = !!opts.cinema;
+  const state = { word: "running", k: 1, revealed: false, guess: "", guessAt: 0, uses: "never", usesShown: false };
+  const stage = el("div", { class: "fr-game" });
+  let G = null, rows = null, index = null, vocab = null, W = null;
+  // the made-up word in gold, whatever punctuation tidy() has joined to it ("wug." -> <wug>.)
+  const mark = (text) => tidy(text).split(" ").map((w, i) => [i ? " " : "", w.startsWith(G.new) ? [el("strong", { class: "fr-wug" }, "wug"), w.slice(G.new.length)] : w]).flat(2);
+  const same = (a, b) => a.trim().toLowerCase() === b;
 
-export function mountStudy(host, { panels, theme = "auto" } = {}) {
+  function update() {
+    if (!G) return;
+    const c = G.challenges.find((x) => x.word === state.word);
+    const shown = c.sentences.slice(0, state.k);
+    const top = guesses(foldIn(shown, G, index), rows, G.common, vocab, 3);
+    const first = c.python.findIndex((s) => s.top[0][0] === c.word) + 1;
+    const aiRight = top[0][0] === c.word;
+    const you = el("input", { class: "fr-text fr-your", "aria-label": "your guess", placeholder: "type your guess", value: state.guess,
+      oninput: (e) => { state.guess = e.target.value; state.guessAt = state.guess ? state.k : 0; youAt.textContent = state.guessAt ? `at clue ${state.guessAt}` : ""; } });
+    const youAt = el("p", { class: "fr-hint" }, state.guessAt ? `at clue ${state.guessAt}` : "");
+    const clues = cinema
+      ? el("div", { class: "fr-clue-now" }, el("p", { class: "fr-label" }, `CLUE ${state.k} OF ${c.sentences.length}`), el("p", { class: "fr-clue-text" }, mark(shown[shown.length - 1])))
+      : el("ol", { class: "fr-clues" }, shown.map((t, i) => el("li", { class: i === shown.length - 1 ? "new" : "" }, mark(t))));
+    const youRight = state.revealed && state.guess && same(state.guess, c.word);
+    const take = cinema && state.revealed;   // cinema: the reveal takes the stage
+    const usesNext = c.word === "important";
+    stage.replaceChildren(...[
+      take ? null : el("p", { class: "fr-game-title" }, "What's the hidden word?"),
+      take ? null : clues,
+      take ? null : el("div", { class: "fr-versus" },
+        el("div", { class: "fr-you" + (youRight ? " right" : "") }, el("p", { class: "fr-label" }, "YOUR GUESS"), you, youAt),
+        el("div", { class: "fr-ai" + (state.revealed ? (aiRight ? " right" : " wrong") : "") },
+          el("p", { class: "fr-label" }, `MY AI'S GUESS · ${shown.length} SENTENCE${shown.length > 1 ? "S" : ""}`),
+          el("p", { class: "fr-ai-word" }, top[0][0]), el("p", { class: "fr-hint" }, `then ${top[1][0]}, ${top[2][0]}`))),
+      take ? null : el("div", { class: "fr-row" },
+        el("button", { type: "button", class: "fr-button", disabled: state.k >= c.sentences.length, onclick: () => { state.k += 1; update(); } }, "Next clue →"),
+        el("button", { type: "button", class: "fr-button fr-primary", disabled: state.revealed, onclick: () => { state.revealed = true; update(); } }, "Reveal"),
+        el("button", { type: "button", class: "fr-button fr-quiet", onclick: () => { Object.assign(state, { k: 1, revealed: false, guess: "", guessAt: 0, uses: "never", usesShown: false }); update(); } }, "Start again")),
+      state.revealed && !(take && state.usesShown) ? el("div", { class: "fr-answer" }, el("p", { class: "fr-label" }, "THE HIDDEN WORD"), el("p", { class: "fr-answer-word" }, c.word),
+        el("p", {}, `My AI's first guess is right from sentence ${first}.`, state.guessAt ? ` You guessed “${state.guess}” at clue ${state.guessAt}.` : "")) : null,
+      take ? el("div", { class: "fr-row" },
+        usesNext && !state.usesShown ? el("button", { type: "button", class: "fr-button fr-primary", onclick: () => { state.usesShown = true; update(); } }, "Can it use it? →") : null,
+        el("button", { type: "button", class: "fr-button fr-quiet", onclick: () => { Object.assign(state, { k: 1, revealed: false, guess: "", guessAt: 0, uses: "never", usesShown: false }); update(); } }, "Start again")) : null,
+      state.revealed && usesNext && (!cinema || state.usesShown) ? usesBox(c) : null,
+      cinema ? null : el("details", { class: "fr-note" }, el("summary", {}, "How it works, and how often it gets it"),
+        el("p", {}, "No neural network. Each guess is the common word whose vector is closest to one counted from these sentences: panel 01's count, weight and squeeze, against Q-LM FR's own 100,000 training sentences. Computed live in your browser; tests/verify.mjs checks it against Python after every sentence."),
+        el("p", {}, `The sentences are E7's registered draw 0 (experiments/protocol-E7.md). These three words were picked after E7's frozen run, for the screen. Over 20 random draws, ${c.word} is the first guess after 8 sentences in ${c.rank1_of_20[8]} of 20, after 16 in ${c.rank1_of_20[16]}, after 64 in ${c.rank1_of_20[64]}. Over E7's eight registered words, 7 had a median rank in the top ten after 16 sentences; john never came first.`))].filter(Boolean));
+  }
+  function usesBox(c) {
+    const u = G.uses;
+    const taughtK = c.sentences.length;
+    const live = state.uses === "taught" ? predictWith(foldIn(c.sentences.slice(0, taughtK), G, index), u, W, 3) : null;
+    const shown = state.uses === "never" ? u.untaught : state.uses === "taught" ? live : u.real;
+    const kind = state.uses === "taught" ? LIVE : RECORDED;
+    return el("div", { class: "fr-uses" },
+      el("p", { class: "fr-game-title" }, "Can it use the new word?"),
+      el("p", { class: "fr-clue-text" }, "“", mark(u.frame), " …”"),
+      choice([["never", "Never taught"], ["taught", `Taught, ${taughtK} sentences`], ["real", "The real word"]], state.uses, (v) => { state.uses = v; update(); }),
+      el("div", { class: "fr-predict" }, el("p", { class: "fr-label" }, "WHAT COMES NEXT"), el("p", { class: "fr-ai-word" + (state.uses !== "never" && shown[0][0] === u.real[0][0] ? " fr-match" : "") }, shown[0][0]),
+        el("p", { class: "fr-hint" }, `${shown[0][1].toFixed(1)}% · then ${shown[1][0]} ${shown[1][1].toFixed(1)}%, ${shown[2][0]} ${shown[2][1].toFixed(1)}%`)),
+      badge(kind),
+      cinema ? null : el("p", { class: "fr-note" }, "Q-LM FR's whole next-word prediction. Taught: only the made-up word's vector changes (its address and role stay the unknown word's); computed in your browser from FR's readout, which is linear in that vector. Never taught and the real word: recorded from the engine (experiments/e7/predict.py). A selected example: over 60 sentences, teaching from 6 sentences fixes the top word in 27."));
+  }
+  Promise.all([game(), embeds(), data()]).then(async ([g, r, d]) => {
+    G = g; rows = r; vocab = d.vocab; index = new Map(d.vocab.map((w, i) => [w, i]));
+    W = new Float32Array(await (readoutP ??= fetch(here(g.uses.file)).then((x) => x.arrayBuffer())));
+    update();
+  });
+  const keys = (e) => { if (e.target.tagName !== "INPUT" && (e.key === "ArrowRight" || e.key === " ")) { e.preventDefault(); const c = G?.challenges.find((x) => x.word === state.word); if (c && state.k < c.sentences.length) { state.k += 1; update(); } } };
+  return el("section", { class: "fr-panel" + (cinema ? " fr-cinema" : ""), "data-panel": "game", tabindex: "0", onkeydown: keys },
+    el("p", { class: "fr-label" }, "05 / YOU vs MY AI"), cinema ? null : badge(LIVE),
+    cinema ? el("p", { class: "fr-cinema-strap" }, "NO NEURAL NETWORKS. Just counting.") :
+      el("p", { class: "fr-lede" }, "I've hidden a word in some children's stories and replaced it with a made-up one. Neither you nor my AI knows what it is. One sentence at a time: who works it out first?"),
+    choice(CHALLENGES.map(([w, l]) => [w, l]), state.word, (w) => { Object.assign(state, { word: w, k: 1, revealed: false, guess: "", guessAt: 0, uses: "never", usesShown: false }); update(); }),
+    stage);
+}
+
+// ---------- 00 / words as numbers ----------
+function numbersPanel() {
+  const state = { view: "ids", words: ["cat", "dog", "car"] };
+  const out = el("div");
+  const inputs = state.words.map((w, j) => el("input", { class: "fr-text fr-short", value: w, "aria-label": `word ${j + 1}`,
+    onchange: (e) => { state.words[j] = e.target.value.trim().toLowerCase(); update(); } }));
+  const grid = (words, f, fmt) => el("table", { class: "fr-grid" },
+    el("tr", {}, el("th", {}), words.map((w) => el("th", {}, w))),
+    words.map((a, i) => el("tr", {}, el("th", {}, a), words.map((b, j) => {
+      const x = f(i, j);
+      return el("td", { class: i === j ? "same" : "", style: i === j ? "" : `background:color-mix(in srgb, var(--fr-find) ${Math.round(Math.max(0, Math.min(1, x)) * 45)}%, var(--fr-card))` }, fmt(x));
+    }))));
+  async function update() {
+    const [d, rows] = await Promise.all([data(), embeds()]);
+    const ids = state.words.map((w) => d.vocab.indexOf(w));
+    const missing = state.words.filter((w, j) => ids[j] < 0);
+    if (missing.length) { out.replaceChildren(el("p", { class: "fr-problem" }, `Not in the model's ${d.vocab.length.toLocaleString()}-word vocabulary: ${missing.join(", ")}.`)); return; }
+    const W = state.words;
+    if (state.view === "ids") {
+      const far = (i, j) => Math.abs(ids[i] - ids[j]);
+      const m = Math.max(...W.flatMap((_, i) => W.map((_, j) => far(i, j)))) || 1;
+      const closest = W.map((_, j) => j).filter((j) => j !== 0).sort((a, b) => far(0, a) - far(0, b))[0];
+      out.replaceChildren(
+        el("div", { class: "fr-ids" }, W.map((w, j) => el("div", {}, el("p", { class: "fr-label" }, w), el("p", { class: "fr-ai-word" }, String(ids[j]))))),
+        el("p", { class: "fr-label" }, "HOW FAR APART ARE THE NUMBERS?"), grid(W, (i, j) => 1 - far(i, j) / m, (x) => ""),
+        el("p", { class: "fr-hint" }, W.map((a, i) => W.slice(i + 1).map((b, k) => `${a}–${b}: ${far(i, i + 1 + k)}`)).flat().join(" · ")),
+        el("p", { class: "fr-lede" }, `Each word's number in my model's vocabulary, which is in alphabetical order. By these numbers, ${W[closest]} is the closest word to ${W[0]}. The numbers say which word it is, and nothing about it.`));
+    } else if (state.view === "onehot") {
+      out.replaceChildren(
+        el("div", { class: "fr-ids" }, W.map((w, j) => el("div", {}, el("p", { class: "fr-label" }, w),
+          el("p", { class: "fr-hint" }, `${d.vocab.length.toLocaleString()} slots: a 1 in slot ${ids[j]}, 0 everywhere else`)))),
+        el("p", { class: "fr-label" }, "SIMILARITY"), grid(W, (i, j) => (i === j ? 1 : 0), (x) => x.toFixed(3)),
+        el("p", { class: "fr-lede" }, "One slot per word. Now every word is a list of numbers, but no two different words share a slot, so every pair has a similarity of zero. Cat is as different from dog as it is from car."));
+    } else {
+      out.replaceChildren(
+        el("div", { class: "fr-ids" }, W.map((w, j) => el("div", {}, el("p", { class: "fr-label" }, w), strip(rows[ids[j]])))),
+        el("p", { class: "fr-label" }, "SIMILARITY"), grid(W, (i, j) => cosine(rows[ids[i]], rows[ids[j]]), f3),
+        el("p", { class: "fr-lede" }, "64 numbers per word, learned from the company each word keeps. Words used in similar places point in similar directions, so now the numbers say something about the word."));
+    }
+  }
+  data().then(update);
+  return el("section", { class: "fr-panel", "data-panel": "numbers" },
+    el("p", { class: "fr-label" }, "00 / WORDS AS NUMBERS"), badge(LIVE),
+    el("p", { class: "fr-lede" }, "A model doesn't see words; it sees numbers. Three ways to choose them, for the same three words. Change the words if you like."),
+    el("div", { class: "fr-row" }, inputs),
+    choice([["ids", "1 / A number each"], ["onehot", "2 / A slot each"], ["embed", "3 / An embedding"]], state.view, (v) => { state.view = v; update(); }),
+    out,
+    el("p", { class: "fr-note" }, "Measured: the numbers are Q-LM FR's vocabulary positions and its word vectors (fr-embed.f32); similarity is cosine (1: pointing the same way; 0: not lined up at all), computed in your browser."));
+}
+
+// ---------- 06 / the same word, in context ----------
+const BAT_SENTENCES = ["the bird flew with the bat", "lily hit the ball with the bat"];
+function batPanel() {
+  const state = { text: BAT_SENTENCES[0] };
+  const out = el("div");
+  const input = el("input", { class: "fr-text fr-wide", value: state.text, "aria-label": "a sentence ending in bat",
+    onkeydown: (e) => { if (e.key === "Enter") { state.text = e.target.value.trim().toLowerCase(); update(); } } });
+  async function update() {
+    const B = await batData();
+    const index = new Map(B.words.map((w, i) => [w, i]));
+    const words = state.text.split(/\s+/).filter(Boolean);
+    const i = words.lastIndexOf("bat");
+    const unknown = [...new Set(words.slice(0, Math.max(i, 0)).filter((w) => !index.has(w)))];
+    if (i < 0) { out.replaceChildren(el("p", { class: "fr-problem" }, "Put “bat” in the sentence: it reads the words before the last bat.")); return; }
+    const r = inContext(words, i, B.vectors, index);
+    if (!r.before.length) { out.replaceChildren(el("p", { class: "fr-problem" }, "No words before bat that the twelve sentences know, so there's nothing to read.")); return; }
+    const v = B.vectors[index.get("bat")], bird = B.vectors[index.get("bird")], stick = B.vectors[index.get("stick")];
+    const now = { bird: cos(r.rep, bird), stick: cos(r.rep, stick) }, alone = { bird: cos(v, bird), stick: cos(v, stick) };
+    const win = now.bird >= now.stick ? "bird" : "stick";
+    out.replaceChildren(
+      el("p", { class: "fr-clue-text" }, words.map((w, j) => [j ? " " : "", j === i ? el("strong", { class: "fr-wug" }, w) : j < i ? w : el("span", { class: "fr-mute" }, w)]).flat()),
+      el("p", { class: "fr-label" }, "WHAT ATTENTION READS: THE WORDS BEFORE BAT"),
+      bars(r.before.map((w, j) => [w, r.weights[j]]), { fmt: pct }),
+      el("div", { class: "fr-three" },
+        el("div", {}, el("p", { class: "fr-label" }, "BAT ALONE (ITS EMBEDDING)"), bars([["bird", alone.bird], ["stick", alone.stick]])),
+        el("div", {}, el("p", { class: "fr-label" }, "BAT + WHAT IT READ"), bars([["bird", now.bird], ["stick", now.stick]])),
+        el("div", { class: "fr-ai right" }, el("p", { class: "fr-label" }, "THIS BAT IS MORE LIKE"), el("p", { class: "fr-ai-word" }, win))),
+      ...(unknown.length ? [el("p", { class: "fr-hint" }, `Skipped (not in the twelve sentences): ${unknown.join(", ")}.`)] : []));
+  }
+  const section = el("section", { class: "fr-panel", "data-panel": "bat" },
+    el("p", { class: "fr-label" }, "06 / THE SAME WORD, IN CONTEXT"), badge(LIVE),
+    el("p", { class: "fr-lede" }, "Bat has one embedding, built from twelve short sentences, and alone it sits with the flying bat. Add what attention reads from the words before it, and the sentence decides. Pick a sentence, or write one ending in bat."),
+    choice(BAT_SENTENCES.map((t) => [t, t]), state.text, (t) => { state.text = t; input.value = t; update(); }),
+    el("div", { class: "fr-row" }, input), out,
+    el("p", { class: "fr-note" }, "Computed in your browser, from video/embeddings_by_hand.py's embeddings (3 numbers per word, bat.json) and episode one's attention: the word's own numbers are the query, and the words before it are the keys and the values. Like a language model reading left to right, it can't see ahead. Simplified: a transformer learns separate queries, keys and values, and its attention also looks at the word itself."));
+  batData().then(update);
+  return section;
+}
+
+const PANELS = { numbers: numbersPanel, company: companyPanel, learned: learnedPanel, play: playPanel, identity: identityPanel, bat: batPanel, game: gamePanel };
+
+export function mountStudy(host, { panels, theme = "auto", cinema = false } = {}) {
   const chosen = (panels ?? Object.keys(PANELS)).filter((p) => PANELS[p]);
-  const root = el("div", { class: "fr" + (theme === "light" ? " fr-light" : "") }, chosen.map((p) => PANELS[p]()));
+  const root = el("div", { class: "fr" + (theme === "light" ? " fr-light" : "") }, chosen.map((p) => PANELS[p]({ cinema })));
   host.replaceChildren(root);
   return { destroy: () => host.replaceChildren() };
 }
