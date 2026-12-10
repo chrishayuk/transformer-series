@@ -82,3 +82,41 @@ export function embedRows(buffer, rows, dims) {
   if (f.length !== rows * dims) throw new Error(`fr-embed.f32 has ${f.length} numbers, expected ${rows * dims}`);
   return Array.from({ length: rows }, (_, i) => f.subarray(i * dims, (i + 1) * dims));
 }
+
+// E7's fold-in (experiments/e7/foldin.py), line for line, over the basis columns game.json ships: count the new word's
+// company (offsets -2, -1, +1, +2, with sentence start and end), weight it by PPMI against the training corpus's own
+// statistics, project with FR's SVD context basis (S^-1/2 applied), scale to length 1. Nothing is trained.
+export function foldIn(sentences, game, index) {
+  const { V, V2, offsets, tot, columns, pc, basis } = game;
+  const START = V + 1, END = V, unk = index.get("<unk>");
+  const at = new Map(columns.map((c, j) => [c, j]));
+  const cnt = new Float64Array(columns.length);
+  let n = 0;
+  for (const s of sentences) {
+    const seq = [START, START, ...s.trim().split(/\s+/).map((w) => (w === game.new ? -1 : index.get(w) ?? unk)), END, END];
+    for (let i = 2; i < seq.length - 2; i++) {
+      if (seq[i] !== -1) continue;
+      offsets.forEach((o, oi) => {
+        const c = seq[i + o];
+        if (c < 0) return;                                  // the new word as its own context: no column
+        const j = at.get(oi * V2 + c);
+        if (j === undefined) throw new Error(`context column ${oi * V2 + c} is not in game.json`);
+        cnt[j] += 1; n += 1;
+      });
+    }
+  }
+  const pw = n / tot, dims = basis[0].length, v = new Float64Array(dims);
+  cnt.forEach((c, j) => {
+    if (c > 0 && pc[j] > 0) {
+      const pmi = Math.log(c / tot / (pw * pc[j]));
+      if (pmi > 0) for (let d = 0; d < dims; d++) v[d] += pmi * basis[j][d];
+    }
+  });
+  const norm = Math.hypot(...v);
+  return norm > 0 ? v.map((x) => x / norm) : v;
+}
+
+// The model's guesses for a folded vector: the common words whose (unit) vectors are closest.
+export function guesses(v, rows, common, vocab, n = 3) {
+  return common.map((i) => [vocab[i], rows[i].reduce((a, x, d) => a + x * v[d], 0)]).sort((a, b) => b[1] - a[1]).slice(0, n);
+}

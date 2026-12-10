@@ -6,5 +6,6 @@
 <script type="module">
 import { mountStudy } from "./study.js";
 const p = new URLSearchParams(location.search).get("panel");
-mountStudy(document.getElementById("app"), { panels: p ? p.split(",") : undefined, theme: "light" });
+const q = new URLSearchParams(location.search);
+mountStudy(document.getElementById("app"), { panels: p ? p.split(",") : undefined, theme: "light", cinema: q.has("cinema") });
 </script></body></html>

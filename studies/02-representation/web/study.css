@@ -189,3 +189,27 @@
 .fr .fr-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2em; margin: 1em 0; }
 .fr .fr-steps .fr-hint { display: block; margin: 0 0 .5em; }
 @media (max-width: 720px) { .fr .fr-steps { grid-template-columns: 1fr; } }
+
+/* panel 05: you vs my AI */
+.fr .fr-game-title { font: 600 1.5em/1.2 var(--fr-sans, inherit); margin: .6em 0; }
+.fr .fr-wug { color: var(--fr-accent); }
+.fr .fr-clues { margin: 0 0 1em 1.2em; padding: 0; }
+.fr .fr-clues li { margin: .3em 0; color: var(--fr-mute); }
+.fr .fr-clues li.new { color: var(--fr-ink); }
+.fr .fr-versus { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2em; margin: 1em 0; }
+.fr .fr-versus > div { border: 1px solid var(--fr-rule); border-radius: 8px; padding: .8em 1em; background: var(--fr-card); }
+.fr .fr-ai-word { font: 700 2.2em/1.1 var(--fr-mono); margin: .2em 0; }
+.fr .fr-ai.right { border-color: var(--fr-find); }
+.fr .fr-ai.right .fr-ai-word { color: var(--fr-find); }
+.fr .fr-your { width: 100%; font-size: 1.4em; }
+.fr .fr-button { font: 13px var(--fr-mono); padding: 6px 12px; border: 1px solid var(--fr-rule); border-radius: 6px; background: var(--fr-card); color: var(--fr-ink); cursor: pointer; margin-right: .5em; }
+.fr .fr-button[disabled] { opacity: .4; cursor: default; }
+.fr .fr-quiet { color: var(--fr-mute); }
+.fr .fr-answer { font-size: 1.2em; margin: .8em 0; }
+.fr .fr-uses { margin-top: 1em; }
+.fr .fr-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1em; }
+.fr .fr-cinema { font-size: 1.35em; }
+.fr .fr-cinema .fr-clues li { font-size: 1.1em; }
+.fr .fr-cinema .fr-ai-word { font-size: 3em; }
+.fr .fr-cinema-strap { font: 600 13px var(--fr-mono); letter-spacing: .08em; color: var(--fr-accent); }
+@media (max-width: 720px) { .fr .fr-versus, .fr .fr-three { grid-template-columns: 1fr; } }
