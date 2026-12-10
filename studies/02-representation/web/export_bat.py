@@ -8,6 +8,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 with contextlib.redirect_stdout(io.StringIO()):
     g = runpy.run_path(os.path.join(HERE, "..", "video", "embeddings_by_hand.py"))
 out = {"corpus": g["corpus"], "words": g["words"], "vectors": [[float(x) for x in v] for v in g["vectors"]],
-       "python": {s: g["bird_or_stick"](g["in_context"](s, "bat")) for s in ["into the cave flew the bat", "lily hit the ball with the bat"]}}
+       "python": {s: g["bird_or_stick"](g["in_context"](s, "bat")) for s in ["the bird flew with the bat", "lily hit the ball with the bat"]}}
 json.dump(out, open(os.path.join(HERE, "bat.json"), "w"), indent=0)
 print(out["python"])

@@ -112,7 +112,7 @@ for (const j of data.jobs) {
     for (const w of ["bird", "stick"]) worst = Math.max(worst, Math.abs(got[w] - sims[w]));
     if ((got.bird >= got.stick ? "bird" : "stick") !== win) wrong.push(sentence);
   }
-  check(!wrong.length && worst < 0.006, `bat: the browser's in_context matches Python (cave: bird; ball: stick; max |diff| ${worst.toFixed(3)}, Python rounds to 2 places) ${wrong.join("; ")}`);
+  check(!wrong.length && worst < 0.006, `bat: the browser's in_context matches Python (bird flew: bird; hit the ball: stick; max |diff| ${worst.toFixed(3)}, Python rounds to 2 places) ${wrong.join("; ")}`);
 }
 // Panel 00 (numbers): FR's vocabulary positions and the measured cosines for cat, dog, car
 {

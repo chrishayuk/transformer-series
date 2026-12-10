@@ -380,7 +380,7 @@ function numbersPanel() {
 }
 
 // ---------- 06 / the same word, in context ----------
-const BAT_SENTENCES = ["into the cave flew the bat", "lily hit the ball with the bat"];
+const BAT_SENTENCES = ["the bird flew with the bat", "lily hit the ball with the bat"];
 function batPanel() {
   const state = { text: BAT_SENTENCES[0] };
   const out = el("div");

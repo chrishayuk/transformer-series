@@ -84,5 +84,5 @@ def bird_or_stick(v):
     sims = {w: float(v @ vectors[index[w]] / (np.linalg.norm(v) * np.linalg.norm(vectors[index[w]]))) for w in ("bird", "stick")}
     return max(sims, key=sims.get), {w: round(x, 2) for w, x in sims.items()}
 
-for sentence in ["into the cave flew the bat", "lily hit the ball with the bat"]:
+for sentence in ["the bird flew with the bat", "lily hit the ball with the bat"]:
     print(f"{sentence:32}", bird_or_stick(in_context(sentence, "bat")))

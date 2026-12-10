@@ -6,5 +6,5 @@ lily is nearest to [('tom', 1.0), ('ran', 1.0)]
 ball is nearest to [('kite', 0.92), ('hit', 0.89)]
 a wug is nearest to [('cat', 1.0), ('dog', 1.0)]
 bat is nearest to [('cave', 1.0), ('tree', 1.0), ('flew', 1.0)] in every sentence
-into the cave flew the bat       ('bird', {'bird': 1.0, 'stick': 0.82})
+the bird flew with the bat       ('bird', {'bird': 1.0, 'stick': 0.84})
 lily hit the ball with the bat   ('stick', {'bird': 0.9, 'stick': 0.98})
