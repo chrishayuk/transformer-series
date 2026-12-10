@@ -1,0 +1,119 @@
+{
+ "engine_revision": "e955b97ae98ab450fd3820645c606a5982d64974",
+ "I1": {
+  "rank_E": 54,
+  "rank_R": 53,
+  "cos_to_mean": {
+   "min": 0.4355298087106745,
+   "median": 0.914204748336131
+  },
+  "own_share": {
+   "min": 0.2873346627862978,
+   "median": 0.40649392791364114
+  },
+  "lily_r_nearest": "sam",
+  "nearest_r": {
+   "alex": "sammy",
+   "alice": "sophie",
+   "amy": "lisa",
+   "andy": "ducky",
+   "anna": "ben",
+   "bella": "grace",
+   "ben": "sam",
+   "benny": "timmy",
+   "billy": "jack",
+   "bob": "joe",
+   "bobby": "polly",
+   "daisy": "jane",
+   "ducky": "remy",
+   "emily": "mary",
+   "emma": "lisa",
+   "fin": "remy",
+   "fluffy": "tweetie",
+   "fred": "polly",
+   "freddy": "remy",
+   "grace": "lisa",
+   "jack": "john",
+   "jake": "tim",
+   "jane": "sarah",
+   "jill": "sue",
+   "joe": "bob",
+   "john": "jack",
+   "kitty": "tweety",
+   "lily": "sam",
+   "lisa": "alice",
+   "lucy": "sarah",
+   "mary": "emily",
+   "max": "tom",
+   "mia": "sue",
+   "mittens": "remy",
+   "molly": "sally",
+   "nemo": "freddy",
+   "pete": "emma",
+   "polly": "fred",
+   "remy": "freddy",
+   "rosie": "remy",
+   "sally": "lucy",
+   "sam": "tom",
+   "sammy": "alex",
+   "sarah": "jane",
+   "sophie": "alice",
+   "spot": "fluffy",
+   "sue": "mia",
+   "susie": "alice",
+   "teddy": "fluffy",
+   "tim": "tom",
+   "timmy": "tim",
+   "tom": "sam",
+   "tweetie": "tweety",
+   "tweety": "tweetie"
+  }
+ },
+ "I2_whole_vector": {
+  "top": 0,
+  "of": 54,
+  "S": 0.49119331050486525,
+  "S_ci": [
+   0.19271496358787135,
+   0.8083783379010614
+  ]
+ },
+ "I3_own_part": {
+  "top": 3,
+  "of": 54,
+  "S": 0.49119331050486537,
+  "S_ci": [
+   0.33247674086948475,
+   0.665686910443611
+  ]
+ },
+ "I4_shared_push": {
+  "sd_over_names": 0.9432232571265995,
+  "top5": [
+   [
+    "max",
+    2.754
+   ],
+   [
+    "jill",
+    2.431
+   ],
+   [
+    "sue",
+    2.308
+   ],
+   [
+    "sammy",
+    2.251
+   ],
+   [
+    "timmy",
+    1.952
+   ]
+  ]
+ },
+ "readings": {
+  "identity_present": true,
+  "identity_used": false
+ }
+}
