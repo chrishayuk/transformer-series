@@ -256,7 +256,8 @@ function gamePanel(opts = {}) {
   const state = { word: "running", k: 1, revealed: false, guess: "", guessAt: 0, uses: "never", usesShown: false };
   const stage = el("div", { class: "fr-game" });
   let G = null, rows = null, index = null, vocab = null, W = null;
-  const mark = (text) => tidy(text).split(" ").map((w, i) => [i ? " " : "", w === G.new ? el("strong", { class: "fr-wug" }, "wug") : w]).flat();
+  // the made-up word in gold, whatever punctuation tidy() has joined to it ("wug." -> <wug>.)
+  const mark = (text) => tidy(text).split(" ").map((w, i) => [i ? " " : "", w.startsWith(G.new) ? [el("strong", { class: "fr-wug" }, "wug"), w.slice(G.new.length)] : w]).flat(2);
   const same = (a, b) => a.trim().toLowerCase() === b;
 
   function update() {
@@ -305,7 +306,7 @@ function gamePanel(opts = {}) {
     const kind = state.uses === "taught" ? LIVE : RECORDED;
     return el("div", { class: "fr-uses" },
       el("p", { class: "fr-game-title" }, "Can it use the new word?"),
-      el("p", { class: "fr-clue-text" }, "“", tidy(u.frame).split(" ").map((w, i) => [i ? " " : "", w === G.new ? el("strong", { class: "fr-wug" }, "wug") : w]).flat(), " …”"),
+      el("p", { class: "fr-clue-text" }, "“", mark(u.frame), " …”"),
       choice([["never", "Never taught"], ["taught", `Taught, ${taughtK} sentences`], ["real", "The real word"]], state.uses, (v) => { state.uses = v; update(); }),
       el("div", { class: "fr-predict" }, el("p", { class: "fr-label" }, "WHAT COMES NEXT"), el("p", { class: "fr-ai-word" + (state.uses !== "never" && shown[0][0] === u.real[0][0] ? " fr-match" : "") }, shown[0][0]),
         el("p", { class: "fr-hint" }, `${shown[0][1].toFixed(1)}% · then ${shown[1][0]} ${shown[1][1].toFixed(1)}%, ${shown[2][0]} ${shown[2][1].toFixed(1)}%`)),

@@ -193,7 +193,8 @@
 /* panel 05: you vs my AI */
 .fr .fr-game-title { font: 600 1.5em/1.2 var(--fr-sans, inherit); margin: .6em 0; }
 .fr .fr-wug { color: var(--fr-accent); }
-.fr .fr-clues { margin: 0 0 1em 1.2em; padding: 0; }
+.fr .fr-clues { margin: 0 0 1em 1.4em; padding: 0; list-style: decimal; }
+.fr .fr-clues li { display: list-item; }
 .fr .fr-clues li { margin: .3em 0; color: var(--fr-mute); }
 .fr .fr-clues li.new { color: var(--fr-ink); }
 .fr .fr-versus { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2em; margin: 1em 0; }
