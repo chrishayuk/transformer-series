@@ -38,6 +38,15 @@ const close = (a, b, tol) => Math.abs(a - b) <= tol;
   check(b[0] === "park" && b.slice(1).includes("lily") && b.slice(1).includes("tom"), `"wug ran to the park": wug → ${b.join(", ")}`);
 }
 
+// Panel 01's count → weight → squeeze (video part 3.1): "the" is cat's commonest neighbour and its weakest weight
+{
+  const t = wordVectors(data.toy.corpus, { window: 2, dims: 3 }), i = t.words.indexOf("cat");
+  const seen = t.words.map((w, j) => [w, t.counts[i][j], t.ppmi[i][j]]).filter(([, c]) => c > 0);
+  const topCount = [...seen].sort((a, b) => b[1] - a[1])[0], lowWeight = [...seen].sort((a, b) => a[2] - b[2])[0];
+  check(topCount[0] === "the" && topCount[1] === 3 && lowWeight[0] === "the" && Math.abs(lowWeight[2] - 0.56) < 0.01,
+    `cat: count the ×${topCount[1]} (most), weight the ${lowWeight[2].toFixed(2)} (least); others ${seen.filter(r => r[0] !== "the").map(r => r[0] + " " + r[2].toFixed(2)).join(", ")}`);
+}
+
 // Panel 02: FR's word vectors from the binary file give Python's neighbours
 {
   const buf = readFileSync(new URL(data.embed.file, web));

@@ -184,3 +184,8 @@
 .fr .fr-big em { font-style: normal; color: var(--fr-accent); font-weight: 600; }
 .fr [data-panel="identity"] .fr-two .fr-label:not(:first-child) { margin-top: 16px; }
 .fr .fr-badge-recorded { color: var(--fr-find); border-color: var(--fr-find); }
+
+/* panel 01: count → weight → squeeze */
+.fr .fr-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2em; margin: 1em 0; }
+.fr .fr-steps .fr-hint { display: block; margin: 0 0 .5em; }
+@media (max-width: 720px) { .fr .fr-steps { grid-template-columns: 1fr; } }

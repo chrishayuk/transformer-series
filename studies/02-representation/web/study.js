@@ -78,7 +78,7 @@ function companyPanel() {
   const picker = el("div");
   const plot = el("div");
   const near = el("div");
-  const company = el("p", { class: "fr-note" });
+  const steps = el("div", { class: "fr-steps" });
   const problem = el("p", { class: "fr-problem" });
   let timer = null;
   corpus.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(update, 200); });
@@ -95,8 +95,19 @@ function companyPanel() {
     const i = t.words.indexOf(state.word);
     const top = nearest(t.vectors, t.words, i, 3);
     near.replaceChildren(el("p", { class: "fr-label" }, `NEAREST TO “${state.word}”`), bars(top));
-    const kept = t.words.map((w, j) => [w, t.counts[i][j]]).filter(([, c]) => c > 0).sort((a, b) => b[1] - a[1]);
-    company.textContent = `“${state.word}” keeps company with: ${kept.map(([w, c]) => `${w} ×${c}`).join(", ")}`;
+    // COUNT → WEIGHT → SQUEEZE, for the chosen word, from the same numbers the vectors are built from
+    const seen = t.words.map((w, j) => [w, t.counts[i][j], t.ppmi[i][j]]).filter(([, c]) => c > 0);
+    const byCount = [...seen].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+    const byWeight = [...seen].sort((a, b) => b[2] - a[2] || a[0].localeCompare(b[0]));
+    const v = t.vectors[i];
+    steps.replaceChildren(
+      el("div", {}, el("p", { class: "fr-label" }, "1 / COUNT"), el("p", { class: "fr-hint" }, `the words within ${state.window} of “${state.word}”`),
+        bars(byCount.map(([w, c]) => [w, c]), { max: Math.max(...byCount.map((r) => r[1])), fmt: (x) => `×${x}` })),
+      el("div", {}, el("p", { class: "fr-label" }, "2 / WEIGHT"), el("p", { class: "fr-hint" }, "how much more often than chance (PPMI)"),
+        bars(byWeight.map(([w, , x]) => [w, x]), { max: Math.max(...byWeight.map((r) => r[2])) || 1, fmt: (x) => x.toFixed(2), colour: "var(--fr-accent)" })),
+      el("div", {}, el("p", { class: "fr-label" }, "3 / SQUEEZE"), el("p", { class: "fr-hint" }, `every word’s weights, squeezed to ${v.length} numbers (SVD)`),
+        strip(v), el("p", { class: "fr-num" }, v.map((x) => x.toFixed(2)).join("  ")),
+        el("p", { class: "fr-hint" }, "Each number's sign is arbitrary; only how words compare matters.")));
     // the first two directions, as a picture
     const W = 420, H = 260, P = 28;
     const xs = t.vectors.map((v) => v[0]), ys = t.vectors.map((v) => v[1] ?? 0);
@@ -111,13 +122,13 @@ function companyPanel() {
   data().then((d) => { corpus.value = d.toy.corpus.join("\n"); update(); });
   return el("section", { class: "fr-panel", "data-panel": "company" },
     el("p", { class: "fr-label" }, "01 / WHO AM I? THE COMPANY A WORD KEEPS"), badge(LIVE),
-    el("p", { class: "fr-lede" }, "Count the words around each word, keep the company that's more common than chance (PPMI), and squeeze what's left into a few numbers (SVD). Words that keep the same company end up close together. Edit the sentences and watch."),
+    el("p", { class: "fr-lede" }, "Count the words around each word. Weight the company that's more common than chance, so a word like “the”, which is next to everything, counts for less (PPMI). Squeeze what's left into a few numbers (SVD). Words that keep the same company end up close together. Edit the sentences and watch."),
     corpus,
     el("div", { class: "fr-row" }, el("span", { class: "fr-hint" }, "window"), choice([[1, "±1"], [2, "±2"], [3, "±3"]], 2, (v) => { state.window = v; update(); }),
       el("span", { class: "fr-hint" }, "dimensions"), choice([[2, "2"], [3, "3"], [5, "5"]], 3, (v) => { state.dims = v; update(); })),
     problem, picker,
+    steps,
     el("div", { class: "fr-two" }, plot, near),
-    company,
     el("p", { class: "fr-note" }, "The picture shows the first two directions only. This is python/embeddings.py from the video, run in your browser (compute.js); with the starting sentences, window ±2 and 3 dimensions, tests/verify.mjs checks it gives Python's numbers."));
 }
 
